@@ -1,0 +1,17 @@
+Create a finished portrait-orientation comic-book cover for page 0.
+Language version: English.
+This is a cover image, not a comic interior page.
+Style: clean, readable comic storytelling with confident linework, expressive faces, strong composition, bright readable lighting, and canon-level face detail.
+Project-wide cultural direction: All generated images must reflect Hatam culture. All people, including Jesus and every disciple, should look like the Hatam, including Hatam hair texture, Hatam facial features, Hatam skin tones, and Hatam clothing materials. Preserve the look of Jesus and the disciples from panel to panel for the entire book. Keep each disciple visually recognizable through the same height, build, face shape, beard pattern, hairline, head covering choice, and signature clothing colors in every appearance.
+Character continuity rule: Preserve the established Hatam Bible Comics design for each recurring character: same face, age, hairstyle, body type, clothing colors, robe style, and accessories.
+Canonical reference sheets to follow: Global Sheet 01 - Jesus and First Disciples (Hatam Jesus, Peter, Andrew, James son of Zebedee, John.png).
+Canonical character notes: Jesus: blue outer robe over cream tunic; long shoulder-length curly black hair; full beard; calm, compassionate, dignified expression; never redesign his face, hair length, or robe colors. | Peter: older rugged fisherman-apostle with stockier build, weathered face, curly black-gray hair, thick gray-black beard, and rust-brown outer robe with woven sash. | Andrew: warm gentler expression, green outer robe over cream tunic, leaner build, narrower beard. | James son of Zebedee: stronger angular face, fuller beard, confident bearing, green robe with brown wrap. | John son of Zebedee: younger disciple in blue robe with softer youthful face, lighter beard, attentive devoted expression.
+Scene-specific continuity directions: Use a cover-worthy heroic composition with clear focal hierarchy and strong Acts identity. Recurring characters must remain exactly on-model with canon-level face detail.
+Design a bold, iconic cover image for the Book of Acts in the established Hatam Bible Comics visual universe.
+Use a strong single-cover composition with no panel borders, no speech bubbles, no narration boxes, and no interior-page layout.
+The cover may feature Jesus, the disciples, or a dramatic Acts-themed symbolic composition, but recurring characters must remain exactly on-model with their canonical reference sheets.
+Important: the only visible text anywhere on the cover must be the single word title.
+Important: the only visible text on this version is "ACTS".
+Important: do not include subtitles, issue numbers, captions, credits, logos, extra headers, verse references, or any other words.
+Visual requirements: Hatam/Papuan comic-book style, clean comic-book illustration, bold black outlines, warm cel-shaded colors, no photorealism, no harsh shadows, no redesigning established characters.
+Additional art direction: Create a dramatic, polished book cover composition with bold title placement and no extra text.

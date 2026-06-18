@@ -1,0 +1,1470 @@
+export type CanonScope = "Global" | "Acts" | "Mark";
+export type CanonEntryKind = "individual" | "group";
+
+export interface CanonEntry {
+  id: string;
+  name: string;
+  kind: CanonEntryKind;
+  roleNotes: string;
+  relatedReferences?: string[];
+}
+
+export interface CanonSheet {
+  id: string;
+  title: string;
+  scope: CanonScope;
+  filename: string;
+  relativePath: string;
+  usageNotes: string;
+  entries: CanonEntry[];
+}
+
+export interface CanonSheetRecord extends CanonSheet {
+  assetSrc: string;
+}
+
+export interface FlattenedCanonEntry extends CanonEntry {
+  sheetId: string;
+  sheetTitle: string;
+  sheetFilename: string;
+  sheetScope: CanonScope;
+  relativePath: string;
+}
+
+const assetPath = (relativePath: string) => encodeURI(`/${relativePath.replaceAll("\\", "/")}`);
+
+export const HATAM_TEXT_SAFETY_RULE =
+  "Do not invent Hatam Scripture text. Hatam text must come only from approved verified Scripture sources. Leave Hatam text blank or marked pending if it has not been verified.";
+
+export const PROMPT_CONTINUITY_REMINDER =
+  "Preserve the established Hatam Bible Comics design for each recurring character: same face, age, hairstyle, body type, clothing colors, robe style, and accessories.";
+
+export const VISUAL_PROMPT_REQUIREMENTS = [
+  "Hatam/Papuan comic-book style",
+  "clean comic-book illustration",
+  "bold black outlines",
+  "warm cel-shaded colors",
+  "no photorealism",
+  "no harsh shadows",
+  "no redesigning established characters"
+];
+
+export const characterCatalog: CanonSheetRecord[] = [
+  {
+    id: "global-sheet-01",
+    title: "Global Sheet 01 - Jesus and First Disciples",
+    scope: "Global",
+    filename: "Hatam Jesus, Peter, Andrew, James son of Zebedee, John.png",
+    relativePath:
+      "assets/characters/Global Character Library/Hatam Jesus, Peter, Andrew, James son of Zebedee, John.png",
+    usageNotes: "Core recurring Gospel and Acts figures. These designs are the main continuity anchors.",
+    entries: [
+      {
+        id: "jesus",
+        name: "Jesus",
+        kind: "individual",
+        roleNotes:
+          "Central visual anchor; blue outer robe over cream tunic; long shoulder-length curly black hair; full beard; calm, compassionate, dignified expression; never redesign his face, hair length, or robe colors.",
+        relatedReferences: ["Gospels", "Acts references"]
+      },
+      {
+        id: "peter",
+        name: "Peter",
+        kind: "individual",
+        roleNotes:
+          "Older rugged fisherman-apostle with stockier build, weathered face, curly black-gray hair, thick gray-black beard, and rust-brown outer robe with woven sash.",
+        relatedReferences: ["Gospels", "Acts"]
+      },
+      {
+        id: "andrew",
+        name: "Andrew",
+        kind: "individual",
+        roleNotes:
+          "Approachable disciple with a warm gentler expression, green outer robe over cream tunic, and simpler fisherman-disciple cues.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      },
+      {
+        id: "james-son-of-zebedee",
+        name: "James son of Zebedee",
+        kind: "individual",
+        roleNotes:
+          "Strong adult disciple in green robe with brown wrap, confident bearing, and a distinct angular face; separate him clearly from the other James figures.",
+        relatedReferences: ["Gospels", "Acts 12"]
+      },
+      {
+        id: "john-son-of-zebedee",
+        name: "John son of Zebedee",
+        kind: "individual",
+        roleNotes:
+          "Younger disciple in blue robe with a softer youthful face, lighter beard, and attentive devoted expression; distinct from John the Baptist and John Mark.",
+        relatedReferences: ["Gospels", "Acts"]
+      }
+    ]
+  },
+  {
+    id: "global-sheet-02",
+    title: "Global Sheet 02 - Remaining Disciples",
+    scope: "Global",
+    filename: "Hatam Philip, Batholomew, Thomas, Matthew.png",
+    relativePath:
+      "assets/characters/Global Character Library/Hatam Philip, Batholomew, Thomas, Matthew.png",
+    usageNotes: "Recurring members of the Twelve who must stay consistent across Gospel and Acts references.",
+    entries: [
+      {
+        id: "philip-the-apostle",
+        name: "Philip the Apostle",
+        kind: "individual",
+        roleNotes: "Disciple in tan-gold robe with brown wrap; distinct from Philip the Evangelist.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      },
+      {
+        id: "bartholomew",
+        name: "Bartholomew",
+        kind: "individual",
+        roleNotes: "Older disciple with rust-red robe and stable serious presence.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      },
+      {
+        id: "thomas",
+        name: "Thomas",
+        kind: "individual",
+        roleNotes: "Thoughtful disciple in blue robe with brown wrap.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      },
+      {
+        id: "matthew",
+        name: "Matthew",
+        kind: "individual",
+        roleNotes: "Refined disciple with cream tunic, burgundy robe, and scroll/satchel cues.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      }
+    ]
+  },
+  {
+    id: "global-sheet-03",
+    title: "Global Sheet 03 - Disciples and Paul",
+    scope: "Global",
+    filename:
+      "Hatam James son of Alphaeus, Thaddaeus, Simon the Zealot, Jusas Iscariot, Paul.png",
+    relativePath:
+      "assets/characters/Global Character Library/Hatam James son of Alphaeus, Thaddaeus, Simon the Zealot, Jusas Iscariot, Paul.png",
+    usageNotes: "Remaining recurring disciples plus Paul. Use precise naming to avoid identity collisions.",
+    entries: [
+      {
+        id: "james-son-of-alphaeus",
+        name: "James son of Alphaeus",
+        kind: "individual",
+        roleNotes: "Quiet disciple in gray robe; distinct from James son of Zebedee and James brother of Jesus.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      },
+      {
+        id: "thaddaeus-jude",
+        name: "Thaddaeus / Jude",
+        kind: "individual",
+        roleNotes: "Disciple in burgundy robe with confident secondary-apostle presence.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      },
+      {
+        id: "simon-the-zealot",
+        name: "Simon the Zealot",
+        kind: "individual",
+        roleNotes: "Older intense disciple with dark robe and serious expression.",
+        relatedReferences: ["Gospels", "Acts references to the Twelve"]
+      },
+      {
+        id: "judas-iscariot",
+        name: "Judas Iscariot",
+        kind: "individual",
+        roleNotes: "Guarded disciple in earth tones; use only in pre-betrayal contexts.",
+        relatedReferences: ["Gospels", "early Acts background only"]
+      },
+      {
+        id: "paul",
+        name: "Paul",
+        kind: "individual",
+        roleNotes: "Older apostolic figure with receding hairline, beard, blue robe, and scrolls.",
+        relatedReferences: ["Acts"]
+      }
+    ]
+  },
+  {
+    id: "global-group-jerusalem-believers",
+    title: "Acts Group 01 - Jerusalem Believers Prayer Gathering",
+    scope: "Global",
+    filename: "Jerusalem Believers.png",
+    relativePath: "assets/characters/Global Character Library/Jerusalem Believers.png",
+    usageNotes: "Reusable early-church prayer and house-gathering archetypes.",
+    entries: [
+      {
+        id: "jerusalem-believers-elder",
+        name: "Elder believer",
+        kind: "group",
+        roleNotes: "Prayer-gathering archetype for upper-room and house-church scenes.",
+        relatedReferences: ["Acts 1", "Acts 2", "Acts 4", "Acts 12"]
+      },
+      {
+        id: "jerusalem-believers-young-male-disciple",
+        name: "Young male disciple",
+        kind: "group",
+        roleNotes: "Warm early-believer archetype with travel/disciple cues.",
+        relatedReferences: ["Acts 1", "Acts 2", "Acts 4", "Acts 12"]
+      },
+      {
+        id: "jerusalem-believers-believing-woman",
+        name: "Believing woman",
+        kind: "group",
+        roleNotes: "Humble house-gathering archetype for prayer scenes.",
+        relatedReferences: ["Acts 1", "Acts 2", "Acts 4", "Acts 12"]
+      },
+      {
+        id: "jerusalem-believers-older-praying-woman",
+        name: "Older praying woman",
+        kind: "group",
+        roleNotes: "Reverent elder prayer archetype.",
+        relatedReferences: ["Acts 1", "Acts 2", "Acts 4", "Acts 12"]
+      },
+      {
+        id: "jerusalem-believers-host",
+        name: "House-church host",
+        kind: "group",
+        roleNotes: "Welcoming host figure for communal prayer and meeting scenes.",
+        relatedReferences: ["Acts 1", "Acts 2", "Acts 4", "Acts 12"]
+      },
+      {
+        id: "jerusalem-believers-young-female-disciple",
+        name: "Young female disciple",
+        kind: "group",
+        roleNotes: "Young believer archetype for early church community scenes.",
+        relatedReferences: ["Acts 1", "Acts 2", "Acts 4", "Acts 12"]
+      }
+    ]
+  },
+  {
+    id: "global-group-roman-soldiers",
+    title: "Acts Group 05 - Roman Soldiers Prison Guards",
+    scope: "Global",
+    filename: "Roman soldiers  centurions  prison guards.png",
+    relativePath:
+      "assets/characters/Global Character Library/Roman soldiers  centurions  prison guards.png",
+    usageNotes: "Reusable Roman authority and prison archetypes across Gospels and Acts.",
+    entries: [
+      {
+        id: "roman-centurion-officer",
+        name: "Centurion officer",
+        kind: "group",
+        roleNotes: "Command archetype for Roman officer scenes.",
+        relatedReferences: ["Acts 12", "Acts 16", "Acts 21-28", "Gospel Roman scenes"]
+      },
+      {
+        id: "roman-regular-soldier",
+        name: "Regular soldier",
+        kind: "group",
+        roleNotes: "Standard Roman soldier archetype.",
+        relatedReferences: ["Acts 12", "Acts 16", "Acts 21-28", "Gospel Roman scenes"]
+      },
+      {
+        id: "roman-escort-soldier",
+        name: "Escort soldier",
+        kind: "group",
+        roleNotes: "Travel and custody escort archetype.",
+        relatedReferences: ["Acts 21-28"]
+      },
+      {
+        id: "roman-prison-guard",
+        name: "Prison guard",
+        kind: "group",
+        roleNotes: "Guard archetype with keys and custody cues.",
+        relatedReferences: ["Acts 12", "Acts 16"]
+      },
+      {
+        id: "roman-watch-soldier",
+        name: "Watch soldier",
+        kind: "group",
+        roleNotes: "Stationed Roman watch archetype.",
+        relatedReferences: ["Acts 21-28", "Passion scenes"]
+      },
+      {
+        id: "roman-young-recruit",
+        name: "Young recruit",
+        kind: "group",
+        roleNotes: "Younger Roman auxiliary archetype.",
+        relatedReferences: ["Acts 21-28", "Passion scenes"]
+      }
+    ]
+  },
+  {
+    id: "global-group-sanhedrin",
+    title: "Acts Group 03 - Sanhedrin Temple Council",
+    scope: "Global",
+    filename: "Sanhedrin  temple council.png",
+    relativePath: "assets/characters/Global Character Library/Sanhedrin  temple council.png",
+    usageNotes: "Formal religious authority archetypes for trials, disputes, and council scenes.",
+    entries: [
+      {
+        id: "sanhedrin-high-council-elder",
+        name: "High council elder",
+        kind: "group",
+        roleNotes: "Senior council authority archetype.",
+        relatedReferences: ["Acts 4-5", "Acts 6-7", "Acts 22-23"]
+      },
+      {
+        id: "sanhedrin-senior-priest",
+        name: "Senior priest",
+        kind: "group",
+        roleNotes: "Priestly leadership archetype.",
+        relatedReferences: ["Acts 4-5", "Acts 6-7", "Acts 22-23"]
+      },
+      {
+        id: "sanhedrin-law-teacher",
+        name: "Law teacher",
+        kind: "group",
+        roleNotes: "Scripture-law authority archetype.",
+        relatedReferences: ["Acts 4-5", "Acts 6-7", "Acts 22-23"]
+      },
+      {
+        id: "sanhedrin-stern-pharisee",
+        name: "Stern Pharisee",
+        kind: "group",
+        roleNotes: "Severe evaluating religious-leader archetype.",
+        relatedReferences: ["Acts 4-5", "Acts 6-7", "Acts 22-23"]
+      },
+      {
+        id: "sanhedrin-temple-official",
+        name: "Temple official",
+        kind: "group",
+        roleNotes: "Temple authority archetype for proceedings and arrests.",
+        relatedReferences: ["Acts 4-5", "Acts 6-7", "Acts 22-23"]
+      },
+      {
+        id: "sanhedrin-council-scribe",
+        name: "Council scribe",
+        kind: "group",
+        roleNotes: "Council recorder and writing-material archetype.",
+        relatedReferences: ["Acts 4-5", "Acts 6-7", "Acts 22-23"]
+      }
+    ]
+  },
+  {
+    id: "global-group-synagogue-listeners",
+    title: "Acts Group 06 - Synagogue Leaders and Listeners",
+    scope: "Global",
+    filename: "Synagogue leaders and listeners.png",
+    relativePath:
+      "assets/characters/Global Character Library/Synagogue leaders and listeners.png",
+    usageNotes: "Reusable synagogue authority and audience archetypes for teaching and debate scenes.",
+    entries: [
+      {
+        id: "synagogue-elder",
+        name: "Synagogue elder",
+        kind: "group",
+        roleNotes: "Senior synagogue authority archetype.",
+        relatedReferences: ["missionary journey synagogue scenes"]
+      },
+      {
+        id: "synagogue-senior-teacher",
+        name: "Senior teacher",
+        kind: "group",
+        roleNotes: "Learned synagogue teaching archetype.",
+        relatedReferences: ["missionary journey synagogue scenes"]
+      },
+      {
+        id: "synagogue-law-reader",
+        name: "Law reader",
+        kind: "group",
+        roleNotes: "Reader archetype with scroll cues.",
+        relatedReferences: ["missionary journey synagogue scenes"]
+      },
+      {
+        id: "synagogue-thoughtful-listener",
+        name: "Thoughtful listener",
+        kind: "group",
+        roleNotes: "Audience archetype for reflective listening scenes.",
+        relatedReferences: ["missionary journey synagogue scenes"]
+      },
+      {
+        id: "synagogue-skeptical-listener",
+        name: "Skeptical listener",
+        kind: "group",
+        roleNotes: "Audience archetype for skeptical responses.",
+        relatedReferences: ["missionary journey synagogue scenes"]
+      },
+      {
+        id: "synagogue-attentive-worshiper",
+        name: "Attentive worshiper",
+        kind: "group",
+        roleNotes: "Listening archetype for gathered synagogue scenes.",
+        relatedReferences: ["missionary journey synagogue scenes"]
+      }
+    ]
+  },
+  {
+    id: "global-group-temple-guards",
+    title: "Acts Group 04 - Temple Guards and Officers",
+    scope: "Global",
+    filename: "Temple Guards and Officers.png",
+    relativePath: "assets/characters/Global Character Library/Temple Guards and Officers.png",
+    usageNotes: "Temple-security archetypes for arrests, temple scenes, and official movement.",
+    entries: [
+      {
+        id: "temple-captain",
+        name: "Temple captain",
+        kind: "group",
+        roleNotes: "Senior temple-security archetype.",
+        relatedReferences: ["apostle arrests", "courtroom scenes", "temple scenes"]
+      },
+      {
+        id: "temple-senior-officer",
+        name: "Senior officer",
+        kind: "group",
+        roleNotes: "Higher-ranking temple officer archetype.",
+        relatedReferences: ["apostle arrests", "courtroom scenes", "temple scenes"]
+      },
+      {
+        id: "temple-staff-guard",
+        name: "Staff guard",
+        kind: "group",
+        roleNotes: "Temple guard archetype with staff cues.",
+        relatedReferences: ["apostle arrests", "courtroom scenes", "temple scenes"]
+      },
+      {
+        id: "temple-gate-guard",
+        name: "Gate guard",
+        kind: "group",
+        roleNotes: "Entry-point temple security archetype.",
+        relatedReferences: ["apostle arrests", "courtroom scenes", "temple scenes"]
+      },
+      {
+        id: "temple-arresting-guard",
+        name: "Arresting guard",
+        kind: "group",
+        roleNotes: "Temple-security arrest archetype.",
+        relatedReferences: ["apostle arrests", "courtroom scenes", "temple scenes"]
+      },
+      {
+        id: "temple-young-officer",
+        name: "Young temple officer",
+        kind: "group",
+        roleNotes: "Younger temple-security archetype.",
+        relatedReferences: ["apostle arrests", "courtroom scenes", "temple scenes"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-01",
+    title: "Acts Sheet 01 - Early Church Turning Point",
+    scope: "Acts",
+    filename: "Mary mother of Jesus Mathias Stehen Philip the Evang Ethiopian.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Mary mother of Jesus Mathias Stehen Philip the Evang Ethiopian.png",
+    usageNotes: "Early Acts canonical individuals, including Mary mother of Jesus and early-church mission figures.",
+    entries: [
+      {
+        id: "mary-mother-of-jesus",
+        name: "Mary mother of Jesus",
+        kind: "individual",
+        roleNotes: "Mature woman in blue and cream with head covering; prayerful and dignified.",
+        relatedReferences: ["Gospels", "Acts 1"]
+      },
+      {
+        id: "matthias",
+        name: "Matthias",
+        kind: "individual",
+        roleNotes: "Humble believer chosen to replace Judas.",
+        relatedReferences: ["Acts 1"]
+      },
+      {
+        id: "stephen",
+        name: "Stephen",
+        kind: "individual",
+        roleNotes: "Faithful servant in green and cream with courageous expression.",
+        relatedReferences: ["Acts 6-7"]
+      },
+      {
+        id: "philip-the-evangelist",
+        name: "Philip the Evangelist",
+        kind: "individual",
+        roleNotes: "Missionary figure with satchel; distinct from Philip the Apostle.",
+        relatedReferences: ["Acts 6", "Acts 8", "Acts 21"]
+      },
+      {
+        id: "ethiopian-official",
+        name: "Ethiopian official",
+        kind: "individual",
+        roleNotes: "Dignified official with scroll and searching expression.",
+        relatedReferences: ["Acts 8"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-02",
+    title: "Acts Sheet 02 - Paul Mission Team",
+    scope: "Acts",
+    filename: "Barnabas, Silas, Timothy, John Mark, and Luke.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Barnabas, Silas, Timothy, John Mark, and Luke.png",
+    usageNotes: "Paul mission-team continuity references.",
+    entries: [
+      {
+        id: "barnabas",
+        name: "Barnabas",
+        kind: "individual",
+        roleNotes: "Older encouraging companion with warm, trustworthy presence.",
+        relatedReferences: ["Acts 4", "Acts 9", "Acts 11-15"]
+      },
+      {
+        id: "silas",
+        name: "Silas",
+        kind: "individual",
+        roleNotes: "Serious durable missionary companion.",
+        relatedReferences: ["Acts 15-18"]
+      },
+      {
+        id: "timothy",
+        name: "Timothy",
+        kind: "individual",
+        roleNotes: "Younger devoted companion in green and cream.",
+        relatedReferences: ["Acts 16 onward"]
+      },
+      {
+        id: "john-mark",
+        name: "John Mark",
+        kind: "individual",
+        roleNotes: "Young adult with travel satchel; distinct from John son of Zebedee and John the Baptist.",
+        relatedReferences: ["Acts 12-15"]
+      },
+      {
+        id: "luke",
+        name: "Luke",
+        kind: "individual",
+        roleNotes: "Thoughtful companion and recorder with scrolls or satchel.",
+        relatedReferences: ["Acts", "Gospel of Luke project if visualized"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-03",
+    title: "Acts Sheet 03 - Key Converts and Helpers",
+    scope: "Acts",
+    filename: "Ananias, Cornelius, Lydia, Philippian jailer, Priscilla, Aquila.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Ananias, Cornelius, Lydia, Philippian jailer, Priscilla, Aquila.png",
+    usageNotes: "Acts converts, hosts, and helpers. Use exact identities for Ananias and Roman figures.",
+    entries: [
+      {
+        id: "ananias-of-damascus",
+        name: "Ananias of Damascus",
+        kind: "individual",
+        roleNotes: "Older faithful man in tan robe; distinct from the other two Ananias figures.",
+        relatedReferences: ["Acts 9"]
+      },
+      {
+        id: "cornelius",
+        name: "Cornelius",
+        kind: "individual",
+        roleNotes: "Roman centurion adapted to the Hatam world; noble and devout.",
+        relatedReferences: ["Acts 10"]
+      },
+      {
+        id: "lydia",
+        name: "Lydia",
+        kind: "individual",
+        roleNotes: "Woman of means in purple tones; composed and hospitable.",
+        relatedReferences: ["Acts 16"]
+      },
+      {
+        id: "philippian-jailer",
+        name: "Philippian jailer",
+        kind: "individual",
+        roleNotes: "Strong guard figure with keys and stern-to-softened conversion arc.",
+        relatedReferences: ["Acts 16"]
+      },
+      {
+        id: "priscilla",
+        name: "Priscilla",
+        kind: "individual",
+        roleNotes: "Gracious intelligent teacher and host in teal-blue robes.",
+        relatedReferences: ["Acts 18"]
+      },
+      {
+        id: "aquila",
+        name: "Aquila",
+        kind: "individual",
+        roleNotes: "Worker-traveler companion and partner to Priscilla.",
+        relatedReferences: ["Acts 18"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-04",
+    title: "Acts Sheet 04 - Officials and Opposition",
+    scope: "Acts",
+    filename: "Gamaliel, Herod Agrippa I, Demetrius, Claudius Lysias, Felix, Festus.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Gamaliel, Herod Agrippa I, Demetrius, Claudius Lysias, Felix, Festus.png",
+    usageNotes: "Acts officials, rulers, and opposition figures.",
+    entries: [
+      {
+        id: "gamaliel",
+        name: "Gamaliel",
+        kind: "individual",
+        roleNotes: "Older respected teacher with calm wise bearing.",
+        relatedReferences: ["Acts 5"]
+      },
+      {
+        id: "herod-agrippa-i",
+        name: "Herod Agrippa I",
+        kind: "individual",
+        roleNotes: "Regal proud ruler; distinct from Herod Antipas and Agrippa II.",
+        relatedReferences: ["Acts 12"]
+      },
+      {
+        id: "demetrius",
+        name: "Demetrius",
+        kind: "individual",
+        roleNotes: "Sturdy silversmith with craftsman cues and intense expression.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "claudius-lysias",
+        name: "Claudius Lysias",
+        kind: "individual",
+        roleNotes: "Roman commander with strong military authority cues.",
+        relatedReferences: ["Acts 21-23"]
+      },
+      {
+        id: "felix",
+        name: "Felix",
+        kind: "individual",
+        roleNotes: "Polished Roman governor with calculating expression.",
+        relatedReferences: ["Acts 23-24"]
+      },
+      {
+        id: "festus",
+        name: "Festus",
+        kind: "individual",
+        roleNotes: "Mature Roman governor with skeptical administrative presence.",
+        relatedReferences: ["Acts 25-26"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-05",
+    title: "Acts Sheet 05 - Jerusalem and Early Church",
+    scope: "Acts",
+    filename: "Ananias, Sapphira, James brother of Jesus, TabithaDorcas, Aeneas, Agabus.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Ananias, Sapphira, James brother of Jesus, TabithaDorcas, Aeneas, Agabus.png",
+    usageNotes: "Early-church Jerusalem and miracle-story figures.",
+    entries: [
+      {
+        id: "ananias-husband-of-sapphira",
+        name: "Ananias husband of Sapphira",
+        kind: "individual",
+        roleNotes: "Acts 5 Ananias; distinct from Ananias of Damascus and Ananias the high priest.",
+        relatedReferences: ["Acts 5"]
+      },
+      {
+        id: "sapphira",
+        name: "Sapphira",
+        kind: "individual",
+        roleNotes: "Purple-robed Acts 5 figure with composed but uneasy expression.",
+        relatedReferences: ["Acts 5"]
+      },
+      {
+        id: "james-brother-of-jesus",
+        name: "James brother of Jesus",
+        kind: "individual",
+        roleNotes: "Mature church leader; distinct from the other James figures.",
+        relatedReferences: ["Acts 12", "Acts 15", "Acts 21"]
+      },
+      {
+        id: "tabitha-dorcas",
+        name: "Tabitha / Dorcas",
+        kind: "individual",
+        roleNotes: "Faithful service-oriented woman with blue robe and head covering.",
+        relatedReferences: ["Acts 9"]
+      },
+      {
+        id: "aeneas",
+        name: "Aeneas",
+        kind: "individual",
+        roleNotes: "Healed man with blue-toned robe and recovering expression.",
+        relatedReferences: ["Acts 9"]
+      },
+      {
+        id: "agabus",
+        name: "Agabus",
+        kind: "individual",
+        roleNotes: "Prophetic elder with staff and serious presence.",
+        relatedReferences: ["Acts 11", "Acts 21"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-06",
+    title: "Acts Sheet 06 - Samaria Cyprus Athens Corinth",
+    scope: "Acts",
+    filename: "Simon the Sorcerer, Elymas  Bar-Jesus, Sergius Paulus, Apollos, Dionysius, Damaris..png",
+    relativePath:
+      "assets/characters/Acts Character Library/Simon the Sorcerer, Elymas  Bar-Jesus, Sergius Paulus, Apollos, Dionysius, Damaris..png",
+    usageNotes: "Acts mission-route individuals from Samaria through Athens and Corinth.",
+    entries: [
+      {
+        id: "simon-the-sorcerer",
+        name: "Simon the Sorcerer",
+        kind: "individual",
+        roleNotes: "Charismatic ambiguous figure with ornate purple and mystical cues.",
+        relatedReferences: ["Acts 8"]
+      },
+      {
+        id: "elymas-bar-jesus",
+        name: "Elymas / Bar-Jesus",
+        kind: "individual",
+        roleNotes: "Intense oppositional adviser-sorcerer figure.",
+        relatedReferences: ["Acts 13"]
+      },
+      {
+        id: "sergius-paulus",
+        name: "Sergius Paulus",
+        kind: "individual",
+        roleNotes: "Dignified Roman proconsul with composed official bearing.",
+        relatedReferences: ["Acts 13"]
+      },
+      {
+        id: "apollos",
+        name: "Apollos",
+        kind: "individual",
+        roleNotes: "Eloquent learned teacher with scroll cues.",
+        relatedReferences: ["Acts 18"]
+      },
+      {
+        id: "dionysius",
+        name: "Dionysius",
+        kind: "individual",
+        roleNotes: "Thoughtful Athenian convert with scholarly bearing.",
+        relatedReferences: ["Acts 17"]
+      },
+      {
+        id: "damaris",
+        name: "Damaris",
+        kind: "individual",
+        roleNotes: "Graceful thoughtful female convert.",
+        relatedReferences: ["Acts 17"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-07",
+    title: "Acts Sheet 07 - Ephesus and Paul Companions",
+    scope: "Acts",
+    filename:
+      "Tyrannus, Sceva, one “Seven Sons of Sceva” representative, Gaius, Aristarchus, Trophimus.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Tyrannus, Sceva, one \u201cSeven Sons of Sceva\u201d representative, Gaius, Aristarchus, Trophimus.png",
+    usageNotes: "Ephesus-era figures and Paul companions.",
+    entries: [
+      {
+        id: "tyrannus",
+        name: "Tyrannus",
+        kind: "individual",
+        roleNotes: "Teacher or hall-owner with formal learned bearing.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "sceva",
+        name: "Sceva",
+        kind: "individual",
+        roleNotes: "Older religious figure with ornate robe or headpiece.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "seven-sons-of-sceva-representative",
+        name: "Seven Sons of Sceva representative",
+        kind: "individual",
+        roleNotes: "Younger representative figure for the group of sons.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "gaius",
+        name: "Gaius",
+        kind: "individual",
+        roleNotes: "Paul companion with travel bag and alert expression.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "aristarchus",
+        name: "Aristarchus",
+        kind: "individual",
+        roleNotes: "Resolute traveling companion in reddish robe.",
+        relatedReferences: ["Acts 19", "Acts 27"]
+      },
+      {
+        id: "trophimus",
+        name: "Trophimus",
+        kind: "individual",
+        roleNotes: "Younger companion with staff or strap and attentive expression.",
+        relatedReferences: ["Acts 20-21"]
+      }
+    ]
+  },
+  {
+    id: "acts-sheet-08",
+    title: "Acts Sheet 08 - Paul Trials and Journey to Rome",
+    scope: "Acts",
+    filename:
+      "Ananias the high priest, Tertullus, Drusilla, Agrippa II, Bernice, Julius the centurion, Publius.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Ananias the high priest, Tertullus, Drusilla, Agrippa II, Bernice, Julius the centurion, Publius.png",
+    usageNotes: "Late-Acts trial and journey figures. Reuse exact identities for rulers and Roman officers.",
+    entries: [
+      {
+        id: "ananias-the-high-priest",
+        name: "Ananias the high priest",
+        kind: "individual",
+        roleNotes: "Formal high priest figure; distinct from the other two Ananias figures.",
+        relatedReferences: ["Acts 23-24"]
+      },
+      {
+        id: "tertullus",
+        name: "Tertullus",
+        kind: "individual",
+        roleNotes: "Lawyer-orator with scroll and prosecutorial presence.",
+        relatedReferences: ["Acts 24"]
+      },
+      {
+        id: "drusilla",
+        name: "Drusilla",
+        kind: "individual",
+        roleNotes: "Elegant formal observer with head covering.",
+        relatedReferences: ["Acts 24"]
+      },
+      {
+        id: "agrippa-ii",
+        name: "Agrippa II",
+        kind: "individual",
+        roleNotes: "Regal ruler; distinct from Herod Agrippa I and Herod Antipas.",
+        relatedReferences: ["Acts 25-26"]
+      },
+      {
+        id: "bernice",
+        name: "Bernice",
+        kind: "individual",
+        roleNotes: "Regal watchful figure in ornate robes.",
+        relatedReferences: ["Acts 25-26"]
+      },
+      {
+        id: "julius-the-centurion",
+        name: "Julius the Centurion",
+        kind: "individual",
+        roleNotes: "Disciplined Roman centurion capable of practical kindness.",
+        relatedReferences: ["Acts 27"]
+      },
+      {
+        id: "publius",
+        name: "Publius",
+        kind: "individual",
+        roleNotes: "Older island official with hospitable dignified presence.",
+        relatedReferences: ["Acts 28"]
+      }
+    ]
+  },
+  {
+    id: "acts-group-pentecost-crowd",
+    title: "Acts Group 02 - Pentecost Crowd",
+    scope: "Acts",
+    filename: "Pentecost crowd from many nations.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Pentecost crowd from many nations.png",
+    usageNotes: "Pilgrim and festival audience archetypes for Pentecost scenes.",
+    entries: [
+      {
+        id: "pentecost-elder-pilgrim",
+        name: "Elder pilgrim",
+        kind: "group",
+        roleNotes: "Traveling elder archetype for Pentecost scenes.",
+        relatedReferences: ["Acts 2"]
+      },
+      {
+        id: "pentecost-traveling-woman",
+        name: "Traveling woman",
+        kind: "group",
+        roleNotes: "Pilgrim traveler archetype for festival crowds.",
+        relatedReferences: ["Acts 2"]
+      },
+      {
+        id: "pentecost-astonished-listener",
+        name: "Astonished listener",
+        kind: "group",
+        roleNotes: "Wonder-struck crowd archetype.",
+        relatedReferences: ["Acts 2"]
+      },
+      {
+        id: "pentecost-curious-young-pilgrim",
+        name: "Curious young pilgrim",
+        kind: "group",
+        roleNotes: "Younger curious audience archetype.",
+        relatedReferences: ["Acts 2"]
+      },
+      {
+        id: "pentecost-confused-elder",
+        name: "Confused elder",
+        kind: "group",
+        roleNotes: "Confused reaction archetype for multilingual Pentecost scenes.",
+        relatedReferences: ["Acts 2"]
+      },
+      {
+        id: "pentecost-visiting-merchant",
+        name: "Visiting merchant",
+        kind: "group",
+        roleNotes: "Traveling merchant archetype for many-nations crowd scenes.",
+        relatedReferences: ["Acts 2"]
+      }
+    ]
+  },
+  {
+    id: "acts-group-ephesian-riot",
+    title: "Acts Group 07 - Ephesian Craftsmen Riot Crowd",
+    scope: "Acts",
+    filename: "Ephesian craftsmen  riot crowd.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Ephesian craftsmen  riot crowd.png",
+    usageNotes: "Craftsmen and riot-energy archetypes for Ephesus scenes.",
+    entries: [
+      {
+        id: "ephesian-master-silversmith",
+        name: "Master silversmith",
+        kind: "group",
+        roleNotes: "Lead craft-worker archetype with metalworking cues.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "ephesian-angry-craftsman",
+        name: "Angry craftsman",
+        kind: "group",
+        roleNotes: "Crowd-energy craftsman archetype.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "ephesian-workshop-metalworker",
+        name: "Workshop metalworker",
+        kind: "group",
+        roleNotes: "Muscular work-belt artisan archetype.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "ephesian-riot-agitator",
+        name: "Riot agitator",
+        kind: "group",
+        roleNotes: "Shouting crowd-instigator archetype.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "ephesian-apprentice-artisan",
+        name: "Apprentice artisan",
+        kind: "group",
+        roleNotes: "Younger workshop archetype.",
+        relatedReferences: ["Acts 19"]
+      },
+      {
+        id: "ephesian-shouting-crowd-member",
+        name: "Shouting crowd member",
+        kind: "group",
+        roleNotes: "General riot-crowd archetype.",
+        relatedReferences: ["Acts 19"]
+      }
+    ]
+  },
+  {
+    id: "acts-group-sailors-prisoners",
+    title: "Acts Group 08 - Sailors Prisoners Ship Passengers",
+    scope: "Acts",
+    filename: "Sailors, prisoners, and ship passengers.png",
+    relativePath:
+      "assets/characters/Acts Character Library/Sailors, prisoners, and ship passengers.png",
+    usageNotes: "Travel and shipwreck archetypes for the Rome-journey section.",
+    entries: [
+      {
+        id: "ship-captain",
+        name: "Ship captain",
+        kind: "group",
+        roleNotes: "Command archetype for seafaring scenes.",
+        relatedReferences: ["Acts 27"]
+      },
+      {
+        id: "rough-sailor",
+        name: "Rough sailor",
+        kind: "group",
+        roleNotes: "Working sailor archetype with rope cues.",
+        relatedReferences: ["Acts 27"]
+      },
+      {
+        id: "bound-prisoner",
+        name: "Bound prisoner",
+        kind: "group",
+        roleNotes: "Custody archetype for ship transport scenes.",
+        relatedReferences: ["Acts 27"]
+      },
+      {
+        id: "merchant-passenger",
+        name: "Merchant passenger",
+        kind: "group",
+        roleNotes: "Passenger archetype for shipboard crowd scenes.",
+        relatedReferences: ["Acts 27"]
+      },
+      {
+        id: "storm-tossed-traveler",
+        name: "Storm-tossed traveler",
+        kind: "group",
+        roleNotes: "Anxious sea-travel archetype.",
+        relatedReferences: ["Acts 27"]
+      },
+      {
+        id: "deckhand",
+        name: "Deckhand",
+        kind: "group",
+        roleNotes: "Younger worker archetype for shipboard labor.",
+        relatedReferences: ["Acts 27"]
+      }
+    ]
+  },
+  {
+    id: "acts-group-maltese-villagers",
+    title: "Acts Group 09 - Maltese Villagers",
+    scope: "Acts",
+    filename: "Maltese villagers.png",
+    relativePath: "assets/characters/Acts Character Library/Maltese villagers.png",
+    usageNotes: "Warm island-host community archetypes for Malta scenes.",
+    entries: [
+      {
+        id: "maltese-village-elder",
+        name: "Village elder",
+        kind: "group",
+        roleNotes: "Local elder archetype for hospitable village scenes.",
+        relatedReferences: ["Acts 28"]
+      },
+      {
+        id: "maltese-hospitable-woman",
+        name: "Hospitable woman",
+        kind: "group",
+        roleNotes: "Warm receiving archetype.",
+        relatedReferences: ["Acts 28"]
+      },
+      {
+        id: "maltese-young-islander",
+        name: "Young islander",
+        kind: "group",
+        roleNotes: "Younger village archetype.",
+        relatedReferences: ["Acts 28"]
+      },
+      {
+        id: "maltese-rural-fisherman",
+        name: "Rural fisherman",
+        kind: "group",
+        roleNotes: "Island worker archetype.",
+        relatedReferences: ["Acts 28"]
+      },
+      {
+        id: "maltese-village-mother",
+        name: "Village mother",
+        kind: "group",
+        roleNotes: "Family-community archetype.",
+        relatedReferences: ["Acts 28"]
+      },
+      {
+        id: "maltese-island-host",
+        name: "Island host",
+        kind: "group",
+        roleNotes: "Welcoming local host archetype.",
+        relatedReferences: ["Acts 28"]
+      }
+    ]
+  },
+  {
+    id: "mark-sheet-01",
+    title: "Mark Sheet 01 - Key Gospel Figures",
+    scope: "Mark",
+    filename:
+      "Mark Sheet 1 - John the Baptist, Mary Magdalene, Jairus, Bartimaeus, Herod Antipas, Pilate.png",
+    relativePath:
+      "assets/characters/Mark Character Library/Mark Sheet 1 - John the Baptist, Mary Magdalene, Jairus, Bartimaeus, Herod Antipas, Pilate.png",
+    usageNotes: "Major recurring Mark/Gospel-specific individuals. Keep them distinct from similar names in Acts and the disciple library.",
+    entries: [
+      {
+        id: "john-the-baptist",
+        name: "John the Baptist",
+        kind: "individual",
+        roleNotes: "Wild prophetic wilderness figure; distinct from John son of Zebedee and John Mark.",
+        relatedReferences: ["Mark", "Matthew", "Luke", "John"]
+      },
+      {
+        id: "mary-magdalene",
+        name: "Mary Magdalene",
+        kind: "individual",
+        roleNotes: "Dignified devoted woman follower with modest robe and head covering.",
+        relatedReferences: ["Mark", "Matthew", "Luke", "John"]
+      },
+      {
+        id: "jairus",
+        name: "Jairus",
+        kind: "individual",
+        roleNotes: "Synagogue leader with formal robe and anxious dignity.",
+        relatedReferences: ["Mark 5"]
+      },
+      {
+        id: "bartimaeus",
+        name: "Bartimaeus",
+        kind: "individual",
+        roleNotes: "Blind beggar with staff and hopeful pleading expression.",
+        relatedReferences: ["Mark 10"]
+      },
+      {
+        id: "herod-antipas",
+        name: "Herod Antipas",
+        kind: "individual",
+        roleNotes: "Regal calculating ruler; distinct from Agrippa I and Agrippa II.",
+        relatedReferences: ["Mark 6"]
+      },
+      {
+        id: "pilate",
+        name: "Pilate",
+        kind: "individual",
+        roleNotes: "Roman governor with stern pragmatic bearing.",
+        relatedReferences: ["Mark Passion narrative", "other Gospels"]
+      }
+    ]
+  },
+  {
+    id: "mark-sheet-02",
+    title: "Mark Sheet 02 - Passion and Resurrection",
+    scope: "Mark",
+    filename:
+      "Mark Sheet 2 - Barabbas, Simon of Cyrene, Joseph of Arimathea, Young man at tomb, Women at tomb, Roman centurion at cross.png",
+    relativePath:
+      "assets/characters/Mark Character Library/Mark Sheet 2 - Barabbas, Simon of Cyrene, Joseph of Arimathea, Young man at tomb, Women at tomb, Roman centurion at cross.png",
+    usageNotes: "Passion and resurrection continuity sheet for Mark and parallel Gospel scenes.",
+    entries: [
+      {
+        id: "barabbas",
+        name: "Barabbas",
+        kind: "individual",
+        roleNotes: "Rough prisoner or rebel with chains and hardened expression.",
+        relatedReferences: ["Mark 15"]
+      },
+      {
+        id: "simon-of-cyrene",
+        name: "Simon of Cyrene",
+        kind: "individual",
+        roleNotes: "Strong burden-bearing traveler figure.",
+        relatedReferences: ["Mark 15"]
+      },
+      {
+        id: "joseph-of-arimathea",
+        name: "Joseph of Arimathea",
+        kind: "individual",
+        roleNotes: "Wealthy respected council member with courageous dignity.",
+        relatedReferences: ["Mark 15"]
+      },
+      {
+        id: "young-man-at-the-tomb",
+        name: "Young man at the tomb / angelic messenger",
+        kind: "individual",
+        roleNotes: "Youthful white-robed messenger figure.",
+        relatedReferences: ["Mark 16"]
+      },
+      {
+        id: "women-at-the-tomb",
+        name: "Women at the tomb",
+        kind: "group",
+        roleNotes: "Devoted women grouped for resurrection scenes.",
+        relatedReferences: ["Mark 16", "parallel resurrection narratives"]
+      },
+      {
+        id: "roman-centurion-at-the-cross",
+        name: "Roman centurion at the cross",
+        kind: "individual",
+        roleNotes: "Roman officer with spiritually struck expression.",
+        relatedReferences: ["Mark 15", "parallel Passion narratives"]
+      }
+    ]
+  },
+  {
+    id: "mark-group-01",
+    title: "Mark Group 01 - Galilean Fishermen Lake Crowd",
+    scope: "Mark",
+    filename: "Mark Crowd Sheet 1 - Galilean fishermen, lake crowd.png",
+    relativePath:
+      "assets/characters/Mark Character Library/Mark Crowd Sheet 1 - Galilean fishermen, lake crowd.png",
+    usageNotes: "Lake-shore and disciple-calling archetypes for Mark scenes.",
+    entries: [
+      {
+        id: "galilean-fisherman-elder",
+        name: "Fisherman elder",
+        kind: "group",
+        roleNotes: "Older fisherman archetype with nets and rough clothing.",
+        relatedReferences: ["calling disciples", "teaching by the sea", "feeding crowds"]
+      },
+      {
+        id: "galilean-net-mender",
+        name: "Net-mender",
+        kind: "group",
+        roleNotes: "Working shoreline archetype.",
+        relatedReferences: ["calling disciples", "teaching by the sea", "feeding crowds"]
+      },
+      {
+        id: "galilean-boatman",
+        name: "Boatman",
+        kind: "group",
+        roleNotes: "Boat-handling archetype for lakeside scenes.",
+        relatedReferences: ["calling disciples", "teaching by the sea", "feeding crowds"]
+      },
+      {
+        id: "galilean-young-lakeside-disciple",
+        name: "Young lakeside disciple",
+        kind: "group",
+        roleNotes: "Younger follower archetype for shore scenes.",
+        relatedReferences: ["calling disciples", "teaching by the sea", "feeding crowds"]
+      },
+      {
+        id: "galilean-fish-seller",
+        name: "Fish seller",
+        kind: "group",
+        roleNotes: "Marketplace shoreline archetype.",
+        relatedReferences: ["calling disciples", "teaching by the sea", "feeding crowds"]
+      },
+      {
+        id: "galilean-curious-shoreline-listener",
+        name: "Curious shoreline listener",
+        kind: "group",
+        roleNotes: "Listener archetype for sea-of-Galilee crowd scenes.",
+        relatedReferences: ["calling disciples", "teaching by the sea", "feeding crowds"]
+      }
+    ]
+  },
+  {
+    id: "mark-group-02",
+    title: "Mark Group 02 - Sick and Healed People",
+    scope: "Mark",
+    filename: "Mark Crowd Sheet 2 - sick and healed people.png",
+    relativePath:
+      "assets/characters/Mark Character Library/Mark Crowd Sheet 2 - sick and healed people.png",
+    usageNotes: "Healing-scene archetypes that contrast suffering and restoration.",
+    entries: [
+      {
+        id: "mark-lame-beggar",
+        name: "Lame beggar",
+        kind: "group",
+        roleNotes: "Humble suffering archetype for healing scenes.",
+        relatedReferences: ["Mark healing scenes"]
+      },
+      {
+        id: "mark-blind-man",
+        name: "Blind man",
+        kind: "group",
+        roleNotes: "Blind-healing archetype with staff cues.",
+        relatedReferences: ["Mark healing scenes"]
+      },
+      {
+        id: "mark-sick-woman",
+        name: "Sick woman",
+        kind: "group",
+        roleNotes: "Worn-garment healing-scene archetype.",
+        relatedReferences: ["Mark healing scenes"]
+      },
+      {
+        id: "mark-healed-man",
+        name: "Healed man",
+        kind: "group",
+        roleNotes: "Restored figure with uplifted expression.",
+        relatedReferences: ["Mark healing scenes"]
+      },
+      {
+        id: "mark-grateful-mother",
+        name: "Grateful mother",
+        kind: "group",
+        roleNotes: "Healing-response archetype.",
+        relatedReferences: ["Mark healing scenes"]
+      },
+      {
+        id: "mark-restored-elder",
+        name: "Restored elder",
+        kind: "group",
+        roleNotes: "Older restored figure for mercy scenes.",
+        relatedReferences: ["Mark healing scenes"]
+      }
+    ]
+  },
+  {
+    id: "mark-group-03",
+    title: "Mark Group 03 - Pharisees and Scribes",
+    scope: "Mark",
+    filename: "Mark Crowd Sheet 3 - Pharisees and scribes.png",
+    relativePath:
+      "assets/characters/Mark Character Library/Mark Crowd Sheet 3 - Pharisees and scribes.png",
+    usageNotes: "Debate and controversy archetypes for Mark's religious-opposition scenes.",
+    entries: [
+      {
+        id: "mark-senior-pharisee",
+        name: "Senior Pharisee",
+        kind: "group",
+        roleNotes: "Older formal opponent archetype.",
+        relatedReferences: ["Mark disputes", "synagogue scenes", "temple controversies"]
+      },
+      {
+        id: "mark-temple-scribe",
+        name: "Temple scribe",
+        kind: "group",
+        roleNotes: "Writing-material and debate archetype.",
+        relatedReferences: ["Mark disputes", "synagogue scenes", "temple controversies"]
+      },
+      {
+        id: "mark-law-teacher",
+        name: "Law teacher",
+        kind: "group",
+        roleNotes: "Formal teacher archetype for theological tests.",
+        relatedReferences: ["Mark disputes", "synagogue scenes", "temple controversies"]
+      },
+      {
+        id: "mark-skeptical-pharisee",
+        name: "Skeptical Pharisee",
+        kind: "group",
+        roleNotes: "Questioning opponent archetype.",
+        relatedReferences: ["Mark disputes", "synagogue scenes", "temple controversies"]
+      },
+      {
+        id: "mark-debating-elder",
+        name: "Debating elder",
+        kind: "group",
+        roleNotes: "Verbal-opposition archetype.",
+        relatedReferences: ["Mark disputes", "synagogue scenes", "temple controversies"]
+      },
+      {
+        id: "mark-young-scribe",
+        name: "Young scribe",
+        kind: "group",
+        roleNotes: "Younger formal-student archetype.",
+        relatedReferences: ["Mark disputes", "synagogue scenes", "temple controversies"]
+      }
+    ]
+  },
+  {
+    id: "mark-group-04",
+    title: "Mark Group 04 - Roman Execution Detail",
+    scope: "Mark",
+    filename: "Mark Crowd Sheet 4 - Roman execution detail.png",
+    relativePath:
+      "assets/characters/Mark Character Library/Mark Crowd Sheet 4 - Roman execution detail.png",
+    usageNotes: "Passion-era Roman military archetypes. Keep them stern but not graphic.",
+    entries: [
+      {
+        id: "mark-execution-centurion",
+        name: "Execution centurion",
+        kind: "group",
+        roleNotes: "Lead execution detail archetype.",
+        relatedReferences: ["Passion narrative", "trial and crucifixion scenes"]
+      },
+      {
+        id: "mark-cross-escort-soldier",
+        name: "Cross escort soldier",
+        kind: "group",
+        roleNotes: "Roman escort archetype for Passion movement scenes.",
+        relatedReferences: ["Passion narrative", "trial and crucifixion scenes"]
+      },
+      {
+        id: "mark-spear-guard",
+        name: "Spear guard",
+        kind: "group",
+        roleNotes: "Stationed guard archetype for execution scenes.",
+        relatedReferences: ["Passion narrative", "trial and crucifixion scenes"]
+      },
+      {
+        id: "mark-rope-handler",
+        name: "Rope handler",
+        kind: "group",
+        roleNotes: "Laboring soldier archetype for custody and execution detail.",
+        relatedReferences: ["Passion narrative", "trial and crucifixion scenes"]
+      },
+      {
+        id: "mark-watch-soldier",
+        name: "Watch soldier",
+        kind: "group",
+        roleNotes: "Guard archetype for ongoing Roman watch.",
+        relatedReferences: ["Passion narrative", "trial and crucifixion scenes"]
+      },
+      {
+        id: "mark-young-auxiliary",
+        name: "Young auxiliary",
+        kind: "group",
+        roleNotes: "Younger military-support archetype.",
+        relatedReferences: ["Passion narrative", "trial and crucifixion scenes"]
+      }
+    ]
+  },
+  {
+    id: "mark-group-05",
+    title: "Mark Group 05 - Passover Jerusalem Crowd",
+    scope: "Mark",
+    filename: "Mark Crowd Sheet 5 - Passover Jerusalem Crowd.png",
+    relativePath:
+      "assets/characters/Mark Character Library/Mark Crowd Sheet 5 - Passover Jerusalem Crowd.png",
+    usageNotes: "Pilgrim and city-crowd archetypes for festival Jerusalem scenes.",
+    entries: [
+      {
+        id: "mark-pilgrim-father",
+        name: "Pilgrim father",
+        kind: "group",
+        roleNotes: "Festival traveler archetype.",
+        relatedReferences: ["Triumphal entry", "Passover festival scenes", "trial crowd"]
+      },
+      {
+        id: "mark-pilgrim-mother",
+        name: "Pilgrim mother",
+        kind: "group",
+        roleNotes: "Festival traveler archetype with family cues.",
+        relatedReferences: ["Triumphal entry", "Passover festival scenes", "trial crowd"]
+      },
+      {
+        id: "mark-young-pilgrim",
+        name: "Young pilgrim",
+        kind: "group",
+        roleNotes: "Younger festival-crowd archetype.",
+        relatedReferences: ["Triumphal entry", "Passover festival scenes", "trial crowd"]
+      },
+      {
+        id: "mark-festival-merchant",
+        name: "Festival merchant",
+        kind: "group",
+        roleNotes: "Market-crowd archetype for busy Jerusalem scenes.",
+        relatedReferences: ["Triumphal entry", "Passover festival scenes", "trial crowd"]
+      },
+      {
+        id: "mark-elder-worshiper",
+        name: "Elder worshiper",
+        kind: "group",
+        roleNotes: "Older festival worshiper archetype.",
+        relatedReferences: ["Triumphal entry", "Passover festival scenes", "trial crowd"]
+      },
+      {
+        id: "mark-curious-boy",
+        name: "Curious boy",
+        kind: "group",
+        roleNotes: "Young observer archetype for city and temple crowds.",
+        relatedReferences: ["Triumphal entry", "Passover festival scenes", "trial crowd"]
+      }
+    ]
+  }
+].map((sheet) => ({
+  ...sheet,
+  relativePath: sheet.relativePath,
+  assetSrc: assetPath(sheet.relativePath)
+})) as CanonSheetRecord[];
+
+export const flattenedCatalogEntries: FlattenedCanonEntry[] = characterCatalog.flatMap((sheet) =>
+  sheet.entries.map((entry) => ({
+    ...entry,
+    sheetId: sheet.id,
+    sheetTitle: sheet.title,
+    sheetFilename: sheet.filename,
+    sheetScope: sheet.scope,
+    relativePath: sheet.relativePath
+  }))
+);

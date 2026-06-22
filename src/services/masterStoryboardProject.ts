@@ -9,7 +9,7 @@ import {
 } from "../utils/canonPrompting";
 
 const DEFAULT_MASTER_SCRIPT_FILE = "Master Storyboard v5.docx";
-export const MASTER_SCRIPT_REVISION = "v5-rebuild-2026-06-18c";
+export const MASTER_SCRIPT_REVISION = "v5-rebuild-2026-06-18j";
 
 const blockHeadingPattern = /^BLOCK\s+(\d+):\s*(.+)$/i;
 const pageHeadingPattern = /^Page\s+(\d+):\s*(.+)$/i;
@@ -42,6 +42,12 @@ const makeMasterAssignment = (
 });
 
 const normalizeTextValue = (value: string) => value.trim().replace(/\s+/g, " ");
+const normalizeForMatch = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ");
 
 const extractScriptureBounds = (reference: string): ParsedScriptureRange | null => {
   const normalized = normalizeTextValue(reference);
@@ -283,6 +289,82 @@ const addSpeechLine = (
   }
 };
 
+const applyActsCanonPanelCorrections = (panel: Panel, sourceDoc: string) => {
+  if (panel.panelNumber === "Panel 20.1") {
+    const peterBubble = panel.speechBubbles.find(
+      (bubble) => normalizeTextValue(bubble.speaker) === "Peter"
+    );
+    const corneliusClosingBubble = panel.speechBubbles.find(
+      (bubble) =>
+        normalizeTextValue(bubble.speaker) === "Cornelius" &&
+        /presence of god to hear all that you have been commanded/i.test(bubble.englishText)
+    );
+
+    panel.speechBubbles = [
+      peterBubble ??
+        makeSpeechBubble(
+          "Peter",
+          "\"“Stand up; I too am a man.” ... “You yourselves know how unlawful it is for a Jew to associate with or to visit anyone of another nation, but God has shown me that I should not call any person common or unclean.\" \"So when I was sent for, I came without objection. I ask then why you sent for me.”\"",
+          "\"“Akiju kui lewo dani cem tungwatu dihyeisi he.” ... “Jo nibreisi mem je bipia mben Yahudi ide nicukti ggai ser nye bipai bipia harin dima nuug cem kep ngkiai nya ide ig ba, nisrig ikieti cem a. Noro Allah pingok dingonti leu binhyepo dimbus nggok tungwatu nya ba, dingat bihi nok yo di nirom kuisi au.\" \"Gima rino tirigi na di Andigpoi asok ahyet hwou mem da lene dingon buhun tut gi dikwei cem kep na di Andigpoi bi. Gima rino nogindini dihig ser na tut nggon rino ahig da kwei i.”\"",
+          "Acts 10:26b, 28b-29",
+          makeMasterAssignment("Acts 10:26b, 28b-29", sourceDoc),
+          makeMasterAssignment("Acts 10:26b, 28b-29", sourceDoc)
+        ),
+      makeSpeechBubble(
+        "Cornelius",
+        "\"“Four days ago, about this hour, I was praying in my house at the ninth hour, and behold, a man stood before me in bright clothing\" \"and said... Send therefore to Joppa and ask for Simon who is called Peter... So I sent for you at once, and you have been kind enough to come.”\"",
+        "\"“Njap ningai gi pini jug lene dingat nadi mem jam ningai di mpia caisi leu api tungwagom di juk sinsun di jinjit kei kwei ya kros ei doho bei.\" \"Noni pai bida... Ma apinak tungwahi ug ei minu ndig Yope leu binhyepo noni nggok ser Simon Petrus... Gima rino disok dihyet haninyai hwou ndam na di Andigpoi a. Jo nibreisi bipia angon nggriu sut nye jit-jau lewo akwei su.”\"",
+        "Acts 10:30-33a",
+        makeMasterAssignment("Acts 10:30-33a", sourceDoc),
+        makeMasterAssignment("Acts 10:30-33a", sourceDoc)
+      ),
+      corneliusClosingBubble ??
+        makeSpeechBubble(
+          "Cornelius",
+          "\"“Now therefore we are all here in the presence of God to hear all that you have been commanded by the Lord.”\"",
+          "\"“Nogindia nahagom ninduk yam kwei ei Allah niyai him biningon ya mem nihyet di Allah mipai tug hon na di Andigpoi ahui him.”\"",
+          "Acts 10:33b",
+          makeMasterAssignment("Acts 10:33b", sourceDoc),
+          makeMasterAssignment("Acts 10:33b", sourceDoc)
+        )
+    ];
+
+    panel.narrationBoxes = [
+      makeNarrationBox(
+        "\"The next day he rose and went away with them... And on the following day they entered Caesarea. Cornelius was expecting them and had called together his relatives and close friends.\" \"When Peter entered, Cornelius met him and fell down at his feet and worshiped him.\" \"But Peter lifted him up, saying,\" \"And as he talked with him, he went in and found many persons gathered.\"",
+        "\"Njapti kui bu lene Petrus kiju bibit yok ba... Njapti kui bu lene Petrus nya yuug krau minu ndig Kaisaria. Mpe dima lene Kornelius cem kep puig ser ikweisi binduk nide bat nya kin nisut bat di ingon ce yam bi nya yahagom ba, ikwei dem yam ei su.\" \"Hammi tirigi Petrus kwei krau rino Kornelius ya um noni bikuk no ei Petrus nimig him.\" \"Noro Petrus brim Kornelius ninda kui bipai ser,\" \"Petrus mbrap bit noni bicoi kikau ug ei ig bei lene ngat lo, tungwatu ningot ndig idem yam ei su.\"",
+        "Acts 10:23b-26a, 27-28a",
+        makeMasterAssignment("Acts 10:23b-26a, 27-28a", sourceDoc),
+        makeMasterAssignment("Acts 10:23b-26a, 27-28a", sourceDoc)
+      )
+    ];
+
+    panel.characters = uniqueCharacters(
+      panel.characters.filter((name) => normalizeForMatch(name) !== "jesus").concat(["Peter", "Cornelius", "Crowd"])
+    );
+  }
+
+  if (panel.panelNumber === "Panel 20.2") {
+    panel.characters = uniqueCharacters(
+      panel.characters.filter((name) => normalizeForMatch(name) !== "jesus").concat(["Peter", "Cornelius", "Crowd"])
+    );
+  }
+
+  if (panel.panelNumber === "Panel 34.1") {
+    panel.characters = uniqueCharacters(panel.characters.concat(["Agabus", "Paul", "Crowd"]));
+  }
+
+  if (panel.panelNumber === "Panel 34.4") {
+    panel.characters = uniqueCharacters(panel.characters.concat(["Paul", "Centurion", "Roman tribune"]));
+  }
+
+  if (panel.panelNumber === "Panel 36.1") {
+    panel.characters = uniqueCharacters(panel.characters.concat(["Paul", "Felix", "Drusilla"]));
+  }
+
+  return panel;
+};
+
 const finalizePanel = (panel: Panel) => {
   if (!panel.sceneDescription) {
     panel.sceneDescription =
@@ -358,12 +440,70 @@ const finalizePanel = (panel: Panel) => {
     panel.characters.push("Apostles");
   }
 
+  const corneliusMessengerText = [
+    panel.sceneDescription,
+    panel.englishPanelTitle,
+    panel.hatamPanelTitle,
+    panel.speaker,
+    ...panel.characters,
+    ...panel.speechBubbles.flatMap((bubble) => [bubble.speaker, bubble.englishText, bubble.hatamText]),
+    ...panel.narrationBoxes.flatMap((item) => [item.englishText, item.hatamText])
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const isCorneliusMessengerArrivalPanel =
+    panel.panelNumber === "Panel 19.3" ||
+    (/\bpeter\b/i.test(corneliusMessengerText) &&
+      /\b(three men|messengers|sent by cornelius|holy angel|come to his house)\b/i.test(
+        corneliusMessengerText
+      ));
+
+  if (isCorneliusMessengerArrivalPanel) {
+    panel.characters = panel.characters.filter(
+      (name) => normalizeForMatch(name) !== "cornelius"
+    );
+
+    if (!panel.characters.some((name) => normalizeForMatch(name) === "messengers")) {
+      panel.characters.push("Messengers");
+    }
+  }
+
+  applyActsCanonPanelCorrections(panel, panel.scriptureReferences.sourceDoc ?? DEFAULT_MASTER_SCRIPT_FILE);
   panel.characters = expandGenericDiscipleMentions(panel.characters);
 
   return syncPanelLegacyFields(panel);
 };
 
 const uniqueCharacters = (characters: string[]) => Array.from(new Set(characters.filter(Boolean)));
+
+const renumberComicPagesSequentially = (blocks: Block[]) => {
+  let nextPageNumber = 1;
+
+  return blocks.map((block) => ({
+    ...block,
+    pages: block.pages.map((page) => {
+      const sourcePageNumber = page.pageNumber;
+      const renumberedPage = {
+        ...page,
+        pageNumber: nextPageNumber,
+        panels: page.panels.map((panel, index) => ({
+          ...panel,
+          pageNumber: nextPageNumber,
+          panelNumber: `Panel ${nextPageNumber}.${index + 1}`,
+          notes:
+            sourcePageNumber === nextPageNumber
+              ? panel.notes
+              : [panel.notes, `Master storyboard source page: ${sourcePageNumber}`]
+                  .filter(Boolean)
+                  .join(" | ")
+        }))
+      };
+
+      nextPageNumber += 1;
+      return renumberedPage;
+    })
+  }));
+};
 
 export const buildProjectFromMasterStoryboard = (
   sourceDoc: SourceDocument,
@@ -519,7 +659,9 @@ export const buildProjectFromMasterStoryboard = (
     }
   });
 
-  blocks.forEach((block) => {
+  const sequentialBlocks = renumberComicPagesSequentially(blocks);
+
+  sequentialBlocks.forEach((block) => {
     const references = block.pages.flatMap((page) =>
       page.panels.flatMap((panel) => [
         panel.scriptureReferences.narration,
@@ -563,7 +705,7 @@ export const buildProjectFromMasterStoryboard = (
     masterScriptFileName: sourceDoc.fileName || DEFAULT_MASTER_SCRIPT_FILE,
     masterScriptRevision: MASTER_SCRIPT_REVISION,
     masterScriptImportedAt: nowIso(),
-    blocks,
+    blocks: sequentialBlocks,
     titlePage,
     backCoverPage,
     englishSourceDocs: existing?.englishSourceDocs ?? [],

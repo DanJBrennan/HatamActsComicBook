@@ -53,6 +53,13 @@ interface ImageGenerationProgress {
   currentStep: string;
 }
 
+interface GeneratedPageImages {
+  englishBlob: Blob;
+  hatamBlob: Blob;
+  englishImageDataUrl: string;
+  hatamImageDataUrl: string;
+}
+
 interface SavedApprovedImagesPayload {
   directory: string;
   englishFileName: string;
@@ -214,6 +221,45 @@ const findSelectedPage = (project: ProjectState, selection: Selection): Page => 
   return page;
 };
 
+const findPageById = (project: ProjectState, pageId: string) => {
+  if (project.titlePage.pageId === pageId) {
+    return project.titlePage;
+  }
+  if (project.backCoverPage.pageId === pageId) {
+    return project.backCoverPage;
+  }
+
+  for (const block of project.blocks) {
+    const page = block.pages.find((item) => item.pageId === pageId);
+    if (page) {
+      return page;
+    }
+  }
+
+  return null;
+};
+
+const updatePageById = (
+  project: ProjectState,
+  pageId: string,
+  updater: (page: Page) => Page
+) => {
+  if (project.titlePage.pageId === pageId) {
+    return { ...project, titlePage: updater(project.titlePage) };
+  }
+  if (project.backCoverPage.pageId === pageId) {
+    return { ...project, backCoverPage: updater(project.backCoverPage) };
+  }
+
+  return {
+    ...project,
+    blocks: project.blocks.map((block) => ({
+      ...block,
+      pages: block.pages.map((page) => (page.pageId === pageId ? updater(page) : page))
+    }))
+  };
+};
+
 const updateSelectedPage = (
   project: ProjectState,
   selection: Selection,
@@ -362,12 +408,27 @@ function App() {
   const [isGeneratingImages, setIsGeneratingImages] = useState(false);
   const [imageGenerationProgress, setImageGenerationProgress] =
     useState<ImageGenerationProgress | null>(null);
+  const [batchSelectionPageIds, setBatchSelectionPageIds] = useState<string[]>([]);
+  const [activeGenerationPageIds, setActiveGenerationPageIds] = useState<string[]>([]);
+  const [batchConcurrency, setBatchConcurrency] = useState(2);
   const [expandedImage, setExpandedImage] = useState<{ src: string; title: string } | null>(null);
   const [localEnglishDir, setLocalEnglishDir] = useState("C:\\Users\\danbr\\Downloads\\English\\Acts\\");
   const [localHatamDir, setLocalHatamDir] = useState("C:\\Users\\danbr\\Downloads\\Hatam\\Acts\\");
 
   useEffect(() => {
     saveProjectState(project);
+  }, [project]);
+
+  useEffect(() => {
+    const validPageIds = new Set(allPages(project).map((page) => page.pageId));
+    setBatchSelectionPageIds((current) => {
+      const filtered = current.filter((pageId) => validPageIds.has(pageId));
+      return filtered.length === current.length ? current : filtered;
+    });
+    setActiveGenerationPageIds((current) => {
+      const filtered = current.filter((pageId) => validPageIds.has(pageId));
+      return filtered.length === current.length ? current : filtered;
+    });
   }, [project]);
 
   useEffect(() => {
@@ -470,6 +531,10 @@ function App() {
   }, [loadedFromSavedState, needsStartupRebuild, project]);
 
   const selectedPage = useMemo(() => findSelectedPage(project, selection), [project, selection]);
+  const comicPages = useMemo(
+    () => project.blocks.flatMap((block) => block.pages),
+    [project]
+  );
   const pageBlockingIssues = blockingIssuesForPage(selectedPage);
   const pageReviewWarnings = reviewWarningsForPage(selectedPage);
   const pageCount = allPages(project).length;
@@ -484,12 +549,29 @@ function App() {
     selection.kind === "comic"
       ? project.blocks.find((block) => block.blockId === selection.blockId) ?? null
       : null;
+  const selectedBatchPages = useMemo(
+    () =>
+      batchSelectionPageIds
+        .map((pageId) => findPageById(project, pageId))
+        .filter((page): page is Page => page !== null && page.pageType === "comic"),
+    [batchSelectionPageIds, project]
+  );
+  const batchBlockingIssues = useMemo(
+    () =>
+      selectedBatchPages.flatMap((page) =>
+        blockingIssuesForPage(page).map((issue) => `Page ${page.pageNumber}: ${issue}`)
+      ),
+    [selectedBatchPages]
+  );
   const imageGenerationPercent = imageGenerationProgress
     ? Math.round((imageGenerationProgress.completed / imageGenerationProgress.total) * 100)
     : 0;
 
   const patchSelectedPage = (updater: (page: Page) => Page) =>
     setProject((current) => updateSelectedPage(current, selection, updater));
+
+  const patchPageById = (pageId: string, updater: (page: Page) => Page) =>
+    setProject((current) => updatePageById(current, pageId, updater));
 
   const updatePanel = (panelId: string, updater: (panel: Panel) => Panel) => {
     patchSelectedPage((page) => ({
@@ -550,6 +632,69 @@ function App() {
         notes
       });
     });
+  };
+
+  const appendPageLog = (
+    page: Page,
+    key:
+      | "generationLog"
+      | "approvalLog"
+      | "scriptureIntegrityLog"
+      | "scriptUpdateLog"
+      | "fileImportLog"
+      | "errors",
+    userAction: string,
+    notes?: string
+  ) => {
+    setProject((current) =>
+      appendLog(current, key, {
+        id: makeId("log"),
+        timestamp: nowIso(),
+        userAction,
+        pageId: page.pageId,
+        blockId: page.blockId,
+        notes
+      })
+    );
+  };
+
+  const generateImagesForPage = async (
+    page: Page,
+    onProgress?: (step: "english_complete" | "hatam_complete") => void
+  ): Promise<GeneratedPageImages> => {
+    const promptContext = buildPageImagePromptContext(page);
+    const englishRequest = generatePageImage(
+      page,
+      "english",
+      project.globalImageDirection,
+      promptContext
+    ).then((blob) => {
+      onProgress?.("english_complete");
+      return blob;
+    });
+
+    const hatamRequest = generatePageImage(
+      page,
+      "hatam",
+      project.globalImageDirection,
+      promptContext
+    ).then((blob) => {
+      onProgress?.("hatam_complete");
+      return blob;
+    });
+
+    const [englishBlob, hatamBlob] = await Promise.all([englishRequest, hatamRequest]);
+    const [englishImageDataUrl, hatamImageDataUrl] = await Promise.all([
+      blobToDataUrl(englishBlob),
+      blobToDataUrl(hatamBlob)
+    ]);
+
+    return {
+      englishBlob,
+      hatamBlob,
+      englishImageDataUrl,
+      hatamImageDataUrl
+    };
   };
 
   const handleImportMock = () => {
@@ -754,41 +899,24 @@ function App() {
     });
     setBusyMessage(`Generating AI page images for page ${selectedPage.pageNumber}...`);
     try {
-      const promptContext = buildPageImagePromptContext(selectedPage);
-      const trackCompletion = (completed: number, currentStep: string) => {
-        setImageGenerationProgress({
-          completed,
-          total: 2,
-          currentStep
+      const { englishBlob, hatamBlob, englishImageDataUrl, hatamImageDataUrl } =
+        await generateImagesForPage(selectedPage, (step) => {
+          if (step === "english_complete") {
+            setImageGenerationProgress({
+              completed: 1,
+              total: 2,
+              currentStep:
+                "English verification image complete. Generating Hatam final-language image..."
+            });
+            return;
+          }
+
+          setImageGenerationProgress({
+            completed: 2,
+            total: 2,
+            currentStep: "Hatam final-language image complete."
+          });
         });
-      };
-
-      const englishRequest = generatePageImage(
-        selectedPage,
-        "english",
-        project.globalImageDirection,
-        promptContext
-      ).then((blob) => {
-        trackCompletion(1, "English verification image complete. Generating Hatam final-language image...");
-        return blob;
-      });
-
-      const hatamRequest = generatePageImage(
-        selectedPage,
-        "hatam",
-        project.globalImageDirection,
-        promptContext
-      ).then((blob) => {
-        trackCompletion(2, "Hatam final-language image complete.");
-        return blob;
-      });
-
-      const [englishBlob, hatamBlob] = await Promise.all([englishRequest, hatamRequest]);
-
-      const [englishImageDataUrl, hatamImageDataUrl] = await Promise.all([
-        blobToDataUrl(englishBlob),
-        blobToDataUrl(hatamBlob)
-      ]);
 
       patchSelectedPage((page) => ({
         ...page,
@@ -831,6 +959,147 @@ function App() {
       logAndSetProject("errors", "image_generation_error", message);
     } finally {
       setIsGeneratingImages(false);
+      setImageGenerationProgress(null);
+      setBusyMessage("");
+    }
+  };
+
+  const toggleBatchPageSelection = (pageId: string) => {
+    setBatchSelectionPageIds((current) =>
+      current.includes(pageId)
+        ? current.filter((item) => item !== pageId)
+        : [...current, pageId]
+    );
+  };
+
+  const handleSelectCurrentPageForBatch = () => {
+    if (selectedPage.pageType !== "comic") {
+      return;
+    }
+
+    setBatchSelectionPageIds((current) =>
+      current.includes(selectedPage.pageId) ? current : [...current, selectedPage.pageId]
+    );
+  };
+
+  const handleSelectCurrentBlockForBatch = () => {
+    if (!selectedBlock) {
+      return;
+    }
+
+    setBatchSelectionPageIds((current) => {
+      const next = new Set(current);
+      selectedBlock.pages.forEach((page) => next.add(page.pageId));
+      return Array.from(next);
+    });
+  };
+
+  const handleClearBatchSelection = () => {
+    setBatchSelectionPageIds([]);
+  };
+
+  const handleGenerateSelectedPages = async () => {
+    setError(null);
+    if (selectedBatchPages.length === 0) {
+      setError("Select at least one comic page for batch generation.");
+      return;
+    }
+    if (batchBlockingIssues.length > 0) {
+      setError(`Batch generation blocked:\n${batchBlockingIssues.join("\n")}`);
+      return;
+    }
+
+    const totalSteps = selectedBatchPages.length * 2;
+    let completedSteps = 0;
+    const concurrency = Math.max(1, Math.min(batchConcurrency, selectedBatchPages.length));
+    setIsGeneratingImages(true);
+    setActiveGenerationPageIds([]);
+    setImageGenerationProgress({
+      completed: 0,
+      total: totalSteps,
+      currentStep: `Queued ${selectedBatchPages.length} page(s). Running up to ${concurrency} page(s) at once.`
+    });
+    setBusyMessage(
+      `Generating AI page images for ${selectedBatchPages.length} page(s) with concurrency ${concurrency}...`
+    );
+
+    try {
+      const processPage = async (page: Page) => {
+        setActiveGenerationPageIds((current) => [...current, page.pageId]);
+        const generatedImages = await generateImagesForPage(page, (step) => {
+          completedSteps += 1;
+          const phaseLabel =
+            step === "english_complete"
+              ? `Page ${page.pageNumber} English verification image complete.`
+              : `Page ${page.pageNumber} Hatam final-language image complete.`;
+          setImageGenerationProgress({
+            completed: completedSteps,
+            total: totalSteps,
+            currentStep: phaseLabel
+          });
+        });
+
+        patchPageById(page.pageId, (currentPage) => ({
+          ...currentPage,
+          images: {
+            englishImagePath: generatedImages.englishImageDataUrl,
+            hatamImagePath: generatedImages.hatamImageDataUrl,
+            englishImageDataUrl: generatedImages.englishImageDataUrl,
+            hatamImageDataUrl: generatedImages.hatamImageDataUrl
+          },
+          approvalStatus: "generated",
+          updatedAt: nowIso(),
+          revisionHistory: [
+            {
+              id: makeId("rev"),
+              timestamp: nowIso(),
+              action: "generate_mock_images",
+              promptPatch: currentPage.promptPatch
+            },
+            ...currentPage.revisionHistory
+          ]
+        }));
+
+        appendPageLog(
+          page,
+          "generationLog",
+          "generate_page_images",
+          `Generated English and Hatam placeholder PNGs for page ${page.pageNumber}.`
+        );
+        setActiveGenerationPageIds((current) => current.filter((pageId) => pageId !== page.pageId));
+
+        downloadBlob(
+          generatedImages.englishBlob,
+          `page_${String(page.pageNumber).padStart(3, "0")}_${page.pageType}_english.png`
+        );
+        downloadBlob(
+          generatedImages.hatamBlob,
+          `page_${String(page.pageNumber).padStart(3, "0")}_${page.pageType}_hatam.png`
+        );
+      };
+
+      let nextPageIndex = 0;
+      const workers = Array.from({ length: concurrency }, async () => {
+        while (nextPageIndex < selectedBatchPages.length) {
+          const page = selectedBatchPages[nextPageIndex];
+          nextPageIndex += 1;
+          await processPage(page);
+        }
+      });
+
+      await Promise.all(workers);
+    } catch (caught) {
+      const message = caught instanceof Error ? caught.message : "Unknown image generation error";
+      setError(message);
+      appendPageLog(
+        selectedBatchPages[0],
+        "errors",
+        "image_generation_error",
+        message
+      );
+    } finally {
+      setIsGeneratingImages(false);
+      setActiveGenerationPageIds([]);
       setImageGenerationProgress(null);
       setBusyMessage("");
     }
@@ -978,24 +1247,75 @@ function App() {
                 <strong>{block.englishTitle}</strong>
               </div>
               {block.pages.map((page) => (
-                <button
-                  key={page.pageId}
-                  className={`nav-button ${selection.kind === "comic" && selection.pageId === page.pageId ? "active" : ""}`}
-                  onClick={() =>
-                    setSelection({
-                      kind: "comic",
-                      blockId: block.blockId,
-                      pageId: page.pageId
-                    })
-                  }
-                >
-                  Page {page.pageNumber}
-                </button>
+                <div key={page.pageId} className="nav-page-row">
+                  <button
+                    className={`nav-button ${selection.kind === "comic" && selection.pageId === page.pageId ? "active" : ""}`}
+                    onClick={() =>
+                      setSelection({
+                        kind: "comic",
+                        blockId: block.blockId,
+                        pageId: page.pageId
+                      })
+                    }
+                  >
+                    Page {page.pageNumber}
+                    {activeGenerationPageIds.includes(page.pageId) ? " • Generating" : ""}
+                  </button>
+                  <button
+                    className={`tiny-button batch-toggle ${batchSelectionPageIds.includes(page.pageId) ? "selected" : ""}`}
+                    onClick={() => toggleBatchPageSelection(page.pageId)}
+                    type="button"
+                    aria-label={
+                      batchSelectionPageIds.includes(page.pageId)
+                        ? `Remove page ${page.pageNumber} from batch selection`
+                        : `Add page ${page.pageNumber} to batch selection`
+                    }
+                  >
+                    {batchSelectionPageIds.includes(page.pageId) ? "Selected" : "Batch"}
+                  </button>
+                </div>
               ))}
             </div>
           ))}
           <button className="nav-button" onClick={() => setSelection({ kind: "back_cover" })}>
             Back Cover
+          </button>
+        </div>
+
+        <div className="nav-card compact">
+          <h2>Batch Generation</h2>
+          <p className="batch-summary">
+            Selected pages: {selectedBatchPages.length}
+          </p>
+          <label className="batch-config">
+            Batch Concurrency
+            <select
+              value={batchConcurrency}
+              onChange={(event) => setBatchConcurrency(Number(event.target.value))}
+              disabled={isGeneratingImages}
+            >
+              <option value={1}>1 page at a time</option>
+              <option value={2}>2 pages at a time</option>
+              <option value={3}>3 pages at a time</option>
+            </select>
+          </label>
+          <button className="action-button" onClick={handleSelectCurrentPageForBatch}>
+            Add Current Page
+          </button>
+          <button className="action-button" onClick={handleSelectCurrentBlockForBatch}>
+            Add Current Block
+          </button>
+          <button className="action-button" onClick={handleClearBatchSelection}>
+            Clear Batch Selection
+          </button>
+          <button
+            className="action-button primary"
+            onClick={handleGenerateSelectedPages}
+            disabled={isGeneratingImages || selectedBatchPages.length === 0}
+          >
+            {isGeneratingImages
+              ? "Generating Batch..."
+              : `Generate ${selectedBatchPages.length || 0} Selected Page${selectedBatchPages.length === 1 ? "" : "s"}`}
           </button>
         </div>
 
@@ -1176,17 +1496,26 @@ function App() {
           <div className="editor-card">
             <div className="card-header">
               <h3>Panel Script</h3>
-              <button
-                className="action-button primary"
-                onClick={handleGeneratePageImages}
-                disabled={isGeneratingImages}
-              >
-                {isGeneratingImages
-                  ? "Generating Images..."
-                  : pageBlockingIssues.length > 0
-                    ? `Fix ${pageBlockingIssues.length} Blocking Issue${pageBlockingIssues.length === 1 ? "" : "s"}`
-                    : "Generate Page Images"}
-              </button>
+              <div className="button-row">
+                <button
+                  className="action-button"
+                  onClick={handleSelectCurrentPageForBatch}
+                  disabled={selectedPage.pageType !== "comic"}
+                >
+                  Add To Batch
+                </button>
+                <button
+                  className="action-button primary"
+                  onClick={handleGeneratePageImages}
+                  disabled={isGeneratingImages}
+                >
+                  {isGeneratingImages
+                    ? "Generating Images..."
+                    : pageBlockingIssues.length > 0
+                      ? `Fix ${pageBlockingIssues.length} Blocking Issue${pageBlockingIssues.length === 1 ? "" : "s"}`
+                      : "Generate Current Page"}
+                </button>
+              </div>
             </div>
 
             {(isGeneratingImages || error) && (

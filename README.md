@@ -57,3 +57,20 @@ This app supports the Hatam Bible Comics production workflow for scripture revie
 - `npm run dev:all`
 - `npm run server`
 - `npm run build`
+- `npm run print:prep:a4`
+
+## Print Prep
+- `npm run print:prep:a4` converts the approved page PNGs under `approved-images/` into A4-sized `2480x3508` 300 dpi images.
+- `npm run print:prep:mixam-b5` converts the approved page PNGs into `6.9" x 9.8"` pages with `0.125"` bleed built in, producing `2145 x 3015` 300 dpi images for Mixam.
+- Output is written to `print-prep/a4/<language>/<page-folder>/`.
+- The source art is centered and upscaled, and the narrow width gap is filled by extending the page edges instead of stretching the full composition.
+- `npm run print:pdf` assembles the prepared A4 pages into printer-friendly PDFs under `output/pdf/`.
+- The PDF step writes both a full-book PDF and an interior-only PDF for each language, plus a manifest with page counts.
+- You can point `npm run print:pdf` at another prepared-output root by running the Python script directly with `--source-root`.
+- To limit output to one language, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\prepare-a4-pages.ps1 -Language english
+```
+
+- To overwrite existing prepared pages, add `-Overwrite`.

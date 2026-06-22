@@ -561,7 +561,8 @@ export const characterCatalog: CanonSheetRecord[] = [
         id: "cornelius",
         name: "Cornelius",
         kind: "individual",
-        roleNotes: "Roman centurion adapted to the Hatam world; noble and devout.",
+        roleNotes:
+          "Roman centurion adapted to the Hatam world; noble and devout, with a disciplined official bearing, squarer face, shorter neater beard, firmer jawline, and more military-groomed appearance than Peter. Do not make Cornelius look like Peter in armor.",
         relatedReferences: ["Acts 10"]
       },
       {

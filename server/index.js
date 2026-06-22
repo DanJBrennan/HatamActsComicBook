@@ -148,6 +148,12 @@ const buildPanelPrompt = (panel, variant, promptContext) => {
 const buildImagePrompt = (page, variant, globalImageDirection) => {
   const promptContext = page.promptContext ?? {};
   const languageLabel = variant === "english" ? "English" : "Hatam";
+  const hatamVisualAnchor =
+    "Important: all human figures must read unmistakably as Hatam/Papuan people with darker brown Papuan skin tones, Papuan facial structure, and Papuan hair texture. Do not drift toward pale skin, fair complexions, Euro-American faces, or generic lighter Mediterranean Bible-art defaults.";
+  const antiBleachingAnchor =
+    "Important: do not let lighting, highlights, or painterly rendering bleach characters into lighter complexions. Preserve rich darker Hatam/Papuan complexion in both key characters and background crowds.";
+  const antiGenericBibleAnchor =
+    "Important: avoid generic Westernized or standard Bible-movie faces. Use the canon sheets as identity locks so recurring characters and extras still feel specifically Hatam rather than vaguely ancient-near-east.";
 
   if (page.pageType === "title") {
     const coverWord = variant === "english" ? "ACTS" : "KISAH";
@@ -170,12 +176,79 @@ const buildImagePrompt = (page, variant, globalImageDirection) => {
       promptContext.sceneDirectives?.length
         ? `Scene-specific continuity directions: ${promptContext.sceneDirectives.join(" ")}`
         : "",
+      hatamVisualAnchor,
+      antiBleachingAnchor,
+      antiGenericBibleAnchor,
       "Design a bold, iconic cover image for the Book of Acts in the established Hatam Bible Comics visual universe.",
       "Use a strong single-cover composition with no panel borders, no speech bubbles, no narration boxes, and no interior-page layout.",
       "The cover may feature Jesus, the disciples, or a dramatic Acts-themed symbolic composition, but recurring characters must remain exactly on-model with their canonical reference sheets.",
       "Important: the only visible text anywhere on the cover must be the single word title.",
       `Important: the only visible text on this version is \"${coverWord}\".`,
       "Important: do not include subtitles, issue numbers, captions, credits, logos, extra headers, verse references, or any other words.",
+      promptContext.visualRequirements?.length
+        ? `Visual requirements: ${promptContext.visualRequirements.join(", ")}.`
+        : "",
+      page.promptPatch ? `Additional art direction: ${page.promptPatch}` : ""
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  if (page.pageType === "back_cover") {
+    return [
+      `Create a finished portrait-orientation back cover for page ${page.pageNumber} titled "${page.title}".`,
+      `Language version: ${languageLabel}.`,
+      "This is a back cover image, not a comic interior page.",
+      "Style: clean, readable comic storytelling with confident linework, expressive faces, strong composition, bright readable lighting, and canon-level face detail.",
+      globalImageDirection ? `Project-wide cultural direction: ${globalImageDirection}` : "",
+      promptContext.continuityReminder
+        ? `Character continuity rule: ${promptContext.continuityReminder}`
+        : "",
+      promptContext.referenceSheets?.length
+        ? `Canonical reference sheets to follow: ${promptContext.referenceSheets.join("; ")}.`
+        : "",
+      promptContext.characterNotes?.length
+        ? `Canonical character notes: ${promptContext.characterNotes.join(" | ")}`
+        : "",
+      promptContext.sceneDirectives?.length
+        ? `Scene-specific continuity directions: ${promptContext.sceneDirectives.join(" ")}`
+        : "",
+      hatamVisualAnchor,
+      antiBleachingAnchor,
+      antiGenericBibleAnchor,
+      "Design the back cover as a commission scene for Hatam readers: a strong sense that Hatam people are being called and sent to carry the gospel outward.",
+      "Important: Jesus must not be physically visible anywhere on the back cover.",
+      "Important: the Holy Spirit should be visibly present in the composition as a clear sign of divine sending and empowerment.",
+      "Use a two-part back-cover layout: the top two-thirds should be a designed commission scene, and the bottom third should feature the open Bible with Acts 1:8.",
+      "The top two-thirds should show Hatam people receiving a sense of calling, mission, and gospel movement outward, with visual energy of sending, witness, and obedience.",
+      "The bottom third should be an open Bible presentation that feels weighty, sacred, and mission-defining rather than casual decoration.",
+      variant === "english"
+        ? "Important: remove the 'Design Notes / Reviewer Guidance' section entirely. Do not show that heading, its instructions, or the ruled note lines."
+        : "",
+      variant === "english"
+        ? "Important: keep the overall commission layout intact and preserve Acts 1:8 as the key textual anchor on the open Bible."
+        : "",
+      variant === "hatam"
+        ? "Important: remove all visible text from the Hatam back cover except the words of Acts 1:8 in approved Hatam."
+        : "",
+      variant === "hatam"
+        ? "Do not include headings, captions, reviewer notes, guidance boxes, bottom banner text, bullet lists, or any other written text anywhere on the page besides Acts 1:8 in Hatam."
+        : "",
+      variant === "hatam"
+        ? "Present Acts 1:8 in Hatam prominently and reverently, like a great commission declaration, ideally on the open book as the single textual focus of the back cover."
+        : "",
+      variant === "hatam"
+        ? "Keep the artwork and symbolic scenes, but make Acts 1:8 in Hatam the only visible text on the page."
+        : "",
+      variant === "hatam"
+        ? "Keep the Acts 1:8 text entirely on one side of the open book or page spread. Do not split the verse across both facing pages."
+        : "",
+      variant === "hatam"
+        ? "The opposite side of the open book should remain blank or purely decorative with no text."
+        : "",
+      variant === "english"
+        ? "Keep Acts 1:8 confined to the open Bible in the bottom third, and do not add reviewer notes, guidance boxes, or extra back-cover blocks elsewhere."
+        : "",
       promptContext.visualRequirements?.length
         ? `Visual requirements: ${promptContext.visualRequirements.join(", ")}.`
         : "",
@@ -206,8 +279,12 @@ const buildImagePrompt = (page, variant, globalImageDirection) => {
     promptContext.sceneDirectives?.length
       ? `Scene-specific continuity directions: ${promptContext.sceneDirectives.join(" ")}`
       : "",
+    hatamVisualAnchor,
+    antiBleachingAnchor,
+    antiGenericBibleAnchor,
     "Important: recurring named characters must match their canonical reference sheets exactly, especially Jesus and the first disciples.",
     "Important: treat the canonical reference sheets as exact identity targets, not loose inspiration, for face shape, age, hair length, hair color, beard color, expression, and clothing silhouette.",
+    "Important: keep the whole cast in the same Hatam/Papuan complexion family. Do not make featured elders, priests, messengers, or apostles noticeably lighter-skinned than the established canon unless a reference sheet explicitly requires it.",
     "Important: do not duplicate disciple faces, hair, beards, body types, or clothing colors; visible disciples must read as distinct individuals rather than clones.",
     "Important: if a scene includes Jesus with disciples, depict named canonical disciples rather than an anonymous generic ring of followers whenever the composition allows.",
     "Important: in Jesus-with-disciples teaching scenes, keep at least three disciples clearly visible and readable as individuals, not just cropped heads at the edge of the frame.",

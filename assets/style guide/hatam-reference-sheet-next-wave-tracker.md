@@ -68,24 +68,58 @@ These should be refined after second-wave sheets are stable.
 - `Hatam Jesus, Peter, Andrew, James son of Zebedee, John.png`
   Why later:
   Already strong; only needs a careful light-touch tightening toward more specific Hatam/Papuan resemblance.
+  Current candidate:
+  `Hatam Jesus, Peter, Andrew, James son of Zebedee, John v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 
 - `Hatam James son of Alphaeus, Thaddaeus, Simon the Zealot, Jusas Iscariot, Paul.png`
   Why later:
   Mostly stable already; keep Paul especially fixed.
+  Current candidate:
+  `Hatam James son of Alphaeus, Thaddaeus, Simon the Zealot, Jusas Iscariot, Paul v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 
 ## Backlog
 
 These still matter, but they are lower urgency than the sheets above:
 
 - `Roman soldiers  centurions  prison guards.png`
+  Current candidate:
+  `Roman soldiers  centurions  prison guards v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 - `Temple Guards and Officers.png`
+  Current candidate:
+  `Temple Guards and Officers v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 - `Ananias the high priest, Tertullus, Drusilla, Agrippa II, Bernice, Julius the centurion, Publius.png`
+  Current candidate:
+  `Ananias the high priest, Tertullus, Drusilla, Agrippa II, Bernice, Julius the centurion, Publius v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 - `Ananias, Sapphira, James brother of Jesus, TabithaDorcas, Aeneas, Agabus.png`
+  Current candidate:
+  `Ananias, Sapphira, James brother of Jesus, TabithaDorcas, Aeneas, Agabus v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 - `Maltese villagers.png`
 - `Mary mother of Jesus Mathias Stehen Philip the Evang Ethiopian.png`
 - `Sailors, prisoners, and ship passengers.png`
 - `Simon the Sorcerer, Elymas  Bar-Jesus, Sergius Paulus, Apollos, Dionysius, Damaris..png`
+  Current candidate:
+  `Simon the Sorcerer, Elymas  Bar-Jesus, Sergius Paulus, Apollos, Dionysius, Damaris.. v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 - `Tyrannus, Sceva, one “Seven Sons of Sceva” representative, Gaius, Aristarchus, Trophimus.png`
+
+- `Tyrannus, Sceva, one â€œSeven Sons of Scevaâ€ representative, Gaius, Aristarchus, Trophimus.png`
+  Current candidate:
+  `Tyrannus, Sceva, one “Seven Sons of Sceva” representative, Gaius, Aristarchus, Trophimus v2.png`
+  Review verdict:
+  Approved as preferred working replacement.
 
 ## Adoption Rule
 

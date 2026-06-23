@@ -83,6 +83,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Global Character Library/Hatam Jesus, Peter, Andrew, James son of Zebedee, John.png",
     usageNotes: "Core recurring Gospel and Acts figures. These designs are the main continuity anchors.",
+    refinementPriority: "third_wave",
+    refinementStatus:
+      "Reviewed third-wave v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep Jesus especially stable in future passes.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Hatam Jesus, Peter, Andrew, James son of Zebedee, John v2.png",
+      notes: "Approved third-wave working replacement with an intentionally light-touch update to the main continuity anchor sheet.",
+      relativePath:
+        "assets/characters/Global Character Library/Hatam Jesus, Peter, Andrew, James son of Zebedee, John v2.png"
+    },
     entries: [
       {
         id: "jesus",
@@ -186,8 +196,14 @@ export const characterCatalog: CanonSheetRecord[] = [
     usageNotes: "Remaining recurring disciples plus Paul. Use precise naming to avoid identity collisions.",
     refinementPriority: "third_wave",
     refinementStatus:
-      "Planned for light-touch to moderate Hatam correction; preserve Paul and disciple identity anchors.",
+      "Reviewed third-wave v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep Paul especially stable in future passes.",
     preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Hatam James son of Alphaeus, Thaddaeus, Simon the Zealot, Jusas Iscariot, Paul v2.png",
+      notes: "Approved third-wave working replacement with Paul intentionally kept very close to canon.",
+      relativePath:
+        "assets/characters/Global Character Library/Hatam James son of Alphaeus, Thaddaeus, Simon the Zealot, Jusas Iscariot, Paul v2.png"
+    },
     entries: [
       {
         id: "james-son-of-alphaeus",
@@ -295,6 +311,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Global Character Library/Roman soldiers  centurions  prison guards.png",
     usageNotes: "Reusable Roman authority and prison archetypes across Gospels and Acts.",
+    refinementPriority: "backlog",
+    refinementStatus:
+      "Reviewed backlog v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep Hatam/Papuan identity visible beneath the Roman costume layer.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Roman soldiers  centurions  prison guards v2.png",
+      notes: "Approved backlog working replacement with clearer Hatam/Papuan identity under Roman-role styling.",
+      relativePath:
+        "assets/characters/Global Character Library/Roman soldiers  centurions  prison guards v2.png"
+    },
     entries: [
       {
         id: "roman-centurion-officer",
@@ -470,6 +496,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     filename: "Temple Guards and Officers.png",
     relativePath: "assets/characters/Global Character Library/Temple Guards and Officers.png",
     usageNotes: "Temple-security archetypes for arrests, temple scenes, and official movement.",
+    refinementPriority: "backlog",
+    refinementStatus:
+      "Reviewed backlog v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep these officials distinct from apostles, believers, and Roman troops.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Temple Guards and Officers v2.png",
+      notes: "Approved backlog working replacement with clearer Hatam/Papuan identity under temple-official styling.",
+      relativePath:
+        "assets/characters/Global Character Library/Temple Guards and Officers v2.png"
+    },
     entries: [
       {
         id: "temple-captain",
@@ -752,6 +788,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Ananias, Sapphira, James brother of Jesus, TabithaDorcas, Aeneas, Agabus.png",
     usageNotes: "Early-church Jerusalem and miracle-story figures.",
+    refinementPriority: "backlog",
+    refinementStatus:
+      "Reviewed backlog v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep the six named identities clearly separated.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Ananias, Sapphira, James brother of Jesus, TabithaDorcas, Aeneas, Agabus v2.png",
+      notes: "Approved backlog working replacement with stronger Hatam/Papuan unity while keeping each named figure distinct.",
+      relativePath:
+        "assets/characters/Acts Character Library/Ananias, Sapphira, James brother of Jesus, TabithaDorcas, Aeneas, Agabus v2.png"
+    },
     entries: [
       {
         id: "ananias-husband-of-sapphira",
@@ -805,6 +851,17 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Simon the Sorcerer, Elymas  Bar-Jesus, Sergius Paulus, Apollos, Dionysius, Damaris..png",
     usageNotes: "Acts mission-route individuals from Samaria through Athens and Corinth.",
+    refinementPriority: "backlog",
+    refinementStatus:
+      "Reviewed backlog v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep the mixed narrative roles clearly distinct.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename:
+        "Simon the Sorcerer, Elymas  Bar-Jesus, Sergius Paulus, Apollos, Dionysius, Damaris.. v2.png",
+      notes: "Approved backlog working replacement with stronger Hatam continuity while preserving each figure's story role.",
+      relativePath:
+        "assets/characters/Acts Character Library/Simon the Sorcerer, Elymas  Bar-Jesus, Sergius Paulus, Apollos, Dionysius, Damaris.. v2.png"
+    },
     entries: [
       {
         id: "simon-the-sorcerer",
@@ -859,6 +916,17 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Tyrannus, Sceva, one \u201cSeven Sons of Sceva\u201d representative, Gaius, Aristarchus, Trophimus.png",
     usageNotes: "Ephesus-era figures and Paul companions.",
+    refinementPriority: "backlog",
+    refinementStatus:
+      "Reviewed backlog v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep the mixed utility roles clearly distinct.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename:
+        "Tyrannus, Sceva, one “Seven Sons of Sceva” representative, Gaius, Aristarchus, Trophimus v2.png",
+      notes: "Approved backlog working replacement with stronger Hatam continuity while preserving clear role separation.",
+      relativePath:
+        "assets/characters/Acts Character Library/Tyrannus, Sceva, one \u201cSeven Sons of Sceva\u201d representative, Gaius, Aristarchus, Trophimus v2.png"
+    },
     entries: [
       {
         id: "tyrannus",
@@ -913,6 +981,17 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Ananias the high priest, Tertullus, Drusilla, Agrippa II, Bernice, Julius the centurion, Publius.png",
     usageNotes: "Late-Acts trial and journey figures. Reuse exact identities for rulers and Roman officers.",
+    refinementPriority: "backlog",
+    refinementStatus:
+      "Reviewed backlog v2 candidate approved as the preferred working replacement; preserve the original canon sheet and keep elite differentiation inside the Hatam visual universe.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename:
+        "Ananias the high priest, Tertullus, Drusilla, Agrippa II, Bernice, Julius the centurion, Publius v2.png",
+      notes: "Approved backlog working replacement that keeps elites, legal figures, and Julius distinct without drifting into imported prestige styling.",
+      relativePath:
+        "assets/characters/Acts Character Library/Ananias the high priest, Tertullus, Drusilla, Agrippa II, Bernice, Julius the centurion, Publius v2.png"
+    },
     entries: [
       {
         id: "ananias-the-high-priest",

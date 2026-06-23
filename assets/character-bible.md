@@ -278,6 +278,8 @@ Use in: Acts.
 
 Continuity note: Do not use Paul in Gospel scenes. He appears in Acts after Saul’s conversion storyline.
 
+Young-Saul continuity note: From **Panel 13.3** forward until he later joins **Barnabas** some years afterward, Saul should use Paul's same canonical visual identity, only at about 20 years old. Keep the same face structure, receding hairline, beard pattern, blue robe, scrolls, and satchel. Do not invent a separate young-Saul costume or move him into a different design lane.
+
 ---
 
 ## Matthias

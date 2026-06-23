@@ -3,6 +3,11 @@ export const legacyGlobalImageDirection =
 
 const defaultGlobalImageDirectionSections = [
   "All generated images must reflect Hatam culture. All people, including Jesus and every disciple, should look like the Hatam, including Hatam hair texture, Hatam facial features, Hatam skin tones, and Hatam clothing materials.",
+  "Hatam identity should read specifically Papuan, not just broadly dark-skinned. Faces should feel like the same Hatam people-group across the project, with shared Papuan family resemblance rather than a random mix of generic global Black features.",
+  "Use the real Hatam photo reference standard as a gentle facial-structure guide: broad foreheads, soft almond-shaped eyes, medium-broad to broad noses with natural bridges and rounded tips, moderate cheek fullness, medium-full to full mouths, tightly curled to coiled hair, and a consistent medium-brown to dark-brown complexion family.",
+  "Do not solve Hatam identity by making characters look merely African, African American, Ethiopian, or generic sub-Saharan. Keep them specifically Hatam/Papuan in facial structure, hair texture, complexion, and community resemblance.",
+  "Do not drift toward classic Mediterranean Bible art either: avoid lighter olive skin, narrow straight noses, soft wavy European hair, or generic Middle Eastern extras as the visual default.",
+  "Keep women, men, children, and elders inside the same Hatam family resemblance. Do not let women or children drift toward a different imported beauty standard with thinner noses, lighter skin, or softer Mediterranean features.",
   "Rivers, valleys, mountains, clothing, buildings, interiors, tools, and village details should reflect a Hatam world in every image.",
   "Preserve the look of Jesus and the disciples from panel to panel for the entire book. Keep each disciple visually recognizable through the same height, build, face shape, beard pattern, hairline, head covering choice, and signature clothing colors in every appearance.",
   "Use silhouette first, garment color second, and facial structure third so the disciples are readable even in group scenes.",

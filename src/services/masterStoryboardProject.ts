@@ -9,7 +9,7 @@ import {
 } from "../utils/canonPrompting";
 
 const DEFAULT_MASTER_SCRIPT_FILE = "Master Storyboard v5.docx";
-export const MASTER_SCRIPT_REVISION = "v5-rebuild-2026-06-18j";
+export const MASTER_SCRIPT_REVISION = "v5-rebuild-2026-06-22k";
 
 const blockHeadingPattern = /^BLOCK\s+(\d+):\s*(.+)$/i;
 const pageHeadingPattern = /^Page\s+(\d+):\s*(.+)$/i;
@@ -149,6 +149,7 @@ const buildFrontMatterPage = (
       })
     ],
     images: {},
+    imageAnnotations: { english: [], hatam: [] },
     approvalStatus: "drafted",
     reviewerNotes: "",
     revisionHistory: [],
@@ -290,6 +291,40 @@ const addSpeechLine = (
 };
 
 const applyActsCanonPanelCorrections = (panel: Panel, sourceDoc: string) => {
+  if (panel.panelNumber === "Panel 10.1") {
+    panel.sceneDescription =
+      "Barnabas lays the money from his sold field at the apostles' feet in a scene of visible unity and generosity. Jesus must not appear physically in the panel. Center the apostles, especially Peter, James son of Zebedee, and John son of Zebedee, as the receiving leaders among the gathered believers.";
+    panel.characters = uniqueCharacters(
+      panel.characters
+        .filter((name) => !["Jesus", "Believers"].includes(normalizeTextValue(name)))
+        .concat([
+          "Barnabas",
+          "Peter",
+          "James son of Zebedee",
+          "John son of Zebedee",
+          "Apostles"
+        ])
+    );
+  }
+
+  if (panel.panelNumber === "Panel 10.2") {
+    panel.sceneDescription =
+      "Peter confronts Ananias directly after the deception is exposed. Sapphira must not be present in this panel. Keep the focus on Peter's stern rebuke of Ananias before the gathered church.";
+    panel.characters = uniqueCharacters(
+      panel.characters
+        .filter((name) => normalizeForMatch(name) !== "sapphira")
+        .concat(["Peter", "Ananias husband of Sapphira"])
+    );
+  }
+
+  if (panel.panelNumber === "Panel 10.3") {
+    panel.sceneDescription =
+      "Ananias lies dead in the background while Peter questions Sapphira in the foreground. Keep Ananias clearly identifiable as the same man from the prior panel, wearing the same robe in death that he wore when Peter confronted him.";
+    panel.characters = uniqueCharacters(
+      panel.characters.concat(["Peter", "Sapphira", "Ananias husband of Sapphira"])
+    );
+  }
+
   if (panel.panelNumber === "Panel 20.1") {
     const peterBubble = panel.speechBubbles.find(
       (bubble) => normalizeTextValue(bubble.speaker) === "Peter"
@@ -564,6 +599,7 @@ export const buildProjectFromMasterStoryboard = (
         title: pageMatch[2].trim(),
         panels: [],
         images: {},
+        imageAnnotations: { english: [], hatam: [] },
         approvalStatus: "drafted",
         reviewerNotes: "",
         revisionHistory: [],

@@ -141,6 +141,7 @@ const makeComicPage = (
       makePanel(pageNumber, 2, panelSpeakers[1], range, sourceDoc, panelDescriptions[1])
     ],
     images: {},
+    imageAnnotations: { english: [], hatam: [] },
     approvalStatus: "drafted",
     reviewerNotes: "",
     revisionHistory: [],
@@ -235,6 +236,7 @@ const makeFrontMatterPage = (
       })
     ],
     images: {},
+    imageAnnotations: { english: [], hatam: [] },
     approvalStatus: "drafted",
     reviewerNotes: "",
     revisionHistory: [],

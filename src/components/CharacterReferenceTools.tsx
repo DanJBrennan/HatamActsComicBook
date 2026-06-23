@@ -5,6 +5,7 @@ import {
   VISUAL_PROMPT_REQUIREMENTS,
   characterCatalog,
   flattenedCatalogEntries,
+  getCanonSheetById,
   type CanonEntryKind,
   type CanonScope,
   type FlattenedCanonEntry
@@ -109,7 +110,13 @@ function CharacterReferenceTools() {
     const recurringCharacters = selectedEntries.filter((entry) => entry.kind === "individual");
     const groupArchetypes = selectedEntries.filter((entry) => entry.kind === "group");
     const sheetReferences = Array.from(
-      new Set(selectedEntries.map((entry) => `${entry.sheetTitle} (${entry.sheetFilename})`))
+      new Set(
+        selectedEntries.map((entry) => {
+          const sheet = getCanonSheetById(entry.sheetId);
+          const fileName = sheet?.workingFilename ?? entry.sheetFilename;
+          return `${entry.sheetTitle} (${fileName})`;
+        })
+      )
     );
 
     const lines: string[] = [];
@@ -268,9 +275,20 @@ function CharacterReferenceTools() {
                         {sheet.entries.some((entry) => entry.kind === "group") && (
                           <span className="status-pill group-pill">Groups</span>
                         )}
+                        {sheet.workingReplacement && (
+                          <span className="status-pill approved-pill">Working Replacement</span>
+                        )}
                       </div>
                       <h4>{sheet.title}</h4>
                       <p className="catalog-file">{sheet.filename}</p>
+                      {sheet.workingReplacement && (
+                        <p className="catalog-related">
+                          Preferred working file: {sheet.workingFilename}
+                        </p>
+                      )}
+                      {sheet.refinementStatus && (
+                        <p className="catalog-related">{sheet.refinementStatus}</p>
+                      )}
                       <p>{sheet.usageNotes}</p>
                       <div className="catalog-entry-list">
                         {sheet.entries.map((entry) => (

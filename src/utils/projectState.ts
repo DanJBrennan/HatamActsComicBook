@@ -118,6 +118,10 @@ export const normalizeProjectState = (state: ProjectState): ProjectState => ({
     ...block,
     pages: (block.pages ?? []).map((page, pageIndex) => ({
       ...page,
+      imageAnnotations: {
+        english: page.imageAnnotations?.english ?? [],
+        hatam: page.imageAnnotations?.hatam ?? []
+      },
       approvedImages: page.approvedImages ?? {},
       approvedImageFiles: page.approvedImageFiles ?? {},
       revisionHistory: page.revisionHistory ?? [],

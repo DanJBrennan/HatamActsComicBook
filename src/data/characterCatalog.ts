@@ -1,5 +1,10 @@
 export type CanonScope = "Global" | "Acts" | "Mark";
 export type CanonEntryKind = "individual" | "group";
+export type CanonRefinementWave =
+  | "first_wave_complete"
+  | "second_wave"
+  | "third_wave"
+  | "backlog";
 
 export interface CanonEntry {
   id: string;
@@ -16,11 +21,22 @@ export interface CanonSheet {
   filename: string;
   relativePath: string;
   usageNotes: string;
+  refinementPriority?: CanonRefinementWave;
+  refinementStatus?: string;
+  preserveOriginalCanon?: boolean;
+  workingReplacement?: {
+    filename: string;
+    notes?: string;
+    relativePath: string;
+  };
   entries: CanonEntry[];
 }
 
 export interface CanonSheetRecord extends CanonSheet {
   assetSrc: string;
+  workingAssetSrc: string;
+  workingFilename: string;
+  workingRelativePath: string;
 }
 
 export interface FlattenedCanonEntry extends CanonEntry {
@@ -32,6 +48,15 @@ export interface FlattenedCanonEntry extends CanonEntry {
 }
 
 const assetPath = (relativePath: string) => encodeURI(`/${relativePath.replaceAll("\\", "/")}`);
+
+export const getCanonicalSheetAsset = <
+  T extends Pick<CanonSheet, "filename" | "relativePath" | "workingReplacement">
+>(
+  sheet: T
+) => ({
+  filename: sheet.workingReplacement?.filename ?? sheet.filename,
+  relativePath: sheet.workingReplacement?.relativePath ?? sheet.relativePath
+});
 
 export const HATAM_TEXT_SAFETY_RULE =
   "Do not invent Hatam Scripture text. Hatam text must come only from approved verified Scripture sources. Leave Hatam text blank or marked pending if it has not been verified.";
@@ -109,6 +134,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Global Character Library/Hatam Philip, Batholomew, Thomas, Matthew.png",
     usageNotes: "Recurring members of the Twelve who must stay consistent across Gospel and Acts references.",
+    refinementPriority: "second_wave",
+    refinementStatus:
+      "Reviewed second-wave candidate approved as the preferred working replacement; keep the original canon file untouched.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Hatam Philip, Batholomew, Thomas, Matthew v2.png",
+      notes: "Approved second-wave working replacement.",
+      relativePath:
+        "assets/characters/Global Character Library/Hatam Philip, Batholomew, Thomas, Matthew v2.png"
+    },
     entries: [
       {
         id: "philip-the-apostle",
@@ -149,6 +184,10 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Global Character Library/Hatam James son of Alphaeus, Thaddaeus, Simon the Zealot, Jusas Iscariot, Paul.png",
     usageNotes: "Remaining recurring disciples plus Paul. Use precise naming to avoid identity collisions.",
+    refinementPriority: "third_wave",
+    refinementStatus:
+      "Planned for light-touch to moderate Hatam correction; preserve Paul and disciple identity anchors.",
+    preserveOriginalCanon: true,
     entries: [
       {
         id: "james-son-of-alphaeus",
@@ -194,6 +233,15 @@ export const characterCatalog: CanonSheetRecord[] = [
     filename: "Jerusalem Believers.png",
     relativePath: "assets/characters/Global Character Library/Jerusalem Believers.png",
     usageNotes: "Reusable early-church prayer and house-gathering archetypes.",
+    refinementPriority: "first_wave_complete",
+    refinementStatus:
+      "Approved first-wave working replacement available; keep the original canon sheet alongside it.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Jerusalem Believers v3.png",
+      notes: "Preferred working candidate from first-wave review.",
+      relativePath: "assets/characters/Global Character Library/Jerusalem Believers v3.png"
+    },
     entries: [
       {
         id: "jerusalem-believers-elder",
@@ -299,6 +347,15 @@ export const characterCatalog: CanonSheetRecord[] = [
     filename: "Sanhedrin  temple council.png",
     relativePath: "assets/characters/Global Character Library/Sanhedrin  temple council.png",
     usageNotes: "Formal religious authority archetypes for trials, disputes, and council scenes.",
+    refinementPriority: "first_wave_complete",
+    refinementStatus:
+      "Approved first-wave working replacement available; preserve the original sheet for comparison and rollback.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Sanhedrin temple council v2.png",
+      notes: "Preferred working candidate from first-wave review.",
+      relativePath: "assets/characters/Global Character Library/Sanhedrin temple council v2.png"
+    },
     entries: [
       {
         id: "sanhedrin-high-council-elder",
@@ -352,6 +409,15 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Global Character Library/Synagogue leaders and listeners.png",
     usageNotes: "Reusable synagogue authority and audience archetypes for teaching and debate scenes.",
+    refinementPriority: "first_wave_complete",
+    refinementStatus:
+      "Approved first-wave working replacement available; keep the original sheet untouched.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Synagogue leaders and listeners v2.png",
+      notes: "Preferred working candidate from first-wave review.",
+      relativePath: "assets/characters/Global Character Library/Synagogue leaders and listeners v2.png"
+    },
     entries: [
       {
         id: "synagogue-elder",
@@ -503,6 +569,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Barnabas, Silas, Timothy, John Mark, and Luke.png",
     usageNotes: "Paul mission-team continuity references.",
+    refinementPriority: "second_wave",
+    refinementStatus:
+      "Reviewed second-wave candidate approved as the preferred working replacement; keep the original canon file untouched.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Barnabas, Silas, Timothy, John Mark, and Luke v2.png",
+      notes: "Approved second-wave working replacement.",
+      relativePath:
+        "assets/characters/Acts Character Library/Barnabas, Silas, Timothy, John Mark, and Luke v2.png"
+    },
     entries: [
       {
         id: "barnabas",
@@ -549,6 +625,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Ananias, Cornelius, Lydia, Philippian jailer, Priscilla, Aquila.png",
     usageNotes: "Acts converts, hosts, and helpers. Use exact identities for Ananias and Roman figures.",
+    refinementPriority: "second_wave",
+    refinementStatus:
+      "Reviewed second-wave candidate approved as the preferred working replacement; keep the original canon file untouched.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Ananias, Cornelius, Lydia, Philippian jailer, Priscilla, Aquila v2.png",
+      notes: "Approved second-wave working replacement.",
+      relativePath:
+        "assets/characters/Acts Character Library/Ananias, Cornelius, Lydia, Philippian jailer, Priscilla, Aquila v2.png"
+    },
     entries: [
       {
         id: "ananias-of-damascus",
@@ -603,6 +689,16 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Gamaliel, Herod Agrippa I, Demetrius, Claudius Lysias, Felix, Festus.png",
     usageNotes: "Acts officials, rulers, and opposition figures.",
+    refinementPriority: "second_wave",
+    refinementStatus:
+      "Reviewed second-wave v3 candidate approved as the preferred working replacement; keep the original canon file untouched.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Gamaliel, Herod Agrippa I, Demetrius, Claudius Lysias, Felix, Festus v3.png",
+      notes: "Approved second-wave working replacement after the v2 pass remained too Roman-coded.",
+      relativePath:
+        "assets/characters/Acts Character Library/Gamaliel, Herod Agrippa I, Demetrius, Claudius Lysias, Felix, Festus v3.png"
+    },
     entries: [
       {
         id: "gamaliel",
@@ -877,6 +973,15 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Pentecost crowd from many nations.png",
     usageNotes: "Pilgrim and festival audience archetypes for Pentecost scenes.",
+    refinementPriority: "first_wave_complete",
+    refinementStatus:
+      "Approved first-wave working replacement available; retain the original crowd sheet for comparison.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Pentecost crowd from many nations v3.png",
+      notes: "Preferred working candidate from first-wave review.",
+      relativePath: "assets/characters/Acts Character Library/Pentecost crowd from many nations v3.png"
+    },
     entries: [
       {
         id: "pentecost-elder-pilgrim",
@@ -930,6 +1035,15 @@ export const characterCatalog: CanonSheetRecord[] = [
     relativePath:
       "assets/characters/Acts Character Library/Ephesian craftsmen  riot crowd.png",
     usageNotes: "Craftsmen and riot-energy archetypes for Ephesus scenes.",
+    refinementPriority: "first_wave_complete",
+    refinementStatus:
+      "Approved first-wave working replacement available; keep the original riot crowd sheet untouched.",
+    preserveOriginalCanon: true,
+    workingReplacement: {
+      filename: "Ephesian craftsmen riot crowd v2.png",
+      notes: "Preferred working candidate from first-wave review.",
+      relativePath: "assets/characters/Acts Character Library/Ephesian craftsmen riot crowd v2.png"
+    },
     entries: [
       {
         id: "ephesian-master-silversmith",
@@ -1456,7 +1570,10 @@ export const characterCatalog: CanonSheetRecord[] = [
 ].map((sheet) => ({
   ...sheet,
   relativePath: sheet.relativePath,
-  assetSrc: assetPath(sheet.relativePath)
+  assetSrc: assetPath(sheet.relativePath),
+  workingAssetSrc: assetPath(getCanonicalSheetAsset(sheet).relativePath),
+  workingFilename: getCanonicalSheetAsset(sheet).filename,
+  workingRelativePath: getCanonicalSheetAsset(sheet).relativePath
 })) as CanonSheetRecord[];
 
 export const flattenedCatalogEntries: FlattenedCanonEntry[] = characterCatalog.flatMap((sheet) =>
@@ -1464,8 +1581,11 @@ export const flattenedCatalogEntries: FlattenedCanonEntry[] = characterCatalog.f
     ...entry,
     sheetId: sheet.id,
     sheetTitle: sheet.title,
-    sheetFilename: sheet.filename,
+    sheetFilename: sheet.workingFilename,
     sheetScope: sheet.scope,
-    relativePath: sheet.relativePath
+    relativePath: sheet.workingRelativePath
   }))
 );
+
+export const getCanonSheetById = (sheetId: string) =>
+  characterCatalog.find((sheet) => sheet.id === sheetId) ?? null;

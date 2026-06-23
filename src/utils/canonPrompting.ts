@@ -3,7 +3,8 @@ import {
   PROMPT_CONTINUITY_REMINDER,
   VISUAL_PROMPT_REQUIREMENTS,
   characterCatalog,
-  flattenedCatalogEntries
+  flattenedCatalogEntries,
+  getCanonSheetById
 } from "../data/characterCatalog";
 import { Page, Panel } from "../types/models";
 
@@ -66,8 +67,9 @@ const remainingCanonicalDiscipleLineup = [
   "Simon the Zealot: older intense disciple with dark robe and serious expression."
 ];
 const hatamIdentityAnchor =
-  "All human figures must read unmistakably as Hatam/Papuan people first: darker brown Papuan skin tones, Papuan facial structure, Papuan hair texture, and the established Hatam-world identity. Do not drift toward pale skin, Euro-American faces, or generic lighter Mediterranean Bible-art defaults.";
-
+  "All human figures must read unmistakably as Hatam/Papuan people first: darker brown Papuan skin tones, Papuan facial structure, Papuan hair texture, and the established Hatam-world identity. Do not drift toward pale skin, Euro-American faces, or generic lighter Mediterranean Bible-art defaults. Do not solve this by making people merely generic African either; keep the cast specifically Hatam/Papuan with consistent community resemblance rather than a random mix of broadly Black features.";
+const hatamFacialReferenceAnchor =
+  "Use the real Hatam photo reference standard as a gentle guide for facial family resemblance: broad foreheads, soft almond-shaped eyes, medium-broad to broad noses with natural bridges and rounded tips, moderate cheek fullness, medium-full to full mouths, tightly curled to coiled hair, and a shared medium-brown to dark-brown complexion family. Apply this as a bias, not a tracing instruction, and keep individual variation and dignity.";
 const getEntryAliases = (entry: FlattenedCanonEntry) =>
   unique([entry.name, entry.id.replaceAll("-", " "), ...(aliasMap[entry.id] ?? [])]).map(normalize);
 
@@ -214,6 +216,48 @@ const isCorneliusPanel = (panel: Panel) => {
   return /\bcornelius\b/i.test(text);
 };
 
+const isJerusalemBelieversScene = (panel: Panel) => {
+  const text = collectPanelText(panel);
+  return /\b(upper room|waiting in prayer|prayer gathering|house church|house-church|believers gathered|community of believers|breaking bread|new community|shared together)\b/i.test(
+    text
+  );
+};
+
+const isSanhedrinCouncilScene = (panel: Panel) => {
+  const text = collectPanelText(panel);
+  return /\b(sanhedrin|council|high priest|temple council|before the council|religious council|trial before the council)\b/i.test(
+    text
+  );
+};
+
+const isSynagogueListenersScene = (panel: Panel) => {
+  const text = collectPanelText(panel);
+  const hasSynagogueCue =
+    /\b(synagogue|teaching in the synagogue|in the synagogue|synagogue of the jews)\b/i.test(
+      text
+    );
+  const hasPublicListenerCue =
+    /\b(listening crowd|attentive crowd|crowd of jews and gentiles|crowd listening|opponents listening|gathered gentiles|gathered jews|local jewish leaders|curious philosophers|areopagus|attentive listeners|skeptical listeners|hearing the message)\b/i.test(
+      text
+    );
+
+  return hasSynagogueCue || hasPublicListenerCue;
+};
+
+const isPentecostCrowdScene = (panel: Panel) => {
+  const text = collectPanelText(panel);
+  return /\b(pentecost|many nations|festival crowd|pilgrims|astonished crowd|amazed crowd|what does this mean|we hear them)\b/i.test(
+    text
+  );
+};
+
+const isEphesianRiotScene = (panel: Panel) => {
+  const text = collectPanelText(panel);
+  return /\b(ephesus|ephesian|riot|craftsmen|demetrius|great is artemis|trade opposition|city crowd in uproar)\b/i.test(
+    text
+  );
+};
+
 const isJesusMentionedAsMessageOnly = (panel: Panel) => {
   const visibleText = collectVisibleCastText(panel);
   const fullText = collectPanelText(panel);
@@ -304,7 +348,7 @@ const formatSheetReference = (sheetId: string) => {
     return null;
   }
 
-  return `${sheet.title} (${sheet.filename})`;
+  return `${sheet.title} (${sheet.workingFilename})`;
 };
 
 export const buildPageImagePromptContext = (page: Page) => {
@@ -329,6 +373,11 @@ export const buildPageImagePromptContext = (page: Page) => {
   const hasCorneliusMessengerArrivalScene = page.panels.some((panel) =>
     isCorneliusMessengerArrivalPanel(panel)
   );
+  const hasJerusalemBelieversScene = page.panels.some((panel) => isJerusalemBelieversScene(panel));
+  const hasSanhedrinCouncilScene = page.panels.some((panel) => isSanhedrinCouncilScene(panel));
+  const hasSynagogueListenersScene = page.panels.some((panel) => isSynagogueListenersScene(panel));
+  const hasPentecostCrowdScene = page.panels.some((panel) => isPentecostCrowdScene(panel));
+  const hasEphesianRiotScene = page.panels.some((panel) => isEphesianRiotScene(panel));
   const isJerusalemCouncilPage = page.panels.some((panel) => /^Panel 25\./.test(panel.panelNumber));
   const hasPeter = page.panels.some((panel) => /\bpeter\b/i.test(collectVisibleCastText(panel)));
   const hasDiscipleCue = page.panels.some((panel) =>
@@ -341,6 +390,21 @@ export const buildPageImagePromptContext = (page: Page) => {
   }
   if (hasJesus || hasDiscipleCue) {
     sheetIds.unshift(earlyActsDiscipleSheetId);
+  }
+  if (hasJerusalemBelieversScene && !sheetIds.includes("global-group-jerusalem-believers")) {
+    sheetIds.push("global-group-jerusalem-believers");
+  }
+  if (hasSanhedrinCouncilScene && !sheetIds.includes("global-group-sanhedrin")) {
+    sheetIds.push("global-group-sanhedrin");
+  }
+  if (hasSynagogueListenersScene && !sheetIds.includes("global-group-synagogue-listeners")) {
+    sheetIds.push("global-group-synagogue-listeners");
+  }
+  if (hasPentecostCrowdScene && !sheetIds.includes("acts-group-pentecost-crowd")) {
+    sheetIds.push("acts-group-pentecost-crowd");
+  }
+  if (hasEphesianRiotScene && !sheetIds.includes("acts-group-ephesian-riot")) {
+    sheetIds.push("acts-group-ephesian-riot");
   }
   if (isJerusalemCouncilPage) {
     ["global-sheet-01", "global-sheet-02", "global-sheet-03", "global-group-jerusalem-believers"].forEach(
@@ -357,7 +421,7 @@ export const buildPageImagePromptContext = (page: Page) => {
   );
   const referenceImagePaths = unique(
     sheetIds
-      .map((sheetId) => characterCatalog.find((item) => item.id === sheetId)?.relativePath)
+      .map((sheetId) => getCanonSheetById(sheetId)?.workingRelativePath)
       .filter((value): value is string => Boolean(value))
   );
 
@@ -366,11 +430,11 @@ export const buildPageImagePromptContext = (page: Page) => {
   );
   if (hasSaulConversionScene) {
     characterNotes.push(
-      "Saul: Use Paul's canonical face as the identity anchor, but portray him as pre-conversion Saul on the Damascus road: younger than later missionary Paul, forceful persecutor energy, no scrolls, no apostolic teacher staging, and no older settled-missionary styling."
+      "Saul: From Panel 13.3 onward through the pre-Barnabas years, treat Saul as the same canonical identity as Paul at about 20 years old. Keep Paul's canonical face, blue robe, shoulder satchel, and rolled scrolls, but make him younger, more forceful, and less settled than later missionary Paul."
     );
   } else if (hasSaul) {
     characterNotes.push(
-      "Saul: This is the same canonical man as Paul. Match Paul's established face closely, especially the receding hairline, beard pattern, mature facial structure, and Hatam/Papuan identity. Do not replace Saul with a generic younger full-haired teacher who no longer reads as canonical Paul."
+      "Saul: This is the same canonical man as Paul at an earlier life stage. Match Paul's established face closely, especially the receding hairline, beard pattern, mature facial structure, blue robe, shoulder satchel, rolled scrolls, and Hatam/Papuan identity. Do not replace Saul with a generic younger full-haired teacher who no longer reads as canonical Paul."
     );
   }
   if (hasTabithaDorcasScene) {
@@ -393,6 +457,11 @@ export const buildPageImagePromptContext = (page: Page) => {
       "Paul: Preserve his canonical blue robe, shoulder satchel, and rolled scrolls as standard recurring identity markers unless the script explicitly requires him to be without them."
     );
   }
+  if (matchedEntries.some((entry) => entry.name === "Ananias husband of Sapphira")) {
+    characterNotes.push(
+      "Ananias husband of Sapphira: keep him distinct from Ananias of Damascus and Ananias the high priest. Preserve the same robe, face, and body identity across adjacent judgment panels so his living and dead appearances clearly read as the same man."
+    );
+  }
 
   const sceneDirectives: string[] = [];
   const panelDirectives: Record<string, string[]> = {};
@@ -406,6 +475,7 @@ export const buildPageImagePromptContext = (page: Page) => {
     sceneDirectives.push(jesusCanonicalAnchor);
   }
   sceneDirectives.push(hatamIdentityAnchor);
+  sceneDirectives.push(hatamFacialReferenceAnchor);
   sceneDirectives.push(
     "Keep skin tones firmly in the darker Hatam/Papuan range across the page, including secondary characters and crowds. Avoid washed-out tan, pale olive, pink, or fair complexions unless a specific canon reference requires otherwise."
   );
@@ -414,6 +484,15 @@ export const buildPageImagePromptContext = (page: Page) => {
   );
   sceneDirectives.push(
     "Faces should not default to generic biblical, European, or Arabized features. Preserve broader Hatam/Papuan facial identity, hair texture, and nose/jaw/cheek structure from the canon sheets."
+  );
+  sceneDirectives.push(
+    "Do not let Hatam identity collapse into a generic African look. Keep the people specifically Papuan/Hatam in facial structure, hair texture, and overall group resemblance, not just dark-skinned with curly hair."
+  );
+  sceneDirectives.push(
+    "Across crowds and secondary characters, preserve a shared Hatam/Papuan family resemblance. Avoid mixing in faces that read as generic Mediterranean, Ethiopian, African-American, or pan-African stock-image defaults."
+  );
+  sceneDirectives.push(
+    "Keep women, men, children, and elders inside the same Hatam family resemblance. Do not let women or children drift toward a different imported beauty standard with thinner noses, lighter skin, or softer Mediterranean features."
   );
   if (hasPeter) {
     sceneDirectives.push(earlyActsNamedDiscipleAnchorMap.Peter);
@@ -495,7 +574,7 @@ export const buildPageImagePromptContext = (page: Page) => {
       "Do not redesign Jesus into a softer-featured, lighter-skinned, or different-robed sacred-art figure just because the scene is radiant or supernatural."
     );
     sceneDirectives.push(
-      "Saul should read as the same man who later becomes Paul, but at an earlier life stage: darker Hatam/Papuan identity, stronger persecutor intensity, no scrolls, no later missionary calm, and no elderly-apostle presentation."
+      "Saul should read as the same man who later becomes Paul, but at about 20 years old: same canonical blue robe, shoulder satchel, rolled scrolls, receding hairline, beard pattern, and Hatam/Papuan identity, with stronger persecutor intensity and less settled calm than later missionary Paul."
     );
   }
   if (hasTabithaDorcasScene) {
@@ -630,7 +709,7 @@ export const buildPageImagePromptContext = (page: Page) => {
         jesusCanonicalAnchor,
         "Keep Jesus visibly canonical even inside the heavenly light: same face, same curly black hair, same full beard, same blue outer robe over cream tunic, and the same calm authority as the canon sheet.",
         "Do not let the glow wash Jesus into a pale, generic, or differently proportioned figure.",
-        "Saul must read as pre-conversion Saul rather than later missionary Paul: same core identity anchor, but more driven, harsher, and less aged, with no scrolls or teacher-like accessories."
+        "Saul must read as about-20-year-old Paul in the same canonical design: same blue outer robe, shoulder satchel, rolled scrolls, receding hairline, beard pattern, and facial structure, but more driven, harsher, and less settled than later missionary Paul."
       );
 
       if (panel.panelNumber === "Panel 16.1") {
@@ -741,6 +820,37 @@ export const buildPageImagePromptContext = (page: Page) => {
         "Barnabas and Saul should teach the gathered church with warmth and authority, but without heroic over-scaling or exaggerated dominance.",
         "Saul here must still read as the canonical Paul identity before the later naming shift: preserve Paul's recognizable receding hairline, beard shape, face structure, and overall Hatam/Papuan look rather than inventing a generic younger full-haired substitute.",
         "Even though the script still names him Saul, keep his canonical Paul design markers visible in this Antioch teaching scene: blue outer robe, shoulder satchel, and rolled scrolls."
+      );
+    }
+
+    if (panel.panelNumber === "Panel 10.1") {
+      directives.push(
+        "Jesus must not appear physically in this panel. Do not place a Jesus-like sacred central figure anywhere in the gathering.",
+        "This panel should feature Barnabas laying the money at the apostles' feet, not a general believer crowd with random leaders.",
+        "Center the apostles as the receiving leaders, especially Peter, James son of Zebedee, and John son of Zebedee.",
+        "Do not replace the apostles with an anonymous believer crowd. Peter, James, and John should be the clearest central figures around Barnabas.",
+        "Keep the apostles on-model with their canonical clothing colors, facial structure, beard pattern, and age cues."
+      );
+    }
+
+    if (panel.panelNumber === "Panel 10.2") {
+      directives.push(
+        "Sapphira must not be present in this panel.",
+        "This is Peter confronting Ananias alone before the gathered church after the deception is exposed.",
+        "Keep Ananias as the obvious target of Peter's rebuke through body orientation, pointing gesture, and eye-lines.",
+        "Do not stage this as Ananias and Sapphira secretly conspiring together. The panel should read as the confrontation with Ananias."
+      );
+    }
+
+    if (panel.panelNumber === "Panel 10.3") {
+      directives.push(
+        "Sapphira is present in the foreground, but Ananias should only appear as the dead husband in the background.",
+        "Keep Ananias clearly identifiable as the same man from Panel 10.2 by preserving the same robe, face, and body identity.",
+        "Do not change Ananias into a different costume after death. His robe in Panel 10.3 must match his robe in Panel 10.2.",
+        "Stage Peter questioning Sapphira while the dead Ananias remains visibly present in the background as a continuity anchor.",
+        "Do not show any detached feet, empty sandals with visible toes, broken footwear anatomy, or stray foot fragments on the floor.",
+        "If Ananias's footwear is visible, it must be worn naturally on his body or be omitted entirely; do not place separated sandals or exposed toes beside an otherwise intact body.",
+        "Keep the floor area around Ananias visually clean and anatomically coherent, with no confusing loose footwear or partial foot artifacts."
       );
     }
 

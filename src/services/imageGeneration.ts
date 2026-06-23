@@ -1,4 +1,9 @@
-import { ImagePromptContext, ImageVariant, Page } from "../types/models";
+import {
+  CharacterAnnotation,
+  ImagePromptContext,
+  ImageVariant,
+  Page
+} from "../types/models";
 
 const base64ToBlob = (base64: string, mimeType: string) => {
   const binary = window.atob(base64);
@@ -31,9 +36,13 @@ export const generatePageImage = async (
   }
 
   const payload = (await response.json()) as {
+    annotations?: CharacterAnnotation[];
     imageBase64: string;
     mimeType?: string;
   };
 
-  return base64ToBlob(payload.imageBase64, payload.mimeType ?? "image/png");
+  return {
+    annotations: Array.isArray(payload.annotations) ? payload.annotations : [],
+    blob: base64ToBlob(payload.imageBase64, payload.mimeType ?? "image/png")
+  };
 };

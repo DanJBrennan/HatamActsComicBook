@@ -26,7 +26,9 @@ import {
   ApprovalStatus,
   LogEntry,
   SpeechBubble,
-  NarrationBox
+  NarrationBox,
+  ImageVariant,
+  CharacterAnnotation
 } from "./types/models";
 import { downloadBlob } from "./utils/download";
 import { makeId } from "./utils/ids";
@@ -54,7 +56,9 @@ interface ImageGenerationProgress {
 }
 
 interface GeneratedPageImages {
+  englishAnnotations: CharacterAnnotation[];
   englishBlob: Blob;
+  hatamAnnotations: CharacterAnnotation[];
   hatamBlob: Blob;
   englishImageDataUrl: string;
   hatamImageDataUrl: string;
@@ -67,6 +71,41 @@ interface SavedApprovedImagesPayload {
   hatamFileName: string;
   hatamFilePath: string;
   saved: boolean;
+}
+
+interface ApprovedImageRecord {
+  approvalStamp: string;
+  fileName: string;
+  relativePath: string;
+  url: string;
+}
+
+interface ApprovedImageIndexPayload {
+  pages: Record<
+    number,
+    {
+      english: ApprovedImageRecord | null;
+      hatam: ApprovedImageRecord | null;
+    }
+  >;
+}
+
+interface ExpandedImageState {
+  pageId: string;
+  src: string;
+  title: string;
+  variant: ImageVariant;
+}
+
+type LightboxViewMode = "fit-width" | "actual-size";
+
+interface AnnotationSearchResult {
+  pageId: string;
+  pageNumber: number;
+  pageTitle: string;
+  imageSrc?: string;
+  imageVariant: ImageVariant;
+  matches: Array<CharacterAnnotation & { variant: ImageVariant }>;
 }
 
 const statusPalette: Record<ApprovalStatus, string> = {
@@ -200,7 +239,109 @@ const getImageSrc = (
     ? imageSet.englishImageDataUrl ?? imageSet.englishImagePath
     : imageSet.hatamImageDataUrl ?? imageSet.hatamImagePath;
 
+const getPageImageSrc = (page: Page, variant: ImageVariant) =>
+  getImageSrc(page.approvedImages ?? {}, variant) ?? getImageSrc(page.images, variant);
+
+const getAnnotationsForVariant = (page: Page, variant: ImageVariant) =>
+  variant === "english"
+    ? page.imageAnnotations?.english ?? []
+    : page.imageAnnotations?.hatam ?? [];
+
+const getAnnotationLabel = (annotation: CharacterAnnotation) =>
+  annotation.name.trim() || annotation.role?.trim() || "Unlabeled";
+
+const getAnnotationDetails = (annotation: CharacterAnnotation) =>
+  annotation.role?.trim() && annotation.role?.trim() !== annotation.name.trim()
+    ? annotation.role.trim()
+    : annotation.panelNumber?.trim() || "";
+
+const normalizeAnnotationSearchQuery = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/^which\s+panels?\s+(is|are)\s+/i, "")
+    .replace(/^show\s+me\s+/i, "")
+    .replace(/^where\s+is\s+/i, "")
+    .replace(/\s+in\??$/i, "")
+    .replace(/\?/g, "")
+    .trim();
+
+const getAnnotationSearchText = (annotation: CharacterAnnotation) =>
+  [
+    annotation.name,
+    annotation.role,
+    annotation.panelNumber,
+    annotation.panelId
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
 const MASTER_SCRIPT_FILE = "Master Storyboard v5.docx";
+
+const mergeApprovedImagesIntoProject = (
+  project: ProjectState,
+  approvedPages: ApprovedImageIndexPayload["pages"]
+) => {
+  let changed = false;
+
+  const mergePage = (page: Page): Page => {
+    const approvedEntry = approvedPages[page.pageNumber];
+    if (!approvedEntry) {
+      return page;
+    }
+
+    const nextApprovedImages = {
+      englishImagePath:
+        approvedEntry.english?.url ?? page.approvedImages?.englishImagePath,
+      hatamImagePath: approvedEntry.hatam?.url ?? page.approvedImages?.hatamImagePath
+    };
+    const nextApprovedFiles = {
+      englishImagePath:
+        approvedEntry.english?.relativePath ?? page.approvedImageFiles?.englishImagePath,
+      hatamImagePath:
+        approvedEntry.hatam?.relativePath ?? page.approvedImageFiles?.hatamImagePath
+    };
+    const nextImages = {
+      englishImagePath:
+        page.images.englishImagePath ?? approvedEntry.english?.url,
+      hatamImagePath: page.images.hatamImagePath ?? approvedEntry.hatam?.url,
+      englishImageDataUrl: page.images.englishImageDataUrl,
+      hatamImageDataUrl: page.images.hatamImageDataUrl
+    };
+
+    if (
+      nextApprovedImages.englishImagePath === page.approvedImages?.englishImagePath &&
+      nextApprovedImages.hatamImagePath === page.approvedImages?.hatamImagePath &&
+      nextApprovedFiles.englishImagePath === page.approvedImageFiles?.englishImagePath &&
+      nextApprovedFiles.hatamImagePath === page.approvedImageFiles?.hatamImagePath &&
+      nextImages.englishImagePath === page.images.englishImagePath &&
+      nextImages.hatamImagePath === page.images.hatamImagePath
+    ) {
+      return page;
+    }
+
+    changed = true;
+    return {
+      ...page,
+      images: nextImages,
+      approvedImages: nextApprovedImages,
+      approvedImageFiles: nextApprovedFiles
+    };
+  };
+
+  const nextProject = {
+    ...project,
+    titlePage: mergePage(project.titlePage),
+    backCoverPage: mergePage(project.backCoverPage),
+    blocks: project.blocks.map((block) => ({
+      ...block,
+      pages: block.pages.map(mergePage)
+    }))
+  };
+
+  return changed ? nextProject : project;
+};
 
 const hydrateProjectState = (project: ProjectState) =>
   project.masterScriptFileName
@@ -411,13 +552,28 @@ function App() {
   const [batchSelectionPageIds, setBatchSelectionPageIds] = useState<string[]>([]);
   const [activeGenerationPageIds, setActiveGenerationPageIds] = useState<string[]>([]);
   const [batchConcurrency, setBatchConcurrency] = useState(2);
-  const [expandedImage, setExpandedImage] = useState<{ src: string; title: string } | null>(null);
+  const [expandedImage, setExpandedImage] = useState<ExpandedImageState | null>(null);
+  const [lightboxViewMode, setLightboxViewMode] = useState<LightboxViewMode>("fit-width");
+  const [lightboxZoomScale, setLightboxZoomScale] = useState(1);
+  const [expandedImageNaturalSize, setExpandedImageNaturalSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const [annotationOverlayEnabled, setAnnotationOverlayEnabled] = useState(true);
+  const [annotationSearchQuery, setAnnotationSearchQuery] = useState("");
+  const [selectedAnnotationId, setSelectedAnnotationId] = useState<string | null>(null);
   const [localEnglishDir, setLocalEnglishDir] = useState("C:\\Users\\danbr\\Downloads\\English\\Acts\\");
   const [localHatamDir, setLocalHatamDir] = useState("C:\\Users\\danbr\\Downloads\\Hatam\\Acts\\");
 
   useEffect(() => {
     saveProjectState(project);
   }, [project]);
+
+  useEffect(() => {
+    setExpandedImageNaturalSize(null);
+    setLightboxViewMode("fit-width");
+    setLightboxZoomScale(1);
+  }, [expandedImage?.src]);
 
   useEffect(() => {
     const validPageIds = new Set(allPages(project).map((page) => page.pageId));
@@ -430,6 +586,34 @@ function App() {
       return filtered.length === current.length ? current : filtered;
     });
   }, [project]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadApprovedImages = async () => {
+      try {
+        const response = await fetch("/api/approved-images");
+        if (!response.ok) {
+          return;
+        }
+
+        const payload = (await response.json()) as ApprovedImageIndexPayload;
+        if (cancelled) {
+          return;
+        }
+
+        setProject((current) => mergeApprovedImagesIntoProject(current, payload.pages ?? {}));
+      } catch (caught) {
+        console.warn("Failed to load approved images from disk.", caught);
+      }
+    };
+
+    loadApprovedImages();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [project.masterScriptFileName, project.blocks.length]);
 
   useEffect(() => {
     if (loadedFromSavedState) {
@@ -556,6 +740,56 @@ function App() {
         .filter((page): page is Page => page !== null && page.pageType === "comic"),
     [batchSelectionPageIds, project]
   );
+  const expandedPage = useMemo(
+    () => (expandedImage ? findPageById(project, expandedImage.pageId) : null),
+    [expandedImage, project]
+  );
+  const expandedAnnotations = useMemo(
+    () =>
+      expandedImage && expandedPage
+        ? getAnnotationsForVariant(expandedPage, expandedImage.variant)
+        : [],
+    [expandedImage, expandedPage]
+  );
+  const selectedExpandedAnnotation = useMemo(
+    () =>
+      selectedAnnotationId
+        ? expandedAnnotations.find((annotation) => annotation.id === selectedAnnotationId) ?? null
+        : null,
+    [expandedAnnotations, selectedAnnotationId]
+  );
+  const annotationSearchResults = useMemo(() => {
+    const normalizedQuery = normalizeAnnotationSearchQuery(annotationSearchQuery);
+    if (!normalizedQuery) {
+      return [] as AnnotationSearchResult[];
+    }
+
+    return allPages(project).flatMap((page) => {
+      const variantMatches = (["english", "hatam"] as ImageVariant[]).flatMap((variant) =>
+        getAnnotationsForVariant(page, variant)
+          .filter((annotation) => getAnnotationSearchText(annotation).includes(normalizedQuery))
+          .map((annotation) => ({ ...annotation, variant }))
+      );
+
+      if (variantMatches.length === 0) {
+        return [];
+      }
+
+      const preferredVariant: ImageVariant =
+        getPageImageSrc(page, "english") ? "english" : "hatam";
+
+      return [
+        {
+          pageId: page.pageId,
+          pageNumber: page.pageNumber,
+          pageTitle: page.title,
+          imageSrc: getPageImageSrc(page, preferredVariant),
+          imageVariant: preferredVariant,
+          matches: variantMatches
+        }
+      ];
+    });
+  }, [annotationSearchQuery, project]);
   const batchBlockingIssues = useMemo(
     () =>
       selectedBatchPages.flatMap((page) =>
@@ -572,6 +806,29 @@ function App() {
 
   const patchPageById = (pageId: string, updater: (page: Page) => Page) =>
     setProject((current) => updatePageById(current, pageId, updater));
+
+  const openExpandedImage = (
+    page: Page,
+    variant: ImageVariant,
+    title: string,
+    src: string
+  ) => {
+    setSelectedAnnotationId(null);
+    setExpandedImage({
+      pageId: page.pageId,
+      variant,
+      title,
+      src
+    });
+  };
+
+  const closeExpandedImage = () => {
+    setExpandedImage(null);
+    setExpandedImageNaturalSize(null);
+    setLightboxViewMode("fit-width");
+    setLightboxZoomScale(1);
+    setSelectedAnnotationId(null);
+  };
 
   const updatePanel = (panelId: string, updater: (panel: Panel) => Panel) => {
     patchSelectedPage((page) => ({
@@ -668,9 +925,9 @@ function App() {
       "english",
       project.globalImageDirection,
       promptContext
-    ).then((blob) => {
+    ).then((result) => {
       onProgress?.("english_complete");
-      return blob;
+      return result;
     });
 
     const hatamRequest = generatePageImage(
@@ -678,19 +935,23 @@ function App() {
       "hatam",
       project.globalImageDirection,
       promptContext
-    ).then((blob) => {
+    ).then((result) => {
       onProgress?.("hatam_complete");
-      return blob;
+      return result;
     });
 
-    const [englishBlob, hatamBlob] = await Promise.all([englishRequest, hatamRequest]);
+    const [englishResult, hatamResult] = await Promise.all([englishRequest, hatamRequest]);
+    const englishBlob = englishResult.blob;
+    const hatamBlob = hatamResult.blob;
     const [englishImageDataUrl, hatamImageDataUrl] = await Promise.all([
       blobToDataUrl(englishBlob),
       blobToDataUrl(hatamBlob)
     ]);
 
     return {
+      englishAnnotations: englishResult.annotations,
       englishBlob,
+      hatamAnnotations: hatamResult.annotations,
       hatamBlob,
       englishImageDataUrl,
       hatamImageDataUrl
@@ -899,7 +1160,14 @@ function App() {
     });
     setBusyMessage(`Generating AI page images for page ${selectedPage.pageNumber}...`);
     try {
-      const { englishBlob, hatamBlob, englishImageDataUrl, hatamImageDataUrl } =
+      const {
+        englishAnnotations,
+        englishBlob,
+        hatamAnnotations,
+        hatamBlob,
+        englishImageDataUrl,
+        hatamImageDataUrl
+      } =
         await generateImagesForPage(selectedPage, (step) => {
           if (step === "english_complete") {
             setImageGenerationProgress({
@@ -925,6 +1193,10 @@ function App() {
           hatamImagePath: hatamImageDataUrl,
           englishImageDataUrl,
           hatamImageDataUrl
+        },
+        imageAnnotations: {
+          english: englishAnnotations,
+          hatam: hatamAnnotations
         },
         approvalStatus: "generated",
         updatedAt: nowIso(),
@@ -1046,6 +1318,10 @@ function App() {
             hatamImagePath: generatedImages.hatamImageDataUrl,
             englishImageDataUrl: generatedImages.englishImageDataUrl,
             hatamImageDataUrl: generatedImages.hatamImageDataUrl
+          },
+          imageAnnotations: {
+            english: generatedImages.englishAnnotations,
+            hatam: generatedImages.hatamAnnotations
           },
           approvalStatus: "generated",
           updatedAt: nowIso(),
@@ -1226,6 +1502,14 @@ function App() {
 
   const englishPreviewSrc = getImageSrc(selectedPage.images, "english");
   const hatamPreviewSrc = getImageSrc(selectedPage.images, "hatam");
+  const lightboxCanvasStyle =
+    lightboxViewMode === "actual-size"
+      ? {
+          width: expandedImageNaturalSize ? `${expandedImageNaturalSize.width}px` : "100%"
+        }
+      : {
+          width: `${Math.round(lightboxZoomScale * 100)}%`
+        };
 
   return (
     <div className="shell">
@@ -1418,10 +1702,12 @@ function App() {
                 <button
                   className="approved-gallery-preview"
                   onClick={() =>
-                    setExpandedImage({
-                      src: approvedEnglishGalleryImagePath,
-                      title: "Approved English Page"
-                    })
+                    openExpandedImage(
+                      selectedPage,
+                      "english",
+                      "Approved English Page",
+                      approvedEnglishGalleryImagePath
+                    )
                   }
                 >
                   <img src={approvedEnglishGalleryImagePath} alt="Approved English page" />
@@ -1438,10 +1724,12 @@ function App() {
                 <button
                   className="approved-gallery-preview"
                   onClick={() =>
-                    setExpandedImage({
-                      src: approvedHatamGalleryImagePath,
-                      title: "Approved Hatam Page"
-                    })
+                    openExpandedImage(
+                      selectedPage,
+                      "hatam",
+                      "Approved Hatam Page",
+                      approvedHatamGalleryImagePath
+                    )
                   }
                 >
                   <img src={approvedHatamGalleryImagePath} alt="Approved Hatam page" />
@@ -1956,12 +2244,21 @@ function App() {
                   {englishPreviewSrc && (
                     <span className="image-actions">
                       <button
+                        className={`tiny-button ${annotationOverlayEnabled ? "locked" : ""}`}
+                        onClick={() => setAnnotationOverlayEnabled((current) => !current)}
+                        type="button"
+                      >
+                        {annotationOverlayEnabled ? "Labels On" : "Labels Off"}
+                      </button>
+                      <button
                         className="tiny-button"
                         onClick={() =>
-                          setExpandedImage({
-                            src: englishPreviewSrc,
-                            title: "English Verification Page"
-                          })
+                          openExpandedImage(
+                            selectedPage,
+                            "english",
+                            "English Verification Page",
+                            englishPreviewSrc
+                          )
                         }
                       >
                         Enlarge
@@ -1981,10 +2278,12 @@ function App() {
                   <button
                     className="image-preview-button"
                     onClick={() =>
-                      setExpandedImage({
-                        src: englishPreviewSrc,
-                        title: "English Verification Page"
-                      })
+                      openExpandedImage(
+                        selectedPage,
+                        "english",
+                        "English Verification Page",
+                        englishPreviewSrc
+                      )
                     }
                   >
                     <img src={englishPreviewSrc} alt="English page preview" />
@@ -1999,12 +2298,21 @@ function App() {
                   {hatamPreviewSrc && (
                     <span className="image-actions">
                       <button
+                        className={`tiny-button ${annotationOverlayEnabled ? "locked" : ""}`}
+                        onClick={() => setAnnotationOverlayEnabled((current) => !current)}
+                        type="button"
+                      >
+                        {annotationOverlayEnabled ? "Labels On" : "Labels Off"}
+                      </button>
+                      <button
                         className="tiny-button"
                         onClick={() =>
-                          setExpandedImage({
-                            src: hatamPreviewSrc,
-                            title: "Hatam Final-Language Page"
-                          })
+                          openExpandedImage(
+                            selectedPage,
+                            "hatam",
+                            "Hatam Final-Language Page",
+                            hatamPreviewSrc
+                          )
                         }
                       >
                         Enlarge
@@ -2024,10 +2332,12 @@ function App() {
                   <button
                     className="image-preview-button"
                     onClick={() =>
-                      setExpandedImage({
-                        src: hatamPreviewSrc,
-                        title: "Hatam Final-Language Page"
-                      })
+                      openExpandedImage(
+                        selectedPage,
+                        "hatam",
+                        "Hatam Final-Language Page",
+                        hatamPreviewSrc
+                      )
                     }
                   >
                     <img src={hatamPreviewSrc} alt="Hatam page preview" />
@@ -2036,6 +2346,80 @@ function App() {
                   <div className="image-placeholder">No image generated yet</div>
                 )}
               </figure>
+            </div>
+
+            <div className="annotation-search-card">
+              <div className="card-header">
+                <div>
+                  <h4>Character Label Search</h4>
+                  <p className="annotation-search-help">
+                    Search stored labels across the project. Example: <strong>Which panels is Peter in?</strong>
+                  </p>
+                </div>
+              </div>
+              <label>
+                Search Labels
+                <input
+                  value={annotationSearchQuery}
+                  onChange={(event) => setAnnotationSearchQuery(event.target.value)}
+                  placeholder="Which panels is Peter in?"
+                />
+              </label>
+              {annotationSearchQuery.trim() ? (
+                annotationSearchResults.length > 0 ? (
+                  <div className="annotation-search-grid">
+                    {annotationSearchResults.map((result) => (
+                      <article key={`${result.pageId}-${result.imageVariant}`} className="annotation-result-card">
+                        <div className="annotation-result-copy">
+                          <strong>
+                            Page {result.pageNumber}: {result.pageTitle}
+                          </strong>
+                          <span>
+                            {Array.from(
+                              new Set(
+                                result.matches.map(
+                                  (annotation) =>
+                                    `${getAnnotationLabel(annotation)}${annotation.panelNumber ? ` (${annotation.panelNumber})` : ""}`
+                                )
+                              )
+                            ).join(" • ")}
+                          </span>
+                        </div>
+                        {result.imageSrc ? (
+                          <button
+                            className="annotation-result-preview"
+                            type="button"
+                            onClick={() => {
+                              const firstMatch = result.matches[0];
+                              openExpandedImage(
+                                findPageById(project, result.pageId) ?? selectedPage,
+                                result.imageVariant,
+                                `Search Result: Page ${result.pageNumber}`,
+                                result.imageSrc!
+                              );
+                              setSelectedAnnotationId(firstMatch?.id ?? null);
+                              setAnnotationOverlayEnabled(true);
+                            }}
+                          >
+                            <img
+                              src={result.imageSrc}
+                              alt={`Page ${result.pageNumber} search result`}
+                            />
+                          </button>
+                        ) : (
+                          <div className="image-placeholder compact">No page image yet</div>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="annotation-search-help">No character labels match that search yet.</p>
+                )
+              ) : (
+                <p className="annotation-search-help">
+                  Regenerated pages will surface auto-generated labels here once overlay data is available.
+                </p>
+              )}
             </div>
 
             <div className="log-card">
@@ -2055,11 +2439,37 @@ function App() {
         </section>
 
         {expandedImage && (
-          <div className="lightbox-backdrop" onClick={() => setExpandedImage(null)}>
+          <div className="lightbox-backdrop" onClick={closeExpandedImage}>
             <div className="lightbox-panel" onClick={(event) => event.stopPropagation()}>
               <div className="lightbox-header">
-                <strong>{expandedImage.title}</strong>
+                <div>
+                  <strong>{expandedImage.title}</strong>
+                  <p className="lightbox-subtitle">
+                    Labels in this overlay are generated during image regeneration and are view-only here.
+                  </p>
+                </div>
                 <div className="lightbox-actions">
+                  <button
+                    className={`tiny-button ${lightboxViewMode === "fit-width" ? "locked" : ""}`}
+                    onClick={() => setLightboxViewMode("fit-width")}
+                    type="button"
+                  >
+                    Fit Width
+                  </button>
+                  <button
+                    className={`tiny-button ${lightboxViewMode === "actual-size" ? "locked" : ""}`}
+                    onClick={() => setLightboxViewMode("actual-size")}
+                    type="button"
+                  >
+                    1:1
+                  </button>
+                  <button
+                    className={`tiny-button ${annotationOverlayEnabled ? "locked" : ""}`}
+                    onClick={() => setAnnotationOverlayEnabled((current) => !current)}
+                    type="button"
+                  >
+                    {annotationOverlayEnabled ? "Hide Labels" : "Show Labels"}
+                  </button>
                   <a
                     className="tiny-button"
                     href={expandedImage.src}
@@ -2068,12 +2478,110 @@ function App() {
                   >
                     Open in New Tab
                   </a>
-                  <button className="tiny-button" onClick={() => setExpandedImage(null)}>
+                  <button className="tiny-button" onClick={closeExpandedImage}>
                     Close
                   </button>
                 </div>
               </div>
-              <img className="lightbox-image" src={expandedImage.src} alt={expandedImage.title} />
+
+              <div className="lightbox-body">
+                <div
+                  className={`lightbox-image-stage ${lightboxViewMode === "actual-size" ? "actual-size" : "fit-width"}`}
+                >
+                  <div className="lightbox-image-canvas" style={lightboxCanvasStyle}>
+                    <img
+                      className="lightbox-image"
+                      src={expandedImage.src}
+                      alt={expandedImage.title}
+                      onLoad={(event) => {
+                        const { naturalWidth, naturalHeight } = event.currentTarget;
+                        if (!naturalWidth || !naturalHeight) {
+                          return;
+                        }
+
+                        setExpandedImageNaturalSize({
+                          width: naturalWidth,
+                          height: naturalHeight
+                        });
+
+                        const isDesktopViewport = window.innerWidth >= 1100;
+                        const aspectRatio = naturalHeight / naturalWidth;
+                        setLightboxZoomScale(isDesktopViewport && aspectRatio > 1.35 ? 1.18 : 1);
+                      }}
+                    />
+                    {annotationOverlayEnabled && (
+                      <div className="annotation-overlay">
+                        {expandedAnnotations.map((annotation) => (
+                          <button
+                            key={annotation.id}
+                            className={`annotation-marker ${selectedAnnotationId === annotation.id ? "selected" : ""}`}
+                            style={{
+                              left: `${annotation.x * 100}%`,
+                              top: `${annotation.y * 100}%`
+                            }}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setSelectedAnnotationId(annotation.id);
+                            }}
+                            type="button"
+                          >
+                            <span className="annotation-chip">{getAnnotationLabel(annotation)}</span>
+                            {getAnnotationDetails(annotation) && (
+                              <span className="annotation-chip secondary">
+                                {getAnnotationDetails(annotation)}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <aside className="annotation-sidebar">
+                  <div className="annotation-sidebar-section">
+                    <h4>Generated Labels On This Image</h4>
+                    {expandedAnnotations.length > 0 ? (
+                      <div className="annotation-list">
+                        {expandedAnnotations.map((annotation) => (
+                          <button
+                            key={`${annotation.id}-list`}
+                            className={`annotation-list-item ${selectedAnnotationId === annotation.id ? "selected" : ""}`}
+                            onClick={() => setSelectedAnnotationId(annotation.id)}
+                            type="button"
+                          >
+                            <strong>{getAnnotationLabel(annotation)}</strong>
+                            <span>
+                              {annotation.panelNumber || "Panel not set"}
+                              {annotation.role?.trim() ? ` • ${annotation.role.trim()}` : ""}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="annotation-search-help">
+                        No generated labels are attached to this image yet. Older approved images will stay unlabeled until they are regenerated.
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="annotation-sidebar-section">
+                    <h4>Selected Label</h4>
+                    {selectedExpandedAnnotation ? (
+                      <div className="annotation-editor">
+                        <p><strong>Name:</strong> {selectedExpandedAnnotation.name || "Unlabeled"}</p>
+                        <p><strong>Role:</strong> {selectedExpandedAnnotation.role?.trim() || "Not provided"}</p>
+                        <p><strong>Panel:</strong> {selectedExpandedAnnotation.panelNumber || "Not assigned"}</p>
+                        <p><strong>Position:</strong> {`${Math.round(selectedExpandedAnnotation.x * 100)}%, ${Math.round(selectedExpandedAnnotation.y * 100)}%`}</p>
+                      </div>
+                    ) : (
+                      <p className="annotation-search-help">
+                        Select a generated label to inspect its name, role, panel, and placement.
+                      </p>
+                    )}
+                  </div>
+                </aside>
+              </div>
             </div>
           </div>
         )}

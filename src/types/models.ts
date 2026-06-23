@@ -11,6 +11,21 @@ export type PageType = "title" | "comic" | "back_cover";
 
 export type ImageVariant = "english" | "hatam";
 
+export interface CharacterAnnotation {
+  id: string;
+  panelId?: string;
+  panelNumber?: string;
+  name: string;
+  role?: string;
+  x: number;
+  y: number;
+}
+
+export interface PageImageAnnotations {
+  english: CharacterAnnotation[];
+  hatam: CharacterAnnotation[];
+}
+
 export interface ScriptureReferences {
   bubble?: string;
   narration?: string;
@@ -138,6 +153,7 @@ export interface Page {
   title: string;
   panels: Panel[];
   images: PageImageSet;
+  imageAnnotations?: PageImageAnnotations;
   approvedImages?: PageImageSet;
   approvedImageFiles?: PageImageSet;
   approvalStatus: ApprovalStatus;

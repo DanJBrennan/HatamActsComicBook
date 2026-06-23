@@ -497,6 +497,59 @@ textarea {
   color: #9fb1d8;
 }
 
+.image-placeholder.compact {
+  min-height: 120px;
+}
+
+.annotation-search-card {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.annotation-search-help,
+.lightbox-subtitle {
+  margin: 8px 0 0;
+  color: #9fb1d8;
+}
+
+.annotation-search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.annotation-result-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(7, 14, 28, 0.45);
+}
+
+.annotation-result-copy {
+  display: grid;
+  gap: 6px;
+  color: #d8e2f7;
+}
+
+.annotation-result-preview {
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.annotation-result-preview img {
+  width: 100%;
+  display: block;
+}
+
 .log-row {
   display: flex;
   justify-content: space-between;
@@ -688,6 +741,11 @@ textarea {
   color: #ddcbff;
 }
 
+.approved-pill {
+  background: rgba(74, 222, 128, 0.18);
+  color: #b7f7ca;
+}
+
 .catalog-file,
 .catalog-related {
   color: #9fb1d8;
@@ -848,9 +906,9 @@ textarea {
 }
 
 .lightbox-panel {
-  width: min(1200px, 100%);
-  max-height: calc(100vh - 48px);
-  padding: 18px;
+  width: min(96vw, 1680px);
+  max-height: calc(100vh - 24px);
+  padding: 20px;
   border-radius: 24px;
   background: rgba(11, 19, 35, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -878,6 +936,122 @@ textarea {
   border-radius: 16px;
 }
 
+.lightbox-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.lightbox-image-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  max-height: calc(100vh - 180px);
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  overflow: auto;
+  background: rgba(4, 10, 20, 0.78);
+  cursor: default;
+}
+
+.lightbox-image-stage.placing {
+  cursor: crosshair;
+}
+
+.lightbox-image-stage.actual-size {
+  justify-content: flex-start;
+}
+
+.lightbox-image-canvas {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.annotation-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.annotation-marker {
+  position: absolute;
+  transform: translate(-50%, 0);
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.annotation-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(9, 17, 28, 0.9);
+  color: #f8fbff;
+  border: 1px solid rgba(140, 224, 207, 0.34);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+}
+
+.annotation-chip.secondary {
+  background: rgba(255, 179, 71, 0.18);
+  border-color: rgba(255, 179, 71, 0.3);
+  color: #ffe6ba;
+}
+
+.annotation-marker.selected .annotation-chip {
+  border-color: rgba(74, 222, 128, 0.75);
+}
+
+.annotation-sidebar {
+  display: grid;
+  gap: 16px;
+}
+
+.annotation-sidebar-section {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.annotation-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.annotation-list-item {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(7, 14, 28, 0.55);
+  color: #f6f8ff;
+  cursor: pointer;
+}
+
+.annotation-list-item.selected {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.annotation-list-item span {
+  color: #9fb1d8;
+}
+
+.annotation-editor {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
 .bottom-grid > * {
   flex: 1;
 }
@@ -892,5 +1066,20 @@ textarea {
 
   .summary-grid {
     min-width: 0;
+  }
+
+  .lightbox-body {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-panel {
+    width: min(100%, 1200px);
+  }
+
+  .lightbox-image-stage {
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
   }
 }

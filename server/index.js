@@ -10,6 +10,7 @@ const DEFAULT_ENGLISH_DIR = "C:\\Users\\danbr\\Downloads\\English\\Acts\\";
 const DEFAULT_MASTER_SCRIPT_FILE = "Master Storyboard v5.docx";
 const PORT = Number(process.env.HATAM_COMIC_SERVER_PORT ?? 4180);
 const IMAGE_MODEL = process.env.HATAM_COMIC_IMAGE_MODEL ?? "gpt-image-2";
+const IMAGE_SIZE = process.env.HATAM_COMIC_IMAGE_SIZE ?? "2160x3024";
 const APPROVED_IMAGE_DIR = "approved-images";
 
 const app = express();
@@ -42,6 +43,11 @@ const resolveSourceDir = (rawDir, fallbackDir) => {
 
 const resolveMasterScriptPath = () => path.resolve(process.cwd(), DEFAULT_MASTER_SCRIPT_FILE);
 const resolveApprovedImageDir = () => path.resolve(process.cwd(), APPROVED_IMAGE_DIR);
+const toApprovedImageUrl = (relativePath) =>
+  `http://localhost:${PORT}/${APPROVED_IMAGE_DIR}/${relativePath
+    .split(path.sep)
+    .map((segment) => encodeURIComponent(segment))
+    .join("/")}`;
 
 const slugify = (value) =>
   String(value ?? "")
@@ -55,6 +61,8 @@ const formatApprovalStamp = (value) =>
     .replace(/[^0-9]/g, "")
     .slice(0, 14) || new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14);
 
+app.use(`/${APPROVED_IMAGE_DIR}`, express.static(resolveApprovedImageDir()));
+
 app.get("/api/health", (_request, response) => {
   response.json({
     ok: true,
@@ -64,6 +72,79 @@ app.get("/api/health", (_request, response) => {
     imageGenerationConfigured: Boolean(openai),
     imageModel: IMAGE_MODEL
   });
+});
+
+app.get("/api/approved-images", async (_request, response) => {
+  try {
+    const approvedRoot = resolveApprovedImageDir();
+    const directoryEntries = await fs.readdir(approvedRoot, { withFileTypes: true }).catch(
+      (error) => {
+        if (error && typeof error === "object" && "code" in error && error.code === "ENOENT") {
+          return [];
+        }
+        throw error;
+      }
+    );
+
+    const pages = {};
+    for (const entry of directoryEntries) {
+      if (!entry.isDirectory()) {
+        continue;
+      }
+
+      const pageDirMatch = entry.name.match(/^page-(\d{3})-/i);
+      if (!pageDirMatch) {
+        continue;
+      }
+
+      const pageNumber = Number(pageDirMatch[1]);
+      const files = await fs.readdir(path.join(approvedRoot, entry.name), {
+        withFileTypes: true
+      });
+
+      const variants = {
+        english: null,
+        hatam: null
+      };
+
+      for (const fileEntry of files) {
+        if (!fileEntry.isFile() || !fileEntry.name.toLowerCase().endsWith(".png")) {
+          continue;
+        }
+
+        const match = fileEntry.name.match(/_approved_(\d{14})_(english|hatam)\.png$/i);
+        if (!match) {
+          continue;
+        }
+
+        const [, approvalStamp, variant] = match;
+        const relativePath = path.join(entry.name, fileEntry.name);
+        const nextValue = {
+          approvalStamp,
+          fileName: fileEntry.name,
+          relativePath,
+          url: toApprovedImageUrl(relativePath)
+        };
+
+        if (
+          !variants[variant] ||
+          approvalStamp > variants[variant].approvalStamp
+        ) {
+          variants[variant] = nextValue;
+        }
+      }
+
+      if (variants.english || variants.hatam) {
+        pages[pageNumber] = variants;
+      }
+    }
+
+    response.json({ pages });
+  } catch (error) {
+    response.status(500).json({
+      error: error instanceof Error ? error.message : "Unknown approved image index error"
+    });
+  }
 });
 
 const stripVerseNumbers = (value) =>
@@ -331,7 +412,7 @@ const generateImageWithReferences = async ({
     return openai.images.generate({
       model: IMAGE_MODEL,
       prompt,
-      size: "1024x1536",
+      size: IMAGE_SIZE,
       quality: "high",
       output_format: "png",
       moderation: "auto"
@@ -344,7 +425,7 @@ const generateImageWithReferences = async ({
       image: referenceImages,
       prompt: `${prompt}\n\nUse the provided reference image set as mandatory canon for recurring characters and costume continuity.`,
       input_fidelity: "high",
-      size: "1024x1536",
+      size: IMAGE_SIZE,
       quality: "high",
       output_format: "png"
     });
@@ -352,7 +433,7 @@ const generateImageWithReferences = async ({
     return openai.images.generate({
       model: IMAGE_MODEL,
       prompt,
-      size: "1024x1536",
+      size: IMAGE_SIZE,
       quality: "high",
       output_format: "png",
       moderation: "auto"

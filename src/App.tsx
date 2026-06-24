@@ -184,6 +184,66 @@ const allPages = (project: ProjectState) => [
   project.backCoverPage
 ];
 
+const FRONT_COVER_SCENE_DESCRIPTION =
+  "Match the approved front cover composition with an absolute cast limit: exactly five human figures total may appear in the entire image, and they must be Jesus, Peter, Paul, James son of Zebedee, and John son of Zebedee. Jesus is centered in the foreground with a radiant golden sky behind him, Peter is at upper left, James son of Zebedee is at upper right, Paul is at lower left holding scrolls, and John son of Zebedee is at lower right. Keep the bold ACTS title across the top, the dove at upper right, the ship at left, and the Jerusalem city backdrop so the layout stays aligned with the approved cover. The ship must contain no sailors or passengers. The city must contain no pedestrians, guards, crowds, silhouettes, or distant human figures. Background areas must stay architecture, sky, light, dove, ship, and landscape only. If any extra person would appear anywhere in the frame, omit that person entirely.";
+
+const FRONT_COVER_CHARACTERS = [
+  "Jesus",
+  "Peter",
+  "Paul",
+  "James son of Zebedee",
+  "John son of Zebedee"
+];
+
+const normalizeFrontMatterPage = (page: Page, kind: "front_cover" | "back_cover"): Page => {
+  if (kind === "front_cover") {
+    const normalizedPageNumber = 0;
+    const normalizedTitle = "Front Cover";
+    const nextPanels = page.panels.map((panel, index) =>
+      syncPanelLegacyFields({
+        ...panel,
+        pageNumber: normalizedPageNumber,
+        panelNumber: `Panel ${normalizedPageNumber}.${index + 1}`,
+        sceneDescription: FRONT_COVER_SCENE_DESCRIPTION,
+        characters: FRONT_COVER_CHARACTERS,
+        speechBubbles: [],
+        narrationBoxes: [],
+        englishBubbleText: "",
+        englishNarratorText: "",
+        hatamBubbleText: "",
+        hatamNarratorText: "",
+        scriptureReferences: {},
+        speaker: "Narrator",
+        notes: ""
+      })
+    );
+
+    if (
+      page.pageNumber === normalizedPageNumber &&
+      page.title === normalizedTitle &&
+      nextPanels.every(
+        (panel, index) =>
+          panel.pageNumber === page.panels[index]?.pageNumber &&
+          panel.panelNumber === page.panels[index]?.panelNumber &&
+          panel.sceneDescription === page.panels[index]?.sceneDescription &&
+          panel.characters.join("|") === page.panels[index]?.characters.join("|") &&
+          panel.narrationBoxes.length === page.panels[index]?.narrationBoxes.length
+      )
+    ) {
+      return page;
+    }
+
+    return {
+      ...page,
+      pageNumber: normalizedPageNumber,
+      title: normalizedTitle,
+      panels: nextPanels
+    };
+  }
+
+  return page.title === "Back Cover" ? page : { ...page, title: "Back Cover" };
+};
+
 const hasNarrationNoteOnly = (panel: Panel) =>
   panel.narrationBoxes.some((item) =>
     [item.englishText, item.hatamText].some((text) =>
@@ -344,11 +404,25 @@ const mergeApprovedImagesIntoProject = (
 };
 
 const hydrateProjectState = (project: ProjectState) =>
-  project.masterScriptFileName
-    ? normalizeProjectState(project)
-    : applyPanelTitlesFromProjectSourceDocs(
-        remapProjectSourceDocs(normalizeProjectState(project))
-      );
+  (() => {
+    const normalizedProject = normalizeProjectState(project);
+    const withFrontMatterLabels = {
+      ...normalizedProject,
+      titlePage: normalizeFrontMatterPage(normalizedProject.titlePage, "front_cover"),
+      backCoverPage: normalizeFrontMatterPage(normalizedProject.backCoverPage, "back_cover")
+    };
+
+    return project.masterScriptFileName
+      ? withFrontMatterLabels
+      : applyPanelTitlesFromProjectSourceDocs(remapProjectSourceDocs(withFrontMatterLabels));
+  })();
+
+const getPageTypeLabel = (page: Page) =>
+  page.pageType === "title"
+    ? "front cover"
+    : page.pageType === "back_cover"
+      ? "back cover"
+      : "comic";
 
 const findSelectedPage = (project: ProjectState, selection: Selection): Page => {
   if (selection.kind === "title") return project.titlePage;
@@ -1424,9 +1498,9 @@ function App() {
     };
   };
 
-  const handleApprovePage = async () => {
+  const handleSaveCandidatePage = async () => {
     setError(null);
-    setBusyMessage(`Saving approved image pair for page ${selectedPage.pageNumber}...`);
+    setBusyMessage(`Saving candidate image pair for page ${selectedPage.pageNumber}...`);
 
     try {
       const { approvedAt, payload } = await saveApprovedImagePair(selectedPage);
@@ -1440,14 +1514,14 @@ function App() {
           englishImagePath: payload.englishFilePath,
           hatamImagePath: payload.hatamFilePath
         },
-        approvalStatus: "approved",
+        approvalStatus: "generated",
         updatedAt: approvedAt,
         revisionHistory: [
           {
             id: makeId("rev"),
             timestamp: approvedAt,
-            action: "status_approved",
-            notes: `Saved approved images to ${payload.directory}`
+            action: "candidate_images_saved",
+            notes: `Saved candidate images to ${payload.directory}`
           },
           ...page.revisionHistory
         ]
@@ -1455,13 +1529,13 @@ function App() {
 
       logAndSetProject(
         "approvalLog",
-        "page_approved",
-        `Approved page ${selectedPage.pageNumber} and saved English/Hatam PNGs to ${payload.directory}.`
+        "candidate_images_saved",
+        `Saved candidate English/Hatam PNGs for page ${selectedPage.pageNumber} to ${payload.directory}. Final approval happens only after workflow verification passes.`
       );
     } catch (caught) {
-      const message = caught instanceof Error ? caught.message : "Unknown approval save error";
+      const message = caught instanceof Error ? caught.message : "Unknown candidate image save error";
       setError(message);
-      logAndSetProject("errors", "approved_image_save_error", message);
+      logAndSetProject("errors", "candidate_image_save_error", message);
     } finally {
       setBusyMessage("");
     }
@@ -1490,15 +1564,11 @@ function App() {
   };
 
   const approvedEnglishGalleryImagePath =
-    selectedPage.approvalStatus === "approved"
-      ? getImageSrc(selectedPage.approvedImages ?? {}, "english") ??
-        getImageSrc(selectedPage.images, "english")
-      : undefined;
+    getImageSrc(selectedPage.approvedImages ?? {}, "english") ??
+    getImageSrc(selectedPage.images, "english");
   const approvedHatamGalleryImagePath =
-    selectedPage.approvalStatus === "approved"
-      ? getImageSrc(selectedPage.approvedImages ?? {}, "hatam") ??
-        getImageSrc(selectedPage.images, "hatam")
-      : undefined;
+    getImageSrc(selectedPage.approvedImages ?? {}, "hatam") ??
+    getImageSrc(selectedPage.images, "hatam");
 
   const englishPreviewSrc = getImageSrc(selectedPage.images, "english");
   const hatamPreviewSrc = getImageSrc(selectedPage.images, "hatam");
@@ -1522,7 +1592,7 @@ function App() {
 
         <div className="nav-card">
           <button className="nav-button" onClick={() => setSelection({ kind: "title" })}>
-            Title Page
+            Front Cover
           </button>
           {project.blocks.map((block) => (
             <div key={block.blockId} className="block-nav">
@@ -1663,7 +1733,7 @@ function App() {
             <p className="eyebrow">Milestone 1 Workspace</p>
             <h2>{selectedPage.title}</h2>
             <p>
-              Page {selectedPage.pageNumber} - {selectedPage.pageType.replace("_", " ")} - status{" "}
+              Page {selectedPage.pageNumber} - {getPageTypeLabel(selectedPage)} - status{" "}
               <span className="status-pill" style={{ backgroundColor: `${statusPalette[selectedPage.approvalStatus]}22`, color: statusPalette[selectedPage.approvalStatus] }}>
                 {selectedPage.approvalStatus.replaceAll("_", " ")}
               </span>
@@ -1688,12 +1758,12 @@ function App() {
         <section className="global-direction-card">
           <div className="card-header">
             <div>
-              <p className="eyebrow">Approved Panel Gallery</p>
-              <h3>Approved Page Images</h3>
+              <p className="eyebrow">Saved Candidate Gallery</p>
+              <h3>Saved Candidate Page Images</h3>
             </div>
           </div>
           <p className="global-direction-summary">
-            After approval, this card shows the saved English and Hatam page pair for the current page.
+            This card shows the saved English and Hatam candidate pair for the current page. Final approval happens in the external verification workflow.
           </p>
           <div className="approved-gallery-grid">
             <div className="approved-gallery-card">
@@ -1705,16 +1775,16 @@ function App() {
                     openExpandedImage(
                       selectedPage,
                       "english",
-                      "Approved English Page",
+                      "Saved English Candidate Page",
                       approvedEnglishGalleryImagePath
                     )
                   }
                 >
-                  <img src={approvedEnglishGalleryImagePath} alt="Approved English page" />
+                  <img src={approvedEnglishGalleryImagePath} alt="Saved English candidate page" />
                 </button>
               ) : (
-                <div className="approved-gallery-placeholder" aria-label="English page not approved yet">
-                  English
+                <div className="approved-gallery-placeholder" aria-label="English page not saved yet">
+                  No English candidate saved yet
                 </div>
               )}
             </div>
@@ -1727,16 +1797,16 @@ function App() {
                     openExpandedImage(
                       selectedPage,
                       "hatam",
-                      "Approved Hatam Page",
+                      "Saved Hatam Candidate Page",
                       approvedHatamGalleryImagePath
                     )
                   }
                 >
-                  <img src={approvedHatamGalleryImagePath} alt="Approved Hatam page" />
+                  <img src={approvedHatamGalleryImagePath} alt="Saved Hatam candidate page" />
                 </button>
               ) : (
-                <div className="approved-gallery-placeholder" aria-label="Hatam page not approved yet">
-                  Hatam
+                <div className="approved-gallery-placeholder" aria-label="Hatam page not saved yet">
+                  No Hatam candidate saved yet
                 </div>
               )}
             </div>
@@ -2193,8 +2263,8 @@ function App() {
             <div className="card-header">
               <h3>Image Review</h3>
               <div className="button-row">
-                <button className="tiny-button" onClick={handleApprovePage}>
-                  Approve
+                <button className="tiny-button" onClick={handleSaveCandidatePage}>
+                  Save Candidate Pair
                 </button>
                 <button className="tiny-button" onClick={() => setApprovalStatus("needs_changes")}>
                   Request Changes
@@ -2207,6 +2277,11 @@ function App() {
                 </button>
               </div>
             </div>
+
+            <p className="global-direction-summary">
+              Saving a candidate pair writes the current English and Hatam page images to disk for the workflow runner.
+              The page should only be treated as approved after `verify-page` passes text, speaker, and canon checks.
+            </p>
 
             <label>
               Prompt Modification Box

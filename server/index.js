@@ -12,9 +12,10 @@ const PORT = Number(process.env.HATAM_COMIC_SERVER_PORT ?? 4180);
 const IMAGE_MODEL = process.env.HATAM_COMIC_IMAGE_MODEL ?? "gpt-image-2";
 const IMAGE_SIZE = process.env.HATAM_COMIC_IMAGE_SIZE ?? "2160x3024";
 const APPROVED_IMAGE_DIR = "approved-images";
+const JSON_BODY_LIMIT = process.env.HATAM_COMIC_JSON_LIMIT ?? "80mb";
 
 const app = express();
-app.use(express.json({ limit: "20mb" }));
+app.use(express.json({ limit: JSON_BODY_LIMIT }));
 
 const openai = process.env.OPENAI_API_KEY
   ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
@@ -60,6 +61,17 @@ const formatApprovalStamp = (value) =>
   String(value ?? "")
     .replace(/[^0-9]/g, "")
     .slice(0, 14) || new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14);
+
+const detectImageVariantFromFileName = (fileName) => {
+  const normalized = String(fileName ?? "").toLowerCase();
+  if (normalized.includes("english")) {
+    return "english";
+  }
+  if (normalized.includes("hatam")) {
+    return "hatam";
+  }
+  return null;
+};
 
 app.use(`/${APPROVED_IMAGE_DIR}`, express.static(resolveApprovedImageDir()));
 
@@ -131,6 +143,27 @@ app.get("/api/approved-images", async (_request, response) => {
           approvalStamp > variants[variant].approvalStamp
         ) {
           variants[variant] = nextValue;
+        }
+      }
+
+      if (!variants.english || !variants.hatam) {
+        for (const fileEntry of files) {
+          if (!fileEntry.isFile() || !fileEntry.name.toLowerCase().endsWith(".png")) {
+            continue;
+          }
+
+          const inferredVariant = detectImageVariantFromFileName(fileEntry.name);
+          if (!inferredVariant || variants[inferredVariant]) {
+            continue;
+          }
+
+          const relativePath = path.join(entry.name, fileEntry.name);
+          variants[inferredVariant] = {
+            approvalStamp: "legacy",
+            fileName: fileEntry.name,
+            relativePath,
+            url: toApprovedImageUrl(relativePath)
+          };
         }
       }
 
@@ -263,6 +296,13 @@ const buildImagePrompt = (page, variant, globalImageDirection) => {
       "Design a bold, iconic cover image for the Book of Acts in the established Hatam Bible Comics visual universe.",
       "Use a strong single-cover composition with no panel borders, no speech bubbles, no narration boxes, and no interior-page layout.",
       "The cover may feature Jesus, the disciples, or a dramatic Acts-themed symbolic composition, but recurring characters must remain exactly on-model with their canonical reference sheets.",
+      "Important: this front cover must contain exactly five human figures total, no more and no less.",
+      "Important: the only human figures allowed anywhere in the image are Jesus, Peter, Paul, James son of Zebedee, and John son of Zebedee.",
+      "Important: Jesus must be centered in the foreground, Peter must appear at upper left, James son of Zebedee at upper right, Paul at lower left holding scrolls, and John son of Zebedee at lower right.",
+      "Important: do not add any other disciples, crowds, bystanders, guards, city pedestrians, sailors, passengers, silhouettes, or tiny background figures.",
+      "Important: the ship must contain no people at all.",
+      "Important: the Jerusalem city backdrop must contain no people at all.",
+      "Important: if an extra person would appear in the background, omit that person entirely and leave the area as architecture, sky, landscape, or light.",
       "Important: the only visible text anywhere on the cover must be the single word title.",
       `Important: the only visible text on this version is \"${coverWord}\".`,
       "Important: do not include subtitles, issue numbers, captions, credits, logos, extra headers, verse references, or any other words.",

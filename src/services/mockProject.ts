@@ -9,6 +9,17 @@ import {
   inferCharacterNamesFromText
 } from "../utils/canonPrompting";
 
+const FRONT_COVER_SCENE_DESCRIPTION =
+  "Match the approved front cover composition with an absolute cast limit: exactly five human figures total may appear in the entire image, and they must be Jesus, Peter, Paul, James son of Zebedee, and John son of Zebedee. Jesus is centered in the foreground with a radiant golden sky behind him, Peter is at upper left, James son of Zebedee is at upper right, Paul is at lower left holding scrolls, and John son of Zebedee is at lower right. Keep the bold ACTS title across the top, the dove at upper right, the ship at left, and the Jerusalem city backdrop so the layout stays aligned with the approved cover. The ship must contain no sailors or passengers. The city must contain no pedestrians, guards, crowds, silhouettes, or distant human figures. Background areas must stay architecture, sky, light, dove, ship, and landscape only. If any extra person would appear anywhere in the frame, omit that person entirely.";
+
+const FRONT_COVER_CHARACTERS = [
+  "Jesus",
+  "Peter",
+  "Paul",
+  "James son of Zebedee",
+  "John son of Zebedee"
+];
+
 const makePanel = (
   pageNumber: number,
   pagePanelIndex: number,
@@ -197,18 +208,29 @@ const makeFrontMatterPage = (
         panelId: makeId("panel"),
         panelNumber: `Panel ${pageNumber}.1`,
         pageNumber,
-        sceneDescription: `${title} single-panel layout with space for design notes and reviewer guidance.`,
+        sceneDescription:
+          pageType === "title"
+            ? FRONT_COVER_SCENE_DESCRIPTION
+            : `${title} single-panel layout with space for design notes and reviewer guidance.`,
         englishPanelTitle: "",
         hatamPanelTitle: "",
-        characters: pageType === "back_cover" ? ["Symbolic scene"] : ["Acts ensemble"],
+        characters:
+          pageType === "title"
+            ? FRONT_COVER_CHARACTERS
+            : pageType === "back_cover"
+              ? ["Symbolic scene"]
+              : ["Acts ensemble"],
         speaker: "Narrator",
         speechBubbles: [],
-        narrationBoxes: [
-          makeNarrationBox(
-            narratorText,
-            "[Insert verified Hatam title or approved back-cover text]"
-          )
-        ],
+        narrationBoxes:
+          pageType === "title"
+            ? []
+            : [
+                makeNarrationBox(
+                  narratorText,
+                  "[Insert verified Hatam title or approved back-cover text]"
+                )
+              ],
         englishBubbleText: "",
         englishNarratorText: "",
         hatamBubbleText: "",
@@ -249,10 +271,10 @@ const makeFrontMatterPage = (
 export const createMockProject = (): ProjectState => {
   let pageNumber = 1;
   const titlePage = makeFrontMatterPage(
-    pageNumber++,
-    "Hatam Book of Acts Comic",
+    0,
+    "Front Cover",
     "title",
-    "Title page concept for the Hatam Book of Acts comic adaptation."
+    "Front cover concept for the Hatam Book of Acts comic adaptation."
   );
 
   const blocks: Block[] = storyBlocks.map((blockPlan, index) => {

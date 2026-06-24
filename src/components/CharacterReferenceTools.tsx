@@ -14,7 +14,19 @@ import {
 type BrowserFilter = "All" | CanonScope | "Groups";
 type PromptMode = "character_sheet" | "group_sheet" | "comic_scene" | "comic_page";
 
-const browserFilters: BrowserFilter[] = ["All", "Global", "Acts", "Mark", "Groups"];
+const browserFilters: BrowserFilter[] = [
+  "All",
+  "Global",
+  "Acts",
+  "Genesis",
+  "Mark",
+  "Matthew",
+  "Hebrews",
+  "Luke",
+  "John",
+  "Revelation",
+  "Groups"
+];
 
 const promptModeLabels: Record<PromptMode, string> = {
   character_sheet: "New Character Sheet",

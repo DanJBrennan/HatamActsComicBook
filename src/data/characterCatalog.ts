@@ -1,4 +1,13 @@
-export type CanonScope = "Global" | "Acts" | "Mark";
+export type CanonScope =
+  | "Global"
+  | "Acts"
+  | "Genesis"
+  | "Mark"
+  | "Matthew"
+  | "Hebrews"
+  | "Luke"
+  | "John"
+  | "Revelation";
 export type CanonEntryKind = "individual" | "group";
 export type CanonRefinementWave =
   | "first_wave_complete"
@@ -243,6 +252,104 @@ export const characterCatalog: CanonSheetRecord[] = [
     ]
   },
   {
+    id: "global-sheet-04",
+    title: "Global Sheet 04 - Gospel Crossover Figures",
+    scope: "Global",
+    filename: "Joseph husband of Mary, Herod the Great, Mary of Bethany, Martha of Bethany.png",
+    relativePath:
+      "assets/characters/Global Character Library/Joseph husband of Mary, Herod the Great, Mary of Bethany, Martha of Bethany.png",
+    usageNotes:
+      "Cross-book Gospel figures promoted to Global because they recur in more than one Gospel and should stay stable across future Matthew, Luke, and John scenes.",
+    entries: [
+      {
+        id: "joseph-husband-of-mary",
+        name: "Joseph husband of Mary",
+        kind: "individual",
+        roleNotes:
+          "Steady protective craftsman figure in humble earth-toned robes with a practical belt or subtle carpenter cue; use for infancy and family-protection scenes.",
+        relatedReferences: ["Matthew 1-2", "Luke 1-2"]
+      },
+      {
+        id: "herod-the-great",
+        name: "Herod the Great",
+        kind: "individual",
+        roleNotes:
+          "Older dangerous ruler in rich regal robes with gold-trimmed authority cues; distinct from Herod Antipas, Herod Agrippa I, and Agrippa II.",
+        relatedReferences: ["Matthew 2", "Luke 1"]
+      },
+      {
+        id: "mary-of-bethany",
+        name: "Mary of Bethany",
+        kind: "individual",
+        roleNotes:
+          "Thoughtful devoted woman with modest robe and head covering; distinct from Mary Magdalene and Mary mother of Jesus.",
+        relatedReferences: ["Luke 10", "John 11", "John 12"]
+      },
+      {
+        id: "martha-of-bethany",
+        name: "Martha of Bethany",
+        kind: "individual",
+        roleNotes:
+          "Practical capable host figure with stronger service and household cues; sisterly resemblance to Mary of Bethany without becoming visually interchangeable.",
+        relatedReferences: ["Luke 10", "John 11", "John 12"]
+      }
+    ]
+  },
+  {
+    id: "global-sheet-05",
+    title: "Global Sheet 05 - Epistles Church Figures",
+    scope: "Global",
+    filename: "Epistles church figures - elder, widow, host, deacon, messenger, teacher.png",
+    relativePath:
+      "assets/characters/Global Character Library/Epistles church figures - elder, widow, host, deacon, messenger, teacher.png",
+    usageNotes:
+      "Reusable church-life figures for Romans through Jude, especially house gatherings, teaching, care, and letter-delivery scenes.",
+    entries: [
+      {
+        id: "house-church-elder",
+        name: "House-church elder",
+        kind: "group",
+        roleNotes: "Calm mature spiritual leader archetype for teaching and oversight scenes.",
+        relatedReferences: ["Epistles church scenes"]
+      },
+      {
+        id: "faithful-widow",
+        name: "Faithful widow",
+        kind: "group",
+        roleNotes: "Dignified resilient widow archetype for prayer, care, and congregation scenes.",
+        relatedReferences: ["Pastoral and congregational scenes"]
+      },
+      {
+        id: "household-host",
+        name: "Household host",
+        kind: "group",
+        roleNotes: "Welcoming practical host archetype for house-church hospitality scenes.",
+        relatedReferences: ["Epistles house gatherings"]
+      },
+      {
+        id: "deacon-helper",
+        name: "Deacon helper",
+        kind: "group",
+        roleNotes: "Dependable service-oriented helper archetype with carrying or food-support cues.",
+        relatedReferences: ["Epistles service scenes"]
+      },
+      {
+        id: "traveling-messenger",
+        name: "Traveling messenger",
+        kind: "group",
+        roleNotes: "Road-worn faithful courier archetype for letter-carrying and inter-city support scenes.",
+        relatedReferences: ["Epistles travel and letter scenes"]
+      },
+      {
+        id: "teaching-overseer",
+        name: "Teaching overseer",
+        kind: "group",
+        roleNotes: "Learned responsible teaching archetype with scroll cues but no elite drift.",
+        relatedReferences: ["Epistles teaching and correction scenes"]
+      }
+    ]
+  },
+  {
     id: "global-group-jerusalem-believers",
     title: "Acts Group 01 - Jerusalem Believers Prayer Gathering",
     scope: "Global",
@@ -300,6 +407,459 @@ export const characterCatalog: CanonSheetRecord[] = [
         kind: "group",
         roleNotes: "Young believer archetype for early church community scenes.",
         relatedReferences: ["Acts 1", "Acts 2", "Acts 4", "Acts 12"]
+      }
+    ]
+  },
+  {
+    id: "global-group-epistles-pressure-care",
+    title: "Global Group 07 - Epistles Pressure and Care",
+    scope: "Global",
+    filename: "Epistles pressure and care - sufferer, caregiver, prisoner escort, doubter, patron, young believer.png",
+    relativePath:
+      "assets/characters/Global Character Library/Epistles pressure and care - sufferer, caregiver, prisoner escort, doubter, patron, young believer.png",
+    usageNotes:
+      "Reusable pastoral and endurance archetypes for suffering, care, generosity, and discipleship scenes across the letters.",
+    entries: [
+      {
+        id: "suffering-believer",
+        name: "Suffering believer",
+        kind: "group",
+        roleNotes: "Worn but faithful believer archetype for endurance scenes.",
+        relatedReferences: ["Epistles suffering and endurance scenes"]
+      },
+      {
+        id: "caregiver-woman",
+        name: "Caregiver woman",
+        kind: "group",
+        roleNotes: "Practical compassionate caregiver archetype for care and restoration scenes.",
+        relatedReferences: ["Epistles care scenes"]
+      },
+      {
+        id: "prisoner-escort-visitor",
+        name: "Prisoner escort visitor",
+        kind: "group",
+        roleNotes: "Supportive believer archetype bringing aid to someone under custody.",
+        relatedReferences: ["Prison epistle support scenes"]
+      },
+      {
+        id: "wavering-doubter",
+        name: "Wavering doubter",
+        kind: "group",
+        roleNotes: "Uncertain conflicted believer archetype for warning or restoration scenes.",
+        relatedReferences: ["Epistles warning and restoration scenes"]
+      },
+      {
+        id: "patron-supporter",
+        name: "Patron supporter",
+        kind: "group",
+        roleNotes: "Generous established supporter archetype without imported elite styling.",
+        relatedReferences: ["Epistles generosity and support scenes"]
+      },
+      {
+        id: "young-believer",
+        name: "Young believer",
+        kind: "group",
+        roleNotes: "Teachable sincere younger believer archetype for discipleship scenes.",
+        relatedReferences: ["Epistles discipleship scenes"]
+      }
+    ]
+  },
+  {
+    id: "global-group-general-epistles-conflict-restoration",
+    title: "Global Group 08 - General Epistles Conflict and Restoration",
+    scope: "Global",
+    filename:
+      "General epistles conflict and restoration - false teacher, peacemaker, wealthy oppressor, disciplined elder, straying believer, restored believer.png",
+    relativePath:
+      "assets/characters/Global Character Library/General epistles conflict and restoration - false teacher, peacemaker, wealthy oppressor, disciplined elder, straying believer, restored believer.png",
+    usageNotes:
+      "Reusable warning, correction, peacemaking, and restoration archetypes for James, Peter, John, Jude, and similar letter-driven scenes.",
+    entries: [
+      {
+        id: "persuasive-false-teacher",
+        name: "Persuasive false teacher",
+        kind: "group",
+        roleNotes: "Charismatic but concerning warning-scene archetype without fantasy-villain excess.",
+        relatedReferences: ["General epistles warning scenes"]
+      },
+      {
+        id: "peacemaking-believer",
+        name: "Peacemaking believer",
+        kind: "group",
+        roleNotes: "Calm bridge-building believer archetype for reconciliation scenes.",
+        relatedReferences: ["General epistles reconciliation scenes"]
+      },
+      {
+        id: "wealthy-oppressor",
+        name: "Wealthy oppressor",
+        kind: "group",
+        roleNotes: "Socially powerful hard-hearted archetype for warning and injustice scenes.",
+        relatedReferences: ["James warning scenes", "General epistles warning scenes"]
+      },
+      {
+        id: "disciplined-elder",
+        name: "Disciplined elder",
+        kind: "group",
+        roleNotes: "Firm wise elder archetype for correction and boundary-setting scenes.",
+        relatedReferences: ["General epistles correction scenes"]
+      },
+      {
+        id: "straying-believer",
+        name: "Straying believer",
+        kind: "group",
+        roleNotes: "Conflicted unsettled believer archetype for rescue and restoration scenes.",
+        relatedReferences: ["General epistles restoration scenes"]
+      },
+      {
+        id: "restored-believer",
+        name: "Restored believer",
+        kind: "group",
+        roleNotes: "Humbled hopeful reintegrated believer archetype for repentance and welcome scenes.",
+        relatedReferences: ["General epistles restoration scenes"]
+      }
+    ]
+  },
+  {
+    id: "genesis-sheet-01",
+    title: "Genesis Sheet 01 - Primeval Foundations",
+    scope: "Genesis",
+    filename: "Genesis Sheet 1 - Adam, Eve, Noah.png",
+    relativePath:
+      "assets/characters/Genesis Character Library/Genesis Sheet 1 - Adam, Eve, Noah.png",
+    usageNotes:
+      "Core early-Genesis anchors for creation, fall, and flood-era storytelling.",
+    entries: [
+      {
+        id: "adam",
+        name: "Adam",
+        kind: "individual",
+        roleNotes: "Primeval human ancestor with strong earthy dignity and simple early-world clothing treatment.",
+        relatedReferences: ["Genesis 1-5"]
+      },
+      {
+        id: "eve",
+        name: "Eve",
+        kind: "individual",
+        roleNotes: "Primeval mother figure with strong Hatam/Papuan identity, dignity, and natural early-world styling.",
+        relatedReferences: ["Genesis 1-4"]
+      },
+      {
+        id: "noah",
+        name: "Noah",
+        kind: "individual",
+        roleNotes: "Older resilient patriarch with weathered wisdom and flood-era endurance.",
+        relatedReferences: ["Genesis 6-9"]
+      }
+    ]
+  },
+  {
+    id: "genesis-sheet-02",
+    title: "Genesis Sheet 02 - Patriarch Family",
+    scope: "Genesis",
+    filename: "Genesis Sheet 2 - Abraham, Sarah, Isaac, Rebekah, Jacob, Esau.png",
+    relativePath:
+      "assets/characters/Genesis Character Library/Genesis Sheet 2 - Abraham, Sarah, Isaac, Rebekah, Jacob, Esau.png",
+    usageNotes:
+      "Primary patriarch-family anchors for covenant, migration, marriage, and sibling-conflict scenes.",
+    entries: [
+      {
+        id: "abraham",
+        name: "Abraham",
+        kind: "individual",
+        roleNotes: "Mature covenant patriarch with long-travel endurance and steady leadership presence.",
+        relatedReferences: ["Genesis 12-25"]
+      },
+      {
+        id: "sarah",
+        name: "Sarah",
+        kind: "individual",
+        roleNotes: "Dignified matriarch with strength, age, and warmth.",
+        relatedReferences: ["Genesis 12-23"]
+      },
+      {
+        id: "isaac",
+        name: "Isaac",
+        kind: "individual",
+        roleNotes: "Gentler quieter patriarch with family resemblance to Abraham but distinct identity.",
+        relatedReferences: ["Genesis 21-35"]
+      },
+      {
+        id: "rebekah",
+        name: "Rebekah",
+        kind: "individual",
+        roleNotes: "Capable decisive matriarch with clear Hatam/Papuan grace and strength.",
+        relatedReferences: ["Genesis 24-27"]
+      },
+      {
+        id: "jacob",
+        name: "Jacob",
+        kind: "individual",
+        roleNotes: "Thoughtful striving patriarch suitable for both youth and later leadership continuity.",
+        relatedReferences: ["Genesis 25-50"]
+      },
+      {
+        id: "esau",
+        name: "Esau",
+        kind: "individual",
+        roleNotes: "Rougher outdoors-oriented brother with stronger physical presence than Jacob.",
+        relatedReferences: ["Genesis 25-36"]
+      }
+    ]
+  },
+  {
+    id: "genesis-sheet-03",
+    title: "Genesis Sheet 03 - Joseph and Egypt",
+    scope: "Genesis",
+    filename: "Genesis Sheet 3 - Joseph, Pharaoh, Potiphar, Potiphars wife, Judah, Benjamin.png",
+    relativePath:
+      "assets/characters/Genesis Character Library/Genesis Sheet 3 - Joseph, Pharaoh, Potiphar, Potiphars wife, Judah, Benjamin.png",
+    usageNotes:
+      "Later-Genesis anchors for Egypt-court, betrayal, famine, and reconciliation scenes.",
+    entries: [
+      {
+        id: "joseph-son-of-jacob",
+        name: "Joseph",
+        kind: "individual",
+        roleNotes: "Intelligent resilient dreamer-administrator figure suitable for many ages and statuses.",
+        relatedReferences: ["Genesis 37-50"]
+      },
+      {
+        id: "genesis-pharaoh",
+        name: "Pharaoh",
+        kind: "individual",
+        roleNotes: "Regal Egyptian ruler filtered through the Hatam comic universe rather than imported movie-Egypt styling.",
+        relatedReferences: ["Genesis 41-50"]
+      },
+      {
+        id: "potiphar",
+        name: "Potiphar",
+        kind: "individual",
+        roleNotes: "High-ranking Egyptian official with disciplined authority.",
+        relatedReferences: ["Genesis 39"]
+      },
+      {
+        id: "potiphars-wife",
+        name: "Potiphar's wife",
+        kind: "individual",
+        roleNotes: "Wealthy socially powerful woman with dangerous narrative function but no caricature.",
+        relatedReferences: ["Genesis 39"]
+      },
+      {
+        id: "judah",
+        name: "Judah",
+        kind: "individual",
+        roleNotes: "Strong older brother with leadership weight and moral complexity.",
+        relatedReferences: ["Genesis 37-49"]
+      },
+      {
+        id: "benjamin",
+        name: "Benjamin",
+        kind: "individual",
+        roleNotes: "Younger softer brother clearly belonging to Joseph and Judah's family line.",
+        relatedReferences: ["Genesis 35-45"]
+      }
+    ]
+  },
+  {
+    id: "genesis-group-01",
+    title: "Genesis Group 01 - Households, Shepherds, Caravans, and Court",
+    scope: "Genesis",
+    filename: "Genesis Group 1 - households shepherds caravans and court.png",
+    relativePath:
+      "assets/characters/Genesis Character Library/Genesis Group 1 - households shepherds caravans and court.png",
+    usageNotes:
+      "Reusable Genesis support roles for family camps, flocks, trade travel, Egyptian court, and famine scenes.",
+    entries: [
+      {
+        id: "genesis-family-matriarch",
+        name: "Family matriarch",
+        kind: "group",
+        roleNotes: "Strong practical clan-centered elder woman archetype.",
+        relatedReferences: ["Genesis family scenes"]
+      },
+      {
+        id: "genesis-shepherd-herdsman",
+        name: "Shepherd herdsman",
+        kind: "group",
+        roleNotes: "Rural durable flock-oriented archetype for patriarch pasture scenes.",
+        relatedReferences: ["Genesis shepherd scenes"]
+      },
+      {
+        id: "genesis-household-servant",
+        name: "Household servant",
+        kind: "group",
+        roleNotes: "Dependable camp and household worker archetype.",
+        relatedReferences: ["Genesis household scenes"]
+      },
+      {
+        id: "genesis-caravan-trader",
+        name: "Caravan trader",
+        kind: "group",
+        roleNotes: "Long-distance-travel commercial archetype for trade and migration scenes.",
+        relatedReferences: ["Genesis caravan scenes"]
+      },
+      {
+        id: "genesis-egyptian-court-attendant",
+        name: "Egyptian court attendant",
+        kind: "group",
+        roleNotes: "Polished formal court archetype for Egyptian administrative scenes.",
+        relatedReferences: ["Genesis Egypt scenes"]
+      },
+      {
+        id: "genesis-famine-era-civilian",
+        name: "Famine-era civilian",
+        kind: "group",
+        roleNotes: "Vulnerable ordinary-person archetype for scarcity and grain-distribution scenes.",
+        relatedReferences: ["Genesis famine scenes"]
+      }
+    ]
+  },
+  {
+    id: "genesis-sheet-04",
+    title: "Genesis Sheet 04 - Covenant Branches",
+    scope: "Genesis",
+    filename: "Genesis Sheet 4 - Lot, Hagar, Ishmael, Melchizedek.png",
+    relativePath:
+      "assets/characters/Genesis Character Library/Genesis Sheet 4 - Lot, Hagar, Ishmael, Melchizedek.png",
+    usageNotes:
+      "Recurring covenant-branch and wilderness figures for Abraham-adjacent Genesis scenes.",
+    entries: [
+      {
+        id: "lot",
+        name: "Lot",
+        kind: "individual",
+        roleNotes: "Abraham's relative with family resemblance but weaker steadiness and judgment.",
+        relatedReferences: ["Genesis 11-19"]
+      },
+      {
+        id: "hagar",
+        name: "Hagar",
+        kind: "individual",
+        roleNotes: "Strong resilient wilderness-survival figure with clear dignity.",
+        relatedReferences: ["Genesis 16", "Genesis 21"]
+      },
+      {
+        id: "ishmael",
+        name: "Ishmael",
+        kind: "individual",
+        roleNotes: "Robust wilderness-linked young man with family resemblance to Abraham's line.",
+        relatedReferences: ["Genesis 16", "Genesis 21", "Genesis 25"]
+      },
+      {
+        id: "melchizedek",
+        name: "Melchizedek",
+        kind: "individual",
+        roleNotes: "Mysterious priestly king figure with dignified covenant presence.",
+        relatedReferences: ["Genesis 14"]
+      }
+    ]
+  },
+  {
+    id: "genesis-sheet-05",
+    title: "Genesis Sheet 05 - Jacob Household",
+    scope: "Genesis",
+    filename:
+      "Genesis Sheet 5 - Rachel, Leah, Laban, Dinah, Tamar, Josephs brothers representative.png",
+    relativePath:
+      "assets/characters/Genesis Character Library/Genesis Sheet 5 - Rachel, Leah, Laban, Dinah, Tamar, Josephs brothers representative.png",
+    usageNotes:
+      "Jacob-household and family-conflict anchors for marriage, clan, grief, and reconciliation scenes.",
+    entries: [
+      {
+        id: "rachel",
+        name: "Rachel",
+        kind: "individual",
+        roleNotes: "Beloved emotionally central matriarch figure without imported beauty standards.",
+        relatedReferences: ["Genesis 29-35"]
+      },
+      {
+        id: "leah",
+        name: "Leah",
+        kind: "individual",
+        roleNotes: "Strong enduring matriarch with clear sister contrast from Rachel.",
+        relatedReferences: ["Genesis 29-49"]
+      },
+      {
+        id: "laban",
+        name: "Laban",
+        kind: "individual",
+        roleNotes: "Older calculating clan-authority figure.",
+        relatedReferences: ["Genesis 24", "Genesis 29-31"]
+      },
+      {
+        id: "dinah",
+        name: "Dinah",
+        kind: "individual",
+        roleNotes: "Younger daughter from the Jacob household with clear family resemblance.",
+        relatedReferences: ["Genesis 30", "Genesis 34"]
+      },
+      {
+        id: "tamar",
+        name: "Tamar",
+        kind: "individual",
+        roleNotes: "Determined intelligent figure with strong narrative force.",
+        relatedReferences: ["Genesis 38"]
+      },
+      {
+        id: "josephs-brothers-representative",
+        name: "Joseph's brothers representative",
+        kind: "individual",
+        roleNotes: "Rougher older brother archetype for Joseph-family conflict scenes.",
+        relatedReferences: ["Genesis 37-45"]
+      }
+    ]
+  },
+  {
+    id: "genesis-group-02",
+    title: "Genesis Group 02 - Camps, Wells, and Brotherhood",
+    scope: "Genesis",
+    filename: "Genesis Group 2 - camps wells and brotherhood.png",
+    relativePath:
+      "assets/characters/Genesis Character Library/Genesis Group 2 - camps wells and brotherhood.png",
+    usageNotes:
+      "Reusable Genesis support roles for nomadic camps, well scenes, guarding, mourning, and children in the patriarch stories.",
+    entries: [
+      {
+        id: "genesis-camp-elder",
+        name: "Camp elder",
+        kind: "group",
+        roleNotes: "Experienced practical elder archetype for migration and camp-judgment scenes.",
+        relatedReferences: ["Genesis camp scenes"]
+      },
+      {
+        id: "genesis-wellside-woman",
+        name: "Wellside woman",
+        kind: "group",
+        roleNotes: "Water-drawing and meeting-at-the-well archetype distinct from named women.",
+        relatedReferences: ["Genesis well scenes"]
+      },
+      {
+        id: "genesis-herd-boy",
+        name: "Herd boy",
+        kind: "group",
+        roleNotes: "Young flock-tending archetype for pastoral family scenes.",
+        relatedReferences: ["Genesis shepherd scenes"]
+      },
+      {
+        id: "genesis-clan-guard",
+        name: "Clan guard",
+        kind: "group",
+        roleNotes: "Protective rough travel-risk archetype for camp and caravan scenes.",
+        relatedReferences: ["Genesis tension and travel scenes"]
+      },
+      {
+        id: "genesis-grieving-brother",
+        name: "Grieving brother",
+        kind: "group",
+        roleNotes: "Emotionally burdened brother archetype for family-loss and regret scenes.",
+        relatedReferences: ["Genesis Joseph-family scenes"]
+      },
+      {
+        id: "genesis-camp-child",
+        name: "Camp child",
+        kind: "group",
+        roleNotes: "Reusable younger-presence archetype for patriarch household scenes.",
+        relatedReferences: ["Genesis family scenes"]
       }
     ]
   },
@@ -1643,6 +2203,493 @@ export const characterCatalog: CanonSheetRecord[] = [
         kind: "group",
         roleNotes: "Young observer archetype for city and temple crowds.",
         relatedReferences: ["Triumphal entry", "Passover festival scenes", "trial crowd"]
+      }
+    ]
+  },
+  {
+    id: "matthew-group-01",
+    title: "Matthew Group 01 - Magi and Tomb Guards",
+    scope: "Matthew",
+    filename: "Matthew Group 1 - Magi and tomb guards.png",
+    relativePath:
+      "assets/characters/Matthew Character Library/Matthew Group 1 - Magi and tomb guards.png",
+    usageNotes:
+      "Reusable Matthew support roles for infancy, Herod-court, and resurrection-watch scenes.",
+    entries: [
+      {
+        id: "elder-magus",
+        name: "Elder magus",
+        kind: "group",
+        roleNotes: "Wealthy older wise-visitor archetype with gift-bearing and learned traveler cues.",
+        relatedReferences: ["Matthew 2"]
+      },
+      {
+        id: "royal-magus",
+        name: "Royal magus",
+        kind: "group",
+        roleNotes: "High-status magus archetype with more regal textile treatment and composed authority.",
+        relatedReferences: ["Matthew 2"]
+      },
+      {
+        id: "younger-magus",
+        name: "Younger magus",
+        kind: "group",
+        roleNotes: "Younger scholarly traveler archetype for Magi scenes.",
+        relatedReferences: ["Matthew 2"]
+      },
+      {
+        id: "tomb-guard-captain",
+        name: "Tomb guard captain",
+        kind: "group",
+        roleNotes: "Lead resurrection-watch guard archetype with stronger command presence.",
+        relatedReferences: ["Matthew 27", "Matthew 28"]
+      },
+      {
+        id: "watch-tomb-guard",
+        name: "Watch tomb guard",
+        kind: "group",
+        roleNotes: "Posted guard archetype for tomb-watch scenes.",
+        relatedReferences: ["Matthew 27", "Matthew 28"]
+      },
+      {
+        id: "alarmed-tomb-guard",
+        name: "Alarmed tomb guard",
+        kind: "group",
+        roleNotes: "Shaken younger guard archetype for resurrection aftermath scenes.",
+        relatedReferences: ["Matthew 28"]
+      }
+    ]
+  },
+  {
+    id: "matthew-group-02",
+    title: "Matthew Group 02 - Builders and Parable Workers",
+    scope: "Matthew",
+    filename: "Matthew Group 2 - builders and parable workers.png",
+    relativePath:
+      "assets/characters/Matthew Character Library/Matthew Group 2 - builders and parable workers.png",
+    usageNotes:
+      "Reusable Matthew archetypes for builders, banquet scenes, vineyard labor, and debt or stewardship parables.",
+    entries: [
+      {
+        id: "wise-builder",
+        name: "Wise builder",
+        kind: "group",
+        roleNotes: "Sturdy dependable workman archetype with tool belt and practical construction cues.",
+        relatedReferences: ["Matthew 7", "parable build scenes"]
+      },
+      {
+        id: "foolish-builder",
+        name: "Foolish builder",
+        kind: "group",
+        roleNotes: "Less prepared builder archetype with weaker readiness cues but no caricature.",
+        relatedReferences: ["Matthew 7", "parable build scenes"]
+      },
+      {
+        id: "vineyard-servant",
+        name: "Vineyard servant",
+        kind: "group",
+        roleNotes: "Field-worker archetype with rope, pruning, or carrying cues for vineyard parables.",
+        relatedReferences: ["Matthew vineyard parables"]
+      },
+      {
+        id: "household-steward",
+        name: "Household steward",
+        kind: "group",
+        roleNotes: "Trusted household manager archetype with modest authority and key or pouch cues.",
+        relatedReferences: ["Matthew stewardship parables", "banquet scenes"]
+      },
+      {
+        id: "debtor-servant",
+        name: "Debtor servant",
+        kind: "group",
+        roleNotes: "Anxious servant archetype for forgiveness and debt-story scenes.",
+        relatedReferences: ["Matthew forgiveness parables"]
+      },
+      {
+        id: "wedding-banquet-attendant",
+        name: "Wedding banquet attendant",
+        kind: "group",
+        roleNotes: "Feast-service archetype for wedding and banquet parables.",
+        relatedReferences: ["Matthew wedding banquet parables"]
+      }
+    ]
+  },
+  {
+    id: "luke-sheet-01",
+    title: "Luke Sheet 01 - Birth and Witness Figures",
+    scope: "Luke",
+    filename: "Luke Sheet 1 - Zechariah, Elizabeth, Simeon, Anna, Zacchaeus, Cleopas.png",
+    relativePath:
+      "assets/characters/Luke Character Library/Luke Sheet 1 - Zechariah, Elizabeth, Simeon, Anna, Zacchaeus, Cleopas.png",
+    usageNotes:
+      "Key Luke-specific figures for infancy, temple, Zacchaeus, and Emmaus scenes.",
+    entries: [
+      {
+        id: "zechariah",
+        name: "Zechariah",
+        kind: "individual",
+        roleNotes: "Older priestly man with dignified formal robes, graying beard, and reverent thoughtful bearing.",
+        relatedReferences: ["Luke 1"]
+      },
+      {
+        id: "elizabeth",
+        name: "Elizabeth",
+        kind: "individual",
+        roleNotes: "Older faithful woman with warm maternal dignity, modest robe, and strong Hatam/Papuan facial identity.",
+        relatedReferences: ["Luke 1"]
+      },
+      {
+        id: "simeon",
+        name: "Simeon",
+        kind: "individual",
+        roleNotes: "Elderly devout man with peaceful prophetic presence and scroll or temple-witness cues.",
+        relatedReferences: ["Luke 2"]
+      },
+      {
+        id: "anna",
+        name: "Anna",
+        kind: "individual",
+        roleNotes: "Elderly prophetess with humble strength, layered robes, and spiritually alert expression.",
+        relatedReferences: ["Luke 2"]
+      },
+      {
+        id: "zacchaeus",
+        name: "Zacchaeus",
+        kind: "individual",
+        roleNotes: "Shorter wealthy tax collector with refined clothing, alert intelligence, and compact stature without caricature.",
+        relatedReferences: ["Luke 19"]
+      },
+      {
+        id: "cleopas",
+        name: "Cleopas",
+        kind: "individual",
+        roleNotes: "Travel-worn adult disciple with road-cloak or satchel cues for Emmaus scenes.",
+        relatedReferences: ["Luke 24"]
+      }
+    ]
+  },
+  {
+    id: "luke-group-01",
+    title: "Luke Group 01 - Shepherds and Emmaus Travelers",
+    scope: "Luke",
+    filename: "Luke Group 1 - Shepherds and Emmaus travelers.png",
+    relativePath:
+      "assets/characters/Luke Character Library/Luke Group 1 - Shepherds and Emmaus travelers.png",
+    usageNotes:
+      "Reusable Luke support archetypes for nativity shepherd scenes, travel scenes, and Emmaus sequences.",
+    entries: [
+      {
+        id: "elder-shepherd",
+        name: "Elder shepherd",
+        kind: "group",
+        roleNotes: "Older rural shepherd archetype with staff, cloak, and weathered dignity.",
+        relatedReferences: ["Luke 2"]
+      },
+      {
+        id: "young-shepherd",
+        name: "Young shepherd",
+        kind: "group",
+        roleNotes: "Younger rural shepherd archetype with practical night-watch clothing.",
+        relatedReferences: ["Luke 2"]
+      },
+      {
+        id: "night-watch-shepherd",
+        name: "Night-watch shepherd",
+        kind: "group",
+        roleNotes: "Lantern-bearing watch shepherd archetype for nativity night scenes.",
+        relatedReferences: ["Luke 2"]
+      },
+      {
+        id: "shepherd-boy",
+        name: "Shepherd boy",
+        kind: "group",
+        roleNotes: "Youth shepherd archetype for flocks and family-group scenes.",
+        relatedReferences: ["Luke 2"]
+      },
+      {
+        id: "emmaus-travel-companion",
+        name: "Emmaus travel companion",
+        kind: "group",
+        roleNotes: "Road-worn disciple archetype suited to walk beside Cleopas without duplicating him.",
+        relatedReferences: ["Luke 24"]
+      },
+      {
+        id: "village-host-traveler",
+        name: "Village host traveler",
+        kind: "group",
+        roleNotes: "Welcoming travel-and-hospitality archetype for Luke road scenes.",
+        relatedReferences: ["Luke travel scenes", "Luke 24"]
+      }
+    ]
+  },
+  {
+    id: "john-sheet-01",
+    title: "John Sheet 01 - Signs and Encounters",
+    scope: "John",
+    filename:
+      "John Sheet 1 - Nicodemus, Samaritan woman, Lazarus, Man born blind, Cana wedding servant, Royal official.png",
+    relativePath:
+      "assets/characters/John Character Library/John Sheet 1 - Nicodemus, Samaritan woman, Lazarus, Man born blind, Cana wedding servant, Royal official.png",
+    usageNotes:
+      "Key John-specific figures for signs, private conversations, and household miracle scenes.",
+    entries: [
+      {
+        id: "nicodemus",
+        name: "Nicodemus",
+        kind: "individual",
+        roleNotes: "Mature respected teacher with formal robes, searching intelligence, and honorable seriousness.",
+        relatedReferences: ["John 3", "John 7", "John 19"]
+      },
+      {
+        id: "samaritan-woman-at-the-well",
+        name: "Samaritan woman at the well",
+        kind: "individual",
+        roleNotes: "Resilient observant woman with practical travel-water cues and dignified, specifically Hatam/Papuan features.",
+        relatedReferences: ["John 4"]
+      },
+      {
+        id: "lazarus",
+        name: "Lazarus",
+        kind: "individual",
+        roleNotes: "Thoughtful adult male from Bethany in ordinary household clothing with quiet recognizable identity.",
+        relatedReferences: ["John 11", "John 12"]
+      },
+      {
+        id: "man-born-blind",
+        name: "Man born blind",
+        kind: "individual",
+        roleNotes: "Humble adult male distinct from Bartimaeus, with worn garments, staff or pouch cues, and strong healing-story potential.",
+        relatedReferences: ["John 9"]
+      },
+      {
+        id: "cana-wedding-servant",
+        name: "Cana wedding servant",
+        kind: "individual",
+        roleNotes: "Younger working household servant with practical clothing and hospitality-service cues.",
+        relatedReferences: ["John 2"]
+      },
+      {
+        id: "royal-official",
+        name: "Royal official",
+        kind: "individual",
+        roleNotes: "Prosperous but anxious fatherly figure with elegant robe trim and clear distinction from Herodian rulers.",
+        relatedReferences: ["John 4"]
+      }
+    ]
+  },
+  {
+    id: "john-group-01",
+    title: "John Group 01 - Cana Wedding Household",
+    scope: "John",
+    filename: "John Group 1 - Cana wedding household.png",
+    relativePath:
+      "assets/characters/John Character Library/John Group 1 - Cana wedding household.png",
+    usageNotes:
+      "Reusable John support archetypes for Cana banquet, household service, and hospitality miracle scenes.",
+    entries: [
+      {
+        id: "head-steward",
+        name: "Head steward",
+        kind: "group",
+        roleNotes: "Older feast supervisor archetype with observant responsible presence.",
+        relatedReferences: ["John 2"]
+      },
+      {
+        id: "bridegroom-attendant",
+        name: "Bridegroom attendant",
+        kind: "group",
+        roleNotes: "Younger celebration-helper archetype for wedding scenes.",
+        relatedReferences: ["John 2"]
+      },
+      {
+        id: "water-jar-bearer",
+        name: "Water-jar bearer",
+        kind: "group",
+        roleNotes: "Strong practical service archetype suited to the water-jar miracle setting.",
+        relatedReferences: ["John 2"]
+      },
+      {
+        id: "banquet-server",
+        name: "Banquet server",
+        kind: "group",
+        roleNotes: "Quick capable feast-service archetype for household sign scenes.",
+        relatedReferences: ["John 2"]
+      },
+      {
+        id: "female-household-attendant",
+        name: "Female household attendant",
+        kind: "group",
+        roleNotes: "Practical domestic-service archetype for Cana and household miracle scenes.",
+        relatedReferences: ["John 2", "John household scenes"]
+      },
+      {
+        id: "wedding-guest-witness",
+        name: "Wedding guest witness",
+        kind: "group",
+        roleNotes: "Reaction and witness archetype for feast and sign scenes.",
+        relatedReferences: ["John 2"]
+      }
+    ]
+  },
+  {
+    id: "hebrews-group-01",
+    title: "Hebrews Group 01 - Pilgrims and Worshipers",
+    scope: "Hebrews",
+    filename: "Hebrews Group 1 - pilgrims and worshipers.png",
+    relativePath:
+      "assets/characters/Hebrews Character Library/Hebrews Group 1 - pilgrims and worshipers.png",
+    usageNotes:
+      "Reusable endurance and assembly archetypes for Hebrews and similar perseverance-heavy epistle scenes.",
+    entries: [
+      {
+        id: "weary-pilgrim-believer",
+        name: "Weary pilgrim believer",
+        kind: "group",
+        roleNotes: "Tired but faithful traveler archetype for endurance scenes.",
+        relatedReferences: ["Hebrews endurance scenes"]
+      },
+      {
+        id: "encouraging-companion",
+        name: "Encouraging companion",
+        kind: "group",
+        roleNotes: "Supportive strengthening companion archetype for perseverance scenes.",
+        relatedReferences: ["Hebrews encouragement scenes"]
+      },
+      {
+        id: "assembly-reader",
+        name: "Assembly reader",
+        kind: "group",
+        roleNotes: "Attentive literate reader archetype for public letter-hearing scenes.",
+        relatedReferences: ["Hebrews assembly scenes"]
+      },
+      {
+        id: "covenant-worshiper",
+        name: "Covenant worshiper",
+        kind: "group",
+        roleNotes: "Reverent gathered-worship archetype without temple-prestige drift.",
+        relatedReferences: ["Hebrews worship scenes"]
+      },
+      {
+        id: "elder-mentor",
+        name: "Elder mentor",
+        kind: "group",
+        roleNotes: "Steady wise mentor archetype for doctrinal firmness and comfort.",
+        relatedReferences: ["Hebrews exhortation scenes"]
+      },
+      {
+        id: "steadfast-runner",
+        name: "Steadfast runner",
+        kind: "group",
+        roleNotes: "Determined perseverance archetype inspired by race-and-endurance imagery.",
+        relatedReferences: ["Hebrews perseverance scenes"]
+      }
+    ]
+  },
+  {
+    id: "revelation-group-01",
+    title: "Revelation Group 01 - Heavenly Court and Messengers",
+    scope: "Revelation",
+    filename: "Revelation Group 1 - heavenly court and messengers.png",
+    relativePath:
+      "assets/characters/Revelation Character Library/Revelation Group 1 - heavenly court and messengers.png",
+    usageNotes:
+      "Reusable Revelation heavenly archetypes for throne-room worship, proclamation, and vindicated witness scenes.",
+    entries: [
+      {
+        id: "elder-at-the-throne",
+        name: "Elder at the throne",
+        kind: "group",
+        roleNotes: "Dignified worshipful elder archetype for throne-room scenes.",
+        relatedReferences: ["Revelation throne scenes"]
+      },
+      {
+        id: "scroll-bearing-elder",
+        name: "Scroll-bearing elder",
+        kind: "group",
+        roleNotes: "Reverent proclamation archetype with scroll-bearing cues.",
+        relatedReferences: ["Revelation unveiling scenes"]
+      },
+      {
+        id: "radiant-messenger",
+        name: "Radiant messenger",
+        kind: "group",
+        roleNotes: "Luminous heavenly messenger archetype without imported angel styling.",
+        relatedReferences: ["Revelation messenger scenes"]
+      },
+      {
+        id: "trumpet-messenger",
+        name: "Trumpet messenger",
+        kind: "group",
+        roleNotes: "Solemn proclamation archetype with trumpet duty cues.",
+        relatedReferences: ["Revelation trumpet scenes"]
+      },
+      {
+        id: "worshiping-witness",
+        name: "Worshiping witness",
+        kind: "group",
+        roleNotes: "Faithful heavenly praise archetype for worship scenes.",
+        relatedReferences: ["Revelation worship scenes"]
+      },
+      {
+        id: "white-robed-martyr-witness",
+        name: "White-robed martyr witness",
+        kind: "group",
+        roleNotes: "Vindicated white-robed witness archetype for martyr and victory scenes.",
+        relatedReferences: ["Revelation martyr scenes"]
+      }
+    ]
+  },
+  {
+    id: "revelation-group-02",
+    title: "Revelation Group 02 - Earthly Witness and Opposition",
+    scope: "Revelation",
+    filename: "Revelation Group 2 - earthly witness and opposition.png",
+    relativePath:
+      "assets/characters/Revelation Character Library/Revelation Group 2 - earthly witness and opposition.png",
+    usageNotes:
+      "Reusable Revelation earthly archetypes for exile, endurance, compromise pressure, proclamation, and imperial hostility.",
+    entries: [
+      {
+        id: "exiled-elder-witness",
+        name: "Exiled elder witness",
+        kind: "group",
+        roleNotes: "Older weathered witness archetype suitable for exile and endurance scenes.",
+        relatedReferences: ["Revelation exile imagery"]
+      },
+      {
+        id: "persecuted-believer",
+        name: "Persecuted believer",
+        kind: "group",
+        roleNotes: "Resilient under-pressure believer archetype with worn clothing and courage.",
+        relatedReferences: ["Revelation church endurance scenes"]
+      },
+      {
+        id: "steadfast-woman-believer",
+        name: "Steadfast woman believer",
+        kind: "group",
+        roleNotes: "Strong faithful woman archetype for endurance and witness scenes.",
+        relatedReferences: ["Revelation church endurance scenes"]
+      },
+      {
+        id: "marketplace-loyalist",
+        name: "Marketplace loyalist",
+        kind: "group",
+        roleNotes: "Public conformist archetype useful for compromise-pressure scenes.",
+        relatedReferences: ["Revelation city and market pressure scenes"]
+      },
+      {
+        id: "imperial-herald",
+        name: "Imperial herald",
+        kind: "group",
+        roleNotes: "Public authority announcer archetype with civic-pressure cues.",
+        relatedReferences: ["Revelation proclamation and enforcement scenes"]
+      },
+      {
+        id: "persecuting-guard",
+        name: "Persecuting guard",
+        kind: "group",
+        roleNotes: "Disciplined dangerous authority archetype in continuity with existing Roman and civic opposition sheets.",
+        relatedReferences: ["Revelation persecution scenes"]
       }
     ]
   }

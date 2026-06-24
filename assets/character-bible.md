@@ -240,6 +240,72 @@ Continuity note: If used in birth narratives, a younger version may be created, 
 
 ---
 
+## Joseph husband of Mary
+
+Reference sheet: **Global Sheet 04 - Gospel Crossover Figures**
+
+Description: Steady protective middle-aged craftsman in humble earth-toned robes with practical belt or subtle carpenter cues; calm, trustworthy, family-guardian presence.
+
+Use in: Matthew 1-2, Luke 1-2.
+
+Continuity note: Distinct from Joseph of Arimathea. Joseph husband of Mary should read as a working family man, not as an elite council figure.
+
+---
+
+## Herod the Great
+
+Reference sheet: **Global Sheet 04 - Gospel Crossover Figures**
+
+Description: Older dangerous ruler in rich burgundy or purple robes with gold-trimmed authority details; severe, calculating, politically threatening presence.
+
+Use in: Matthew 2, Luke 1.
+
+Continuity note: Distinct from Herod Antipas, Herod Agrippa I, and Agrippa II.
+
+---
+
+## Mary of Bethany
+
+Reference sheet: **Global Sheet 04 - Gospel Crossover Figures**
+
+Description: Thoughtful devoted woman with modest robe and head covering; spiritually attentive, gentle, and clearly distinct from Mary Magdalene and Mary mother of Jesus.
+
+Use in: Luke 10, John 11-12.
+
+Continuity note: Preserve sisterly family resemblance with Martha of Bethany without making them visually interchangeable.
+
+---
+
+## Martha of Bethany
+
+Reference sheet: **Global Sheet 04 - Gospel Crossover Figures**
+
+Description: Practical capable host figure with stronger household-service cues, composed face, and grounded hospitality energy.
+
+Use in: Luke 10, John 11-12.
+
+Continuity note: Preserve sisterly family resemblance with Mary of Bethany while keeping Martha visibly more active and practical.
+
+---
+
+## Epistles Church Figures
+
+Reference sheet: **Global Sheet 05 - Epistles Church Figures**
+
+Use in: Romans through Jude, especially house churches, teaching, service, hospitality, and letter-delivery scenes.
+
+Archetypes:
+- House-church elder
+- Faithful widow
+- Household host
+- Deacon helper
+- Traveling messenger
+- Teaching overseer
+
+Description: Reusable congregation-life figures for the New Testament letters, with strong Hatam/Papuan family resemblance and practical church-scene role clarity.
+
+---
+
 ## Roman Soldier / Centurion Archetypes
 
 Reference sheets:
@@ -263,6 +329,324 @@ Reference sheets:
 Description: Older leaders, formal robes, stern or skeptical expressions, religious authority look, scrolls or writing materials.
 
 Use in: Gospels, Acts.
+
+---
+
+## Epistles Pressure and Care
+
+Reference sheet: **Global Group 07 - Epistles Pressure and Care**
+
+Use in: pastoral comfort, endurance, imprisonment, restoration, generosity, and discipleship scenes across the letters.
+
+Archetypes:
+- Suffering believer
+- Caregiver woman
+- Prisoner escort visitor
+- Wavering doubter
+- Patron supporter
+- Young believer
+
+Description: Emotionally readable support figures for the New Testament letters, covering hardship, comfort, generosity, uncertainty, and growth without leaving the established Hatam church world.
+
+---
+
+## General Epistles Conflict and Restoration
+
+Reference sheet: **Global Group 08 - General Epistles Conflict and Restoration**
+
+Use in: James, 1-2 Peter, 1-3 John, Jude, and similar warning, reconciliation, and restoration scenes.
+
+Archetypes:
+- Persuasive false teacher
+- Peacemaking believer
+- Wealthy oppressor
+- Disciplined elder
+- Straying believer
+- Restored believer
+
+Description: Warning-and-restoration support figures for the letters, covering moral pressure, social power, correction, repentance, and reconciliation while keeping the cast inside one Hatam church family.
+
+---
+
+# Genesis - Book-Specific Characters
+
+## Adam
+
+Reference sheet: **Genesis Sheet 01 - Primeval Foundations**
+
+Description: Primeval human ancestor with strong earthy dignity and simple early-world clothing treatment.
+
+Use in: Genesis 1-5.
+
+---
+
+## Eve
+
+Reference sheet: **Genesis Sheet 01 - Primeval Foundations**
+
+Description: Primeval mother figure with strong Hatam/Papuan identity, dignity, and natural early-world styling.
+
+Use in: Genesis 1-4.
+
+---
+
+## Noah
+
+Reference sheet: **Genesis Sheet 01 - Primeval Foundations**
+
+Description: Older resilient patriarch with weathered wisdom and flood-era endurance.
+
+Use in: Genesis 6-9.
+
+---
+
+## Abraham
+
+Reference sheet: **Genesis Sheet 02 - Patriarch Family**
+
+Description: Mature covenant patriarch with long-travel endurance and steady leadership presence.
+
+Use in: Genesis 12-25.
+
+---
+
+## Sarah
+
+Reference sheet: **Genesis Sheet 02 - Patriarch Family**
+
+Description: Dignified matriarch with strength, age, and warmth.
+
+Use in: Genesis 12-23.
+
+---
+
+## Isaac
+
+Reference sheet: **Genesis Sheet 02 - Patriarch Family**
+
+Description: Gentler quieter patriarch with family resemblance to Abraham but distinct identity.
+
+Use in: Genesis 21-35.
+
+---
+
+## Rebekah
+
+Reference sheet: **Genesis Sheet 02 - Patriarch Family**
+
+Description: Capable decisive matriarch with clear Hatam/Papuan grace and strength.
+
+Use in: Genesis 24-27.
+
+---
+
+## Jacob
+
+Reference sheet: **Genesis Sheet 02 - Patriarch Family**
+
+Description: Thoughtful striving patriarch suitable for both youth and later leadership continuity.
+
+Use in: Genesis 25-50.
+
+---
+
+## Esau
+
+Reference sheet: **Genesis Sheet 02 - Patriarch Family**
+
+Description: Rougher outdoors-oriented brother with stronger physical presence than Jacob.
+
+Use in: Genesis 25-36.
+
+---
+
+## Joseph
+
+Reference sheet: **Genesis Sheet 03 - Joseph and Egypt**
+
+Description: Intelligent resilient dreamer-administrator figure suitable for many ages and statuses.
+
+Use in: Genesis 37-50.
+
+Continuity note: Distinct from Joseph husband of Mary.
+
+---
+
+## Pharaoh
+
+Reference sheet: **Genesis Sheet 03 - Joseph and Egypt**
+
+Description: Regal Egyptian ruler filtered through the Hatam comic universe rather than imported movie-Egypt styling.
+
+Use in: Genesis 41-50.
+
+---
+
+## Potiphar
+
+Reference sheet: **Genesis Sheet 03 - Joseph and Egypt**
+
+Description: High-ranking Egyptian official with disciplined authority.
+
+Use in: Genesis 39.
+
+---
+
+## Potiphar's wife
+
+Reference sheet: **Genesis Sheet 03 - Joseph and Egypt**
+
+Description: Wealthy socially powerful woman with dangerous narrative function but no caricature.
+
+Use in: Genesis 39.
+
+---
+
+## Judah
+
+Reference sheet: **Genesis Sheet 03 - Joseph and Egypt**
+
+Description: Strong older brother with leadership weight and moral complexity.
+
+Use in: Genesis 37-49.
+
+---
+
+## Benjamin
+
+Reference sheet: **Genesis Sheet 03 - Joseph and Egypt**
+
+Description: Younger softer brother clearly belonging to Joseph and Judah's family line.
+
+Use in: Genesis 35-45.
+
+---
+
+## Lot
+
+Reference sheet: **Genesis Sheet 04 - Covenant Branches**
+
+Description: Abraham's relative with family resemblance but weaker steadiness and judgment.
+
+Use in: Genesis 11-19.
+
+---
+
+## Hagar
+
+Reference sheet: **Genesis Sheet 04 - Covenant Branches**
+
+Description: Strong resilient wilderness-survival figure with clear dignity.
+
+Use in: Genesis 16, 21.
+
+---
+
+## Ishmael
+
+Reference sheet: **Genesis Sheet 04 - Covenant Branches**
+
+Description: Robust wilderness-linked young man with family resemblance to Abraham's line.
+
+Use in: Genesis 16, 21, 25.
+
+---
+
+## Melchizedek
+
+Reference sheet: **Genesis Sheet 04 - Covenant Branches**
+
+Description: Mysterious priestly king figure with dignified covenant presence.
+
+Use in: Genesis 14.
+
+---
+
+## Rachel
+
+Reference sheet: **Genesis Sheet 05 - Jacob Household**
+
+Description: Beloved emotionally central matriarch figure without imported beauty standards.
+
+Use in: Genesis 29-35.
+
+---
+
+## Leah
+
+Reference sheet: **Genesis Sheet 05 - Jacob Household**
+
+Description: Strong enduring matriarch with clear sister contrast from Rachel.
+
+Use in: Genesis 29-49.
+
+---
+
+## Laban
+
+Reference sheet: **Genesis Sheet 05 - Jacob Household**
+
+Description: Older calculating clan-authority figure.
+
+Use in: Genesis 24, 29-31.
+
+---
+
+## Dinah
+
+Reference sheet: **Genesis Sheet 05 - Jacob Household**
+
+Description: Younger daughter from the Jacob household with clear family resemblance.
+
+Use in: Genesis 30, 34.
+
+---
+
+## Tamar
+
+Reference sheet: **Genesis Sheet 05 - Jacob Household**
+
+Description: Determined intelligent figure with strong narrative force.
+
+Use in: Genesis 38.
+
+---
+
+# Genesis - Book-Specific Group Archetypes
+
+## Households, Shepherds, Caravans, and Court
+
+Reference sheet: **Genesis Group 01 - Households, Shepherds, Caravans, and Court**
+
+Use in: family camps, flock scenes, trade routes, Egyptian court scenes, and famine scenes throughout Genesis.
+
+Archetypes:
+- Family matriarch
+- Shepherd herdsman
+- Household servant
+- Caravan trader
+- Egyptian court attendant
+- Famine-era civilian
+
+Description: Broad Genesis-world support figures covering clan life, pastoral life, trade travel, Egyptian administration, and scarcity-era crowds.
+
+---
+
+## Camps, Wells, and Brotherhood
+
+Reference sheet: **Genesis Group 02 - Camps, Wells, and Brotherhood**
+
+Use in: nomadic camps, water scenes, guarding, mourning, and family-conflict scenes throughout Genesis.
+
+Archetypes:
+- Camp elder
+- Wellside woman
+- Herd boy
+- Clan guard
+- Grieving brother
+- Camp child
+
+Description: Additional Genesis support roles for nomadic life and family-emotion scenes, broad enough to cover wells, flocks, camp travel, sibling tension, and children in the patriarch world.
 
 ---
 
@@ -1142,6 +1526,268 @@ Description: Pilgrims, families, merchants, worshipers; travel bags, staffs, mar
 
 ---
 
+# Matthew - Book-Specific Group Archetypes
+
+## Magi and Tomb Guards
+
+Reference sheet: **Matthew Group 01 - Magi and Tomb Guards**
+
+Use in: Matthew 2, Matthew 27-28.
+
+Archetypes:
+- Elder magus
+- Royal magus
+- Younger magus
+- Tomb guard captain
+- Watch tomb guard
+- Alarmed tomb guard
+
+Description: Wealthy learned travelers and resurrection-watch soldiers kept inside the same Hatam visual world. The Magi should feel wise and travel-worn, while the guards should feel disciplined and distinctly military.
+
+---
+
+## Builders and Parable Workers
+
+Reference sheet: **Matthew Group 02 - Builders and Parable Workers**
+
+Use in: Matthew 7, Matthew vineyard and banquet parables, and other Matthew teaching-story scenes.
+
+Archetypes:
+- Wise builder
+- Foolish builder
+- Vineyard servant
+- Household steward
+- Debtor servant
+- Wedding banquet attendant
+
+Description: Practical workers and servants for Matthew teaching scenes. Keep them specifically Hatam/Papuan, emotionally readable, and useful across parable pages without making them feel like a random crowd.
+
+---
+
+# Luke - Book-Specific Characters
+
+## Zechariah
+
+Reference sheet: **Luke Sheet 01 - Birth and Witness Figures**
+
+Description: Older priestly man with dignified formal robes, graying beard, and reverent thoughtful bearing.
+
+Use in: Luke 1.
+
+---
+
+## Elizabeth
+
+Reference sheet: **Luke Sheet 01 - Birth and Witness Figures**
+
+Description: Older faithful woman with warm maternal dignity, modest robe, and clear Hatam/Papuan facial identity.
+
+Use in: Luke 1.
+
+---
+
+## Simeon
+
+Reference sheet: **Luke Sheet 01 - Birth and Witness Figures**
+
+Description: Elderly devout man with peaceful prophetic presence and temple-witness cues.
+
+Use in: Luke 2.
+
+---
+
+## Anna
+
+Reference sheet: **Luke Sheet 01 - Birth and Witness Figures**
+
+Description: Elderly prophetess with humble strength, layered robes, and spiritually alert expression.
+
+Use in: Luke 2.
+
+---
+
+## Zacchaeus
+
+Reference sheet: **Luke Sheet 01 - Birth and Witness Figures**
+
+Description: Shorter wealthy tax collector with refined clothing, alert intelligence, and compact stature without caricature.
+
+Use in: Luke 19.
+
+---
+
+## Cleopas
+
+Reference sheet: **Luke Sheet 01 - Birth and Witness Figures**
+
+Description: Travel-worn adult disciple with road-cloak or satchel cues suitable for Emmaus scenes.
+
+Use in: Luke 24.
+
+---
+
+# Luke - Book-Specific Group Archetypes
+
+## Shepherds and Emmaus Travelers
+
+Reference sheet: **Luke Group 01 - Shepherds and Emmaus Travelers**
+
+Use in: Luke 2, Luke 24, and other Luke road or hospitality scenes.
+
+Archetypes:
+- Elder shepherd
+- Young shepherd
+- Night-watch shepherd
+- Shepherd boy
+- Emmaus travel companion
+- Village host traveler
+
+Description: Humble rural shepherds and road-scene support figures with specifically Hatam/Papuan family resemblance, practical cloaks, staffs, travel bags, and welcoming or reflective expressions.
+
+---
+
+# John - Book-Specific Characters
+
+## Nicodemus
+
+Reference sheet: **John Sheet 01 - Signs and Encounters**
+
+Description: Mature respected teacher with formal robes, searching intelligence, and honorable seriousness.
+
+Use in: John 3, 7, 19.
+
+Continuity note: Distinct from Gamaliel and Joseph of Arimathea.
+
+---
+
+## Samaritan woman at the well
+
+Reference sheet: **John Sheet 01 - Signs and Encounters**
+
+Description: Resilient observant woman with practical travel-water cues, modest clothing, and dignified specifically Hatam/Papuan features.
+
+Use in: John 4.
+
+---
+
+## Lazarus
+
+Reference sheet: **John Sheet 01 - Signs and Encounters**
+
+Description: Thoughtful adult male from Bethany in ordinary household clothing with a quiet recognizable identity.
+
+Use in: John 11-12.
+
+---
+
+## Man born blind
+
+Reference sheet: **John Sheet 01 - Signs and Encounters**
+
+Description: Humble adult male distinct from Bartimaeus, with worn garments, staff or pouch cues, and strong healing-story potential.
+
+Use in: John 9.
+
+---
+
+## Cana wedding servant
+
+Reference sheet: **John Sheet 01 - Signs and Encounters**
+
+Description: Younger working household servant with practical clothing and hospitality-service cues.
+
+Use in: John 2.
+
+---
+
+## Royal official
+
+Reference sheet: **John Sheet 01 - Signs and Encounters**
+
+Description: Prosperous but anxious fatherly figure with elegant robe trim and clear distinction from Herodian rulers.
+
+Use in: John 4.
+
+---
+
+# John - Book-Specific Group Archetypes
+
+## Cana Wedding Household
+
+Reference sheet: **John Group 01 - Cana Wedding Household**
+
+Use in: John 2 and other John household or hospitality miracle scenes.
+
+Archetypes:
+- Head steward
+- Bridegroom attendant
+- Water-jar bearer
+- Banquet server
+- Female household attendant
+- Wedding guest witness
+
+Description: Feast and household support figures for Cana scenes, with service roles, hospitality posture, and reaction coverage that stay clearly inside the Hatam visual universe.
+
+---
+
+# Revelation - Book-Specific Group Archetypes
+
+## Heavenly Court and Messengers
+
+Reference sheet: **Revelation Group 01 - Heavenly Court and Messengers**
+
+Use in: Revelation throne-room worship, proclamation, and vindicated witness scenes.
+
+Archetypes:
+- Elder at the throne
+- Scroll-bearing elder
+- Radiant messenger
+- Trumpet messenger
+- Worshiping witness
+- White-robed martyr witness
+
+Description: Luminous heavenly roles kept fully inside the Hatam visual universe, with white and gold symbolic clothing accents, bright readable forms, and no imported European angel styling.
+
+---
+
+## Earthly Witness and Opposition
+
+Reference sheet: **Revelation Group 02 - Earthly Witness and Opposition**
+
+Use in: Revelation exile, persecution, endurance, imperial-pressure, and city-compromise scenes.
+
+Archetypes:
+- Exiled elder witness
+- Persecuted believer
+- Steadfast woman believer
+- Marketplace loyalist
+- Imperial herald
+- Persecuting guard
+
+Description: Earthly endurance and hostility roles for Revelation scenes, balancing faithful witness and civic opposition without turning the cast into fantasy villains.
+
+---
+
+# Hebrews - Book-Specific Group Archetypes
+
+## Pilgrims and Worshipers
+
+Reference sheet: **Hebrews Group 01 - Pilgrims and Worshipers**
+
+Use in: Hebrews endurance, assembly, exhortation, and worship scenes.
+
+Archetypes:
+- Weary pilgrim believer
+- Encouraging companion
+- Assembly reader
+- Covenant worshiper
+- Elder mentor
+- Steadfast runner
+
+Description: Endurance-heavy support figures for Hebrews and related letter scenes, emphasizing pilgrimage, perseverance, assembly life, reverence, and encouragement within the Hatam church world.
+
+---
+
 # Continuity Rules
 
 ## Name Conflicts
@@ -1169,31 +1815,13 @@ For Matthew, Luke, and John, add only new characters that are missing from the s
 Potential future characters:
 
 ### Matthew
-- Joseph, husband of Mary
-- Magi
-- Herod the Great
 - Wise and foolish builders
 - Parable servants and masters
-- Guards at the tomb
 
 ### Luke
-- Zechariah
-- Elizabeth
-- Shepherds
-- Simeon
-- Anna
-- Martha
-- Mary of Bethany
-- Zacchaeus
 - Emmaus disciples
 
 ### John
-- Nicodemus
-- Samaritan woman at the well
-- Lazarus
-- Mary of Bethany
-- Martha of Bethany
-- Man born blind
 - Wedding servants at Cana
 
 ### Genesis

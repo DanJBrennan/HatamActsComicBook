@@ -10,9 +10,13 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "server": "node ./server/index.js",
+    "characters:nt": "node ./scripts/generate-nt-reference-sheets.mjs",
+    "workflow": "node ./scripts/book-workflow.mjs",
     "print:prep:a4": "powershell -ExecutionPolicy Bypass -File ./scripts/prepare-a4-pages.ps1",
     "print:prep:mixam-b5": "powershell -ExecutionPolicy Bypass -File ./scripts/prepare-a4-pages.ps1 -TrimWidthInches 6.9 -TrimHeightInches 9.8 -BleedInches 0.125 -OutputRoot ./print-prep/mixam-6.9x9.8-bleed",
-    "print:pdf": "\"C:\\Users\\danbr\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" ./scripts/build-print-pdfs.py"
+    "print:pdf": "\"C:\\Users\\danbr\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" ./scripts/build-print-pdfs.py",
+    "print:pdf:a4": "\"C:\\Users\\danbr\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" ./scripts/build-print-pdfs.py --source-root ./print-prep/a4 --output-root ./output/pdf/a4 --book-id acts --size-label a4",
+    "print:pdf:b5": "\"C:\\Users\\danbr\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" ./scripts/build-print-pdfs.py --source-root ./print-prep/mixam-6.9x9.8-bleed --output-root ./output/pdf/b5 --book-id acts --size-label b5"
   },
   "dependencies": {
     "concurrently": "^10.0.3",

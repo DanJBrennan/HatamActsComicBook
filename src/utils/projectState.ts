@@ -24,6 +24,22 @@ const uniqueTextJoin = (values: string[]) =>
     )
   ).join("\n\n");
 
+const normalizeGlobalImageDirection = (state: ProjectState) => {
+  const candidate = state.globalImageDirection?.trim();
+
+  if (!candidate || candidate === legacyGlobalImageDirection) {
+    return defaultGlobalImageDirection;
+  }
+
+  const panelSceneDescriptions = (state.blocks ?? []).flatMap((block) =>
+    (block.pages ?? []).flatMap((page) =>
+      (page.panels ?? []).map((panel) => panel.sceneDescription?.trim()).filter(Boolean)
+    )
+  );
+
+  return panelSceneDescriptions.includes(candidate) ? defaultGlobalImageDirection : candidate;
+};
+
 const withPlannedSpeaker = (
   panel: ProjectState["blocks"][number]["pages"][number]["panels"][number],
   plannedSpeaker: string
@@ -99,10 +115,7 @@ const withPlannedSpeaker = (
 
 export const normalizeProjectState = (state: ProjectState): ProjectState => ({
   ...state,
-  globalImageDirection:
-    !state.globalImageDirection || state.globalImageDirection === legacyGlobalImageDirection
-      ? defaultGlobalImageDirection
-      : state.globalImageDirection,
+  globalImageDirection: normalizeGlobalImageDirection(state),
   masterScriptFileName: state.masterScriptFileName,
   masterScriptRevision: state.masterScriptRevision,
   masterScriptImportedAt: state.masterScriptImportedAt,
